@@ -1,0 +1,146 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useConcurso } from '../context.jsx';
+import { Card, Spinner, ErrorBox, Empty, Tabs, useLoad, useToast } from '../components/ui.jsx';
+import { LineChart } from '../components/Charts.jsx';
+import { fmtDate, fmtMin, fmtSec } from '../util.js';
+import { useTopics } from './Questoes.jsx';
+
+const MEDAL = { ouro: '🥇 Ouro', prata: '🥈 Prata', bronze: '🥉 Bronze' };
+const KIND_LABEL = { completo: 'Completo', personalizado: 'Personalizado', caderno_erros: 'Caderno de erros', periodico: 'Periódico' };
+
+export default function Simulados() {
+  const { cid, api } = useConcurso();
+  const nav = useNavigate();
+  const toast = useToast();
+  const { data, loading, error, reload } = useLoad(() => api.get('/simulados'), [cid]);
+  const syl = useTopics();
+  const [tab, setTab] = useState('personalizado');
+  const [cfg, setCfg] = useState({ count: 20, minutes: 60, disciplineIds: [], topicIds: [], difficulty: '', mode: 'todas', origin: '' });
+  const [busy, setBusy] = useState(false);
+
+  const start = async (kind, config = {}) => {
+    setBusy(true);
+    try {
+      const r = await api.post('/simulados', { kind, config });
+      if (r.warnings?.length) toast(r.warnings.join(' '));
+      nav(`/c/${cid}/simulados/${r.id}`);
+    } catch (e) {
+      toast(e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (loading && !data) return <Spinner />;
+  if (error) return <ErrorBox error={error} />;
+  const done = data.items.filter((s) => s.finished_at).reverse();
+  const est = data.estrutura;
+  const toggle = (k, id) => setCfg({ ...cfg, [k]: cfg[k].includes(id) ? cfg[k].filter((x) => x !== id) : [...cfg[k], id] });
+
+  return (
+    <div className="stack">
+      <div className="page-head">
+        <div><h1>Simulados</h1><p className="muted">Simulados completos, personalizados, do caderno de erros e periódicos.</p></div>
+      </div>
+
+      <div className="grid g2">
+        <Card title="Novo simulado">
+          <Tabs tabs={[['personalizado', 'Personalizado'], ['completo', 'Completo (edital)'], ['caderno_erros', 'Caderno de erros']]} value={tab} onChange={setTab} />
+          {tab === 'completo' && (
+            est?.disciplinas?.length ? (
+              <div className="stack">
+                <p>Reproduz a estrutura cadastrada a partir do edital: <strong>{est.disciplinas.reduce((s, d) => s + Number(d.questoes || 0), 0)} questões</strong>, duração de <strong>{fmtMin(est.duracaoMin)}</strong>{est.alternativas ? `, ${est.alternativas} alternativas` : ''}.</p>
+                {est.regras && <p className="muted">Regras: {est.regras}</p>}
+                <button className="primary" disabled={busy} onClick={() => start('completo')}>Iniciar simulado completo</button>
+              </div>
+            ) : (
+              <div className="alert warn">
+                A estrutura oficial da prova (nº de questões por disciplina, duração, pontuação e critérios) ainda não foi cadastrada. O sistema não presume esses dados:
+                informe-os conforme o edital em <Link to={`/c/${cid}/configuracoes`}>Configurações › Estrutura da prova</Link>.
+              </div>
+            )
+          )}
+          {tab === 'personalizado' && (
+            <div className="stack" style={{ gap: 12 }}>
+              <div className="grid g3">
+                <label className="field"><span>Quantidade de questões</span><input type="number" min="1" max="200" value={cfg.count} onChange={(e) => setCfg({ ...cfg, count: e.target.value })} /></label>
+                <label className="field"><span>Tempo (minutos)</span><input type="number" min="0" value={cfg.minutes} onChange={(e) => setCfg({ ...cfg, minutes: e.target.value })} /></label>
+                <label className="field"><span>Dificuldade</span><select value={cfg.difficulty} onChange={(e) => setCfg({ ...cfg, difficulty: e.target.value })}><option value="">Todas</option><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select></label>
+                <label className="field"><span>Questões</span><select value={cfg.mode} onChange={(e) => setCfg({ ...cfg, mode: e.target.value })}><option value="todas">Todas</option><option value="ineditas">Apenas não resolvidas</option><option value="resolvidas">Apenas já resolvidas</option></select></label>
+                <label className="field"><span>Origem</span><select value={cfg.origin} onChange={(e) => setCfg({ ...cfg, origin: e.target.value })}><option value="">Todas</option><option value="oficial">Apenas oficiais</option><option value="autoral_ia">Apenas autorais (IA)</option></select></label>
+              </div>
+              <div>
+                <strong style={{ fontSize: '0.85rem' }}>Disciplinas (nenhuma = todas)</strong>
+                <div className="row" style={{ gap: 6, marginTop: 6 }}>
+                  {syl.data?.map((d) => (
+                    <label key={d.id} className="check badge" style={{ padding: '3px 10px' }}><input type="checkbox" checked={cfg.disciplineIds.includes(d.id)} onChange={() => toggle('disciplineIds', d.id)} /> {d.name}</label>
+                  ))}
+                </div>
+              </div>
+              {cfg.disciplineIds.length > 0 && (
+                <details>
+                  <summary style={{ cursor: 'pointer' }}>Filtrar por assuntos (opcional)</summary>
+                  <div style={{ maxHeight: 220, overflow: 'auto', marginTop: 6 }}>
+                    {syl.data.filter((d) => cfg.disciplineIds.includes(d.id)).flatMap((d) => d.topics).map((t) => (
+                      <label key={t.id} className="check" style={{ display: 'flex', paddingLeft: t.depth * 16 }}><input type="checkbox" checked={cfg.topicIds.includes(t.id)} onChange={() => toggle('topicIds', t.id)} /> {t.title}</label>
+                    ))}
+                  </div>
+                </details>
+              )}
+              <button className="primary" disabled={busy} onClick={() => start('personalizado', { ...cfg, count: Number(cfg.count), minutes: Number(cfg.minutes) || null })}>Iniciar simulado</button>
+            </div>
+          )}
+          {tab === 'caderno_erros' && (
+            <div className="stack">
+              <p>Simulado montado exclusivamente com as questões do seu caderno de erros.</p>
+              <label className="field"><span>Quantidade (vazio = todas)</span><input type="number" min="1" value={cfg.nbCount || ''} onChange={(e) => setCfg({ ...cfg, nbCount: e.target.value })} /></label>
+              <button className="primary" disabled={busy} onClick={() => start('caderno_erros', { count: Number(cfg.nbCount) || null, minutes: null })}>Iniciar</button>
+            </div>
+          )}
+        </Card>
+
+        <Card title="Simulados periódicos programados">
+          {data.programados.length ? data.programados.map((p, i) => (
+            <div key={i} className="list-item">
+              <div className="grow"><strong>{p.title}</strong><div><small>{fmtDate(p.date)} · {fmtMin(p.minutes)}</small></div></div>
+              {p.status === 'concluido' ? <span className="badge green">feito</span> : <button className="small" disabled={busy} onClick={() => start(est?.disciplinas?.length ? 'completo' : 'periodico', { count: 30, minutes: p.minutes, title: p.title })}>Fazer agora</button>}
+            </div>
+          )) : <Empty>Nenhum simulado programado. Gere o cronograma e ajuste a frequência (semanal, quinzenal, mensal) em Configurações; o período final antes da prova recebe simulados automaticamente.</Empty>}
+        </Card>
+      </div>
+
+      {done.length > 1 && (
+        <Card title="Comparativo entre simulados (% de aproveitamento)">
+          <LineChart labels={done.map((s) => fmtDate(s.finished_at, { day: '2-digit', month: '2-digit' }))} values={done.map((s) => s.result.pct)} label="% de aproveitamento" ySuffix="%" yMax={100} height={220} />
+        </Card>
+      )}
+
+      <Card title="Histórico">
+        {data.items.length ? (
+          <div className="table-wrap">
+            <table className="table">
+              <thead><tr><th>Simulado</th><th>Tipo</th><th>Data</th><th>Questões</th><th>Resultado</th><th>Tempo</th><th></th></tr></thead>
+              <tbody>
+                {data.items.map((s) => (
+                  <tr key={s.id}>
+                    <td>{s.title}</td>
+                    <td>{KIND_LABEL[s.kind]}</td>
+                    <td>{fmtDate(s.started_at)}</td>
+                    <td>{s.n}</td>
+                    <td>{s.result ? <>{s.result.acertos}/{s.result.total} ({s.result.pct}%) {s.result.medalha && <span className="badge amber">{MEDAL[s.result.medalha]}</span>}</> : <span className="badge">em andamento</span>}</td>
+                    <td>{s.time_used_sec ? fmtSec(s.time_used_sec) : '—'}</td>
+                    <td className="row" style={{ gap: 4 }}>
+                      <Link className="btn small" to={`/c/${cid}/simulados/${s.id}`}>{s.finished_at ? 'Revisar' : 'Continuar'}</Link>
+                      {!s.finished_at && <button className="small ghost danger" onClick={async () => { if (confirm('Descartar simulado?')) { await api.del(`/simulados/${s.id}`); reload(); } }}>✕</button>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <Empty>Nenhum simulado realizado.</Empty>}
+      </Card>
+    </div>
+  );
+}
