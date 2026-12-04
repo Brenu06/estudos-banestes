@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api as rootApi } from '../api.js';
 import { useAuth, useConcurso } from '../context.jsx';
 import { Card, useToast } from '../components/ui.jsx';
+import { ProvaEstrutura } from '../components/Edital.jsx';
 import { WD_SHORT } from '../util.js';
 
 export default function Configuracoes() {
@@ -35,10 +36,6 @@ export default function Configuracoes() {
     }
   };
 
-  const est = s.estruturaProva || { duracaoMin: '', alternativas: 5, disciplinas: info.disciplines.map((d) => ({ disciplineId: d.id, questoes: '', peso: '' })), notaMinimaTotal: '', regras: '', fonte: '' };
-  const setEst = (patch) => upd({ estruturaProva: { ...est, ...patch } });
-  const estRow = (id) => est.disciplinas.find((d) => d.disciplineId === id) || { disciplineId: id, questoes: '', peso: '' };
-  const setEstRow = (id, patch) => setEst({ disciplinas: info.disciplines.map((d) => (d.id === id ? { ...estRow(d.id), ...patch } : estRow(d.id))) });
 
   return (
     <div className="stack">
@@ -146,33 +143,8 @@ export default function Configuracoes() {
         </Card>
       </div>
 
-      <Card title="Estrutura da prova (conforme o edital)">
-        <p className="muted" style={{ fontSize: '0.85rem' }}>
-          Preencha com os dados <strong>oficiais</strong> do edital para habilitar o simulado completo. O sistema não presume número de questões, pesos, duração ou critérios de aprovação.
-          Deixe em branco o que o edital não definir.
-        </p>
-        <div className="grid g4">
-          <label className="field"><span>Duração da prova (min)</span><input type="number" min="0" value={est.duracaoMin} onChange={(e) => setEst({ duracaoMin: num(e.target.value) })} /></label>
-          <label className="field"><span>Alternativas por questão</span><input type="number" min="2" max="5" value={est.alternativas} onChange={(e) => setEst({ alternativas: num(e.target.value) })} /></label>
-          <label className="field"><span>Nota mínima total (se definida)</span><input type="number" min="0" step="0.01" value={est.notaMinimaTotal} onChange={(e) => setEst({ notaMinimaTotal: e.target.value })} /></label>
-          <label className="field"><span>Fonte (item do edital)</span><input value={est.fonte || ''} onChange={(e) => setEst({ fonte: e.target.value })} placeholder="Ex.: Edital 01/2026, item 9" /></label>
-        </div>
-        <table className="table mt">
-          <thead><tr><th>Disciplina</th><th>Nº de questões</th><th>Peso</th></tr></thead>
-          <tbody>
-            {info.disciplines.map((d) => (
-              <tr key={d.id}>
-                <td>{d.name}</td>
-                <td><input type="number" min="0" value={estRow(d.id).questoes} onChange={(e) => setEstRow(d.id, { questoes: num(e.target.value) })} style={{ width: 100 }} /></td>
-                <td><input type="number" min="0" step="0.1" value={estRow(d.id).peso} onChange={(e) => setEstRow(d.id, { peso: num(e.target.value) })} style={{ width: 100 }} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <label className="field mt"><span>Regras de pontuação e critérios de aprovação (texto do edital)</span><textarea value={est.regras || ''} onChange={(e) => setEst({ regras: e.target.value })} /></label>
-        <div className="row mt">
-          <button className="small ghost danger" onClick={() => upd({ estruturaProva: null })}>Limpar estrutura</button>
-        </div>
+      <Card title="Estrutura oficial da prova">
+        <ProvaEstrutura prova={info.concurso.prova} />
       </Card>
       {dirty && <div className="row" style={{ position: 'sticky', bottom: 12, justifyContent: 'flex-end' }}><button className="primary" onClick={save}>Salvar alterações</button></div>}
     </div>

@@ -1,6 +1,7 @@
 /**
  * Conteúdo programático: leitura da árvore, importação e edição.
  */
+import { readFileSync } from 'node:fs';
 import { all, get, run, tx } from '../db.js';
 
 export function disciplinesOf(concursoId) {
@@ -115,4 +116,27 @@ export function exportTree(concursoId) {
       .filter((t) => t.discipline_id === discId && (t.parent_id || null) === parentId)
       .map((t) => ({ code: t.code, title: t.title, difficulty: t.difficulty, children: build(discId, t.id) }));
   return discs.map((d) => ({ discipline: d.name, topics: build(d.id, null) }));
+}
+
+/** Conteúdo programático oficial (Anexo IV do edital) — data/syllabus/<concurso>.json */
+export function officialSyllabus(concursoId) {
+  const file = new URL(`../data/syllabus/${concursoId}.json`, import.meta.url);
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/** Recarrega o texto oficial do edital nas disciplinas indicadas (todas, se vazio). */
+export function restoreOfficial(concursoId, disciplineIds = []) {
+  const data = officialSyllabus(concursoId);
+  if (!data) throw new Error('Conteúdo oficial não disponível para este concurso');
+  let total = 0;
+  for (const d of disciplinesOf(concursoId)) {
+    if (disciplineIds.length && !disciplineIds.includes(d.id)) continue;
+    const off = data.disciplinas.find((x) => x.discipline === d.name);
+    if (off) total += replaceDisciplineTree(concursoId, d.id, off.topics);
+  }
+  return total;
 }

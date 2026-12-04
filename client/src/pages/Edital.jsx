@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useConcurso } from '../context.jsx';
 import { Card, Spinner, Tabs, useLoad, useToast } from '../components/ui.jsx';
+import { ProvaEstrutura, CronogramaCertame } from '../components/Edital.jsx';
+import { fmtDate, todayISO } from '../util.js';
 
 function Tree({ nodes, depth = 0 }) {
   return nodes.map((n, i) => (
@@ -17,6 +19,7 @@ export default function Edital() {
   const { cid, api, info, reloadInfo } = useConcurso();
   const toast = useToast();
   const { data: syl, loading, reload } = useLoad(() => api.get('/syllabus'), [cid]);
+  const { data: oficial } = useLoad(() => api.get('/syllabus/oficial'), [cid]);
   const [mode, setMode] = useState('disciplina');
   const [disc, setDisc] = useState(info.disciplines[0]?.id);
   const [text, setText] = useState('');
@@ -65,6 +68,21 @@ export default function Edital() {
     }
   };
 
+  const restore = async (d) => {
+    const alvo = d ? `“${d.name}”` : 'todas as disciplinas';
+    if (!confirm(`Recarregar o texto oficial do edital em ${alvo}? Edições manuais nessas disciplinas e o progresso vinculado aos tópicos atuais serão substituídos.`)) return;
+    try {
+      const r = await api.post('/syllabus/restore', { disciplineIds: d ? [d.id] : [] });
+      toast(`${r.imported} tópicos oficiais carregados`);
+      reload();
+      reloadInfo();
+    } catch (e) {
+      toast(e.message, 'error');
+    }
+  };
+  const c = info.concurso;
+  const offCount = (name) => oficial?.disciplinas.find((x) => x.discipline === name)?.count;
+
   const exportJSON = async () => {
     const data = await api.get('/syllabus/export');
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -78,8 +96,8 @@ export default function Edital() {
     <div className="stack">
       <div className="page-head">
         <div>
-          <h1>Edital – conteúdo programático</h1>
-          <p className="muted">{info.concurso.nomeCompleto} · Banca {info.concurso.banca}</p>
+          <h1>Edital</h1>
+          <p className="muted">{info.concurso.nomeCompleto} · {info.concurso.bancaNome}</p>
         </div>
         <div className="row">
           <label className="btn">Importar JSON<input type="file" accept="application/json" hidden onChange={(e) => e.target.files[0] && importJSON(e.target.files[0])} /></label>
@@ -87,13 +105,56 @@ export default function Edital() {
         </div>
       </div>
 
-      <div className="alert info">
-        Cole o texto <strong>oficial</strong> do conteúdo programático publicado no edital. O sistema preserva o texto original de cada item e organiza a hierarquia
-        (numeração “1, 1.1, 1.1.1”, marcadores, ou frases com “Assunto: subtópico; subtópico”). Revise a pré-visualização antes de confirmar.
-        Nenhum tópico é inventado ou resumido pelo sistema.
+      <div className="grid g2">
+        <Card title="Dados oficiais">
+          <dl className="kv">
+            <dt>Edital</dt><dd>{c.edital}</dd>
+            <dt>Órgão</dt><dd>{c.orgao}</dd>
+            <dt>Cargo</dt><dd>{c.cargo} · {c.nivel}</dd>
+            <dt>Banca</dt><dd>{c.bancaNome}</dd>
+            <dt>Prova objetiva</dt><dd>{fmtDate(c.dataProvaPadrao)} ({c.turnoProva}) · {c.cidadesProva.join(', ')}</dd>
+            <dt>Vagas</dt><dd>{c.vagas}</dd>
+            <dt>Remuneração</dt><dd>{c.remuneracao}</dd>
+          </dl>
+        </Card>
+        <Card title="Estrutura da prova">
+          <ProvaEstrutura prova={c.prova} />
+        </Card>
       </div>
 
-      <div className="grid g2">
+      <Card title="Cronograma do certame (Anexo V)">
+        <CronogramaCertame concurso={c} hoje={todayISO()} />
+      </Card>
+
+      <Card title="Conteúdo programático (Anexo IV)" actions={oficial?.fonte && <button className="small" onClick={() => restore(null)}>Recarregar texto oficial</button>}>
+        {oficial?.fonte && <p className="muted" style={{ marginTop: 0 }}>Carregado do texto oficial: {oficial.fonte}. A hierarquia (assunto › subtópico) segue a pontuação do edital, sem acréscimos nem resumos.</p>}
+        {loading && !syl ? <Spinner /> : (
+          <div className="table-wrap">
+            <table className="table">
+              <thead><tr><th>Disciplina</th><th>Itens cadastrados</th><th>Subtópicos (unidades de estudo)</th><th></th></tr></thead>
+              <tbody>
+                {syl.map((d) => {
+                  const off = offCount(d.name);
+                  return (
+                    <tr key={d.id}>
+                      <td>{d.name}</td>
+                      <td>{d.topics.length || <span className="badge red">pendente</span>}{off != null && d.topics.length !== off && <small className="muted"> (oficial: {off})</small>}</td>
+                      <td>{d.topics.filter((t) => t.leaf).length}</td>
+                      <td>{off != null && <button className="small ghost" onClick={() => restore(d)}>Restaurar oficial</button>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <details className="mt" open={!oficial?.fonte}>
+          <summary style={{ cursor: 'pointer' }}><strong>Atualizar manualmente</strong> (retificação do edital, importação ou exportação)</summary>
+          <div className="alert info mt">
+            Cole o texto <strong>oficial</strong> do conteúdo programático. O sistema preserva o texto original de cada item e organiza a hierarquia
+            (numeração “1, 1.1, 1.1.1”, marcadores, ou frases com “Assunto: subtópico; subtópico”). Revise a pré-visualização antes de confirmar.
+          </div>
+      <div className="grid g2 mt">
         <Card title="Cadastrar conteúdo">
           <Tabs tabs={[['disciplina', 'Por disciplina'], ['completo', 'Texto completo do edital']]} value={mode} onChange={(m) => { setMode(m); setPreview(null); }} />
           {mode === 'disciplina' ? (
@@ -125,22 +186,7 @@ export default function Edital() {
           )}
         </Card>
       </div>
-
-      <Card title="Situação do cadastro">
-        {loading && !syl ? <Spinner /> : (
-          <table className="table">
-            <thead><tr><th>Disciplina</th><th>Itens cadastrados</th><th>Subtópicos (unidades de estudo)</th></tr></thead>
-            <tbody>
-              {syl.map((d) => (
-                <tr key={d.id}>
-                  <td>{d.name}</td>
-                  <td>{d.topics.length || <span className="badge red">pendente</span>}</td>
-                  <td>{d.topics.filter((t) => t.leaf).length}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+        </details>
       </Card>
     </div>
   );

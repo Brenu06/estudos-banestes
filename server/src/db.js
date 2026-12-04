@@ -13,6 +13,7 @@ import { CONCURSOS } from './data/concursos.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = process.env.DATA_DIR || path.join(here, '..', 'data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
+const SYLLABUS_DIR = path.join(here, 'data', 'syllabus');
 const DB_FILE = process.env.DB_FILE || path.join(DATA_DIR, 'banestes.db');
 
 export const db = new DatabaseSync(DB_FILE);
@@ -240,16 +241,56 @@ CREATE TABLE IF NOT EXISTS activity_log (
 
 db.exec(SCHEMA);
 
-/** Garante que as disciplinas de cada concurso estejam cadastradas. */
+/**
+ * Garante que as disciplinas de cada concurso estejam cadastradas, na ordem
+ * do edital. Disciplinas antigas que não constam do edital são removidas se
+ * estiverem vazias (sem tópicos); se tiverem conteúdo, vão para o fim da lista.
+ */
 function seedDisciplines() {
-  const insert = db.prepare(
-    'INSERT OR IGNORE INTO disciplines (concurso_id, name, ordem) VALUES (?, ?, ?)'
+  const upsert = db.prepare(
+    `INSERT INTO disciplines (concurso_id, name, ordem) VALUES (?, ?, ?)
+     ON CONFLICT(concurso_id, name) DO UPDATE SET ordem = excluded.ordem`
   );
   for (const c of Object.values(CONCURSOS)) {
-    c.disciplinas.forEach((name, i) => insert.run(c.id, name, i + 1));
+    c.disciplinas.forEach((name, i) => upsert.run(c.id, name, i + 1));
+    const extras = db.prepare('SELECT id, name FROM disciplines WHERE concurso_id = ? ORDER BY ordem').all(c.id).filter((d) => !c.disciplinas.includes(d.name));
+    extras.forEach((d, i) => {
+      const n = db.prepare('SELECT COUNT(*) AS n FROM topics WHERE discipline_id = ?').get(d.id).n;
+      if (!n) db.prepare('DELETE FROM disciplines WHERE id = ?').run(d.id);
+      else db.prepare('UPDATE disciplines SET ordem = ? WHERE id = ?').run(100 + i, d.id);
+    });
   }
 }
+
+/**
+ * Carrega o conteúdo programático oficial (data/syllabus/<concurso>.json) nas
+ * disciplinas que ainda não têm tópicos. Nunca sobrescreve o que já existe.
+ */
+function seedSyllabus() {
+  const ins = db.prepare('INSERT INTO topics (concurso_id, discipline_id, parent_id, code, title, ordem, depth, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, 2)');
+  for (const c of Object.values(CONCURSOS)) {
+    const file = path.join(SYLLABUS_DIR, `${c.id}.json`);
+    if (!fs.existsSync(file)) continue;
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const d of data.disciplinas) {
+      const disc = db.prepare('SELECT id FROM disciplines WHERE concurso_id = ? AND name = ?').get(c.id, d.discipline);
+      if (!disc) continue;
+      if (db.prepare('SELECT COUNT(*) AS n FROM topics WHERE discipline_id = ?').get(disc.id).n) continue;
+      let ordem = 0;
+      const walk = (nodes, parentId, depth) => {
+        for (const n of nodes) {
+          const r = ins.run(c.id, disc.id, parentId, n.code || null, n.title, ++ordem, depth);
+          if (n.children?.length) walk(n.children, Number(r.lastInsertRowid), depth + 1);
+        }
+      };
+      db.exec('BEGIN');
+      try { walk(d.topics, null, 0); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
+    }
+  }
+}
+
 seedDisciplines();
+seedSyllabus();
 
 /** Executa uma função dentro de uma transação. */
 export function tx(fn) {

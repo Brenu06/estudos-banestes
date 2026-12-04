@@ -1,9 +1,12 @@
 /**
- * Módulo de simulados: completos (estrutura do edital cadastrada pelo
- * candidato), personalizados, do caderno de erros e periódicos.
+ * Módulo de simulados: completos (estrutura oficial do edital — ver
+ * data/concursos.js › prova), personalizados, do caderno de erros e periódicos.
+ *
+ * Nota do simulado completo (conforme o edital): cada prova (Conhecimentos
+ * Gerais e Específicos) vale de 0 a 10; a nota final é a média ponderada
+ * (pesos do edital) e a aprovação exige nota igual ou superior à mínima.
  */
 import { all, get, run, tx } from '../db.js';
-import { getSettings } from './settings.js';
 import { getConcurso } from '../data/concursos.js';
 import { answerQuestion, hydrate } from './questions.js';
 import { nowLocal } from './dates.js';
@@ -43,7 +46,6 @@ function pickQuestions(userId, concursoId, { disciplineIds, topicIds, difficulty
 }
 
 export function createSimulado(userId, concursoId, kind, cfg = {}) {
-  const settings = getSettings(userId, concursoId);
   const banca = getConcurso(concursoId).banca;
   let ids = [];
   let title = cfg.title;
@@ -51,22 +53,26 @@ export function createSimulado(userId, concursoId, kind, cfg = {}) {
   const warnings = [];
 
   if (kind === 'completo') {
-    const est = settings.estruturaProva;
-    if (!est?.disciplinas?.length) {
-      throw Object.assign(new Error('A estrutura oficial da prova ainda não foi cadastrada. Informe em Configurações › Estrutura da prova os dados do edital (nº de questões por disciplina, duração e regras).'), { status: 400 });
-    }
-    for (const d of est.disciplinas) {
-      const n = Number(d.questoes) || 0;
-      if (!n) continue;
-      const got = pickQuestions(userId, concursoId, { disciplineIds: [d.disciplineId], count: n, banca, mode: cfg.mode });
-      if (got.length < n) {
-        const name = get('SELECT name FROM disciplines WHERE id = ?', d.disciplineId)?.name;
-        warnings.push(`${name}: ${got.length} de ${n} questões disponíveis no banco.`);
+    const prova = getConcurso(concursoId).prova;
+    const discId = (nome) => get('SELECT id FROM disciplines WHERE concurso_id = ? AND name = ?', concursoId, nome)?.id;
+    const blocos = [];
+    for (const b of prova.provas) {
+      const bloco = { nome: b.nome, peso: b.peso, questoesEdital: b.questoes, disciplineIds: b.disciplinas.map((d) => discId(d.nome)).filter(Boolean), ids: [] };
+      const porDisciplina = b.disciplinas.every((d) => Number(d.questoes) > 0);
+      const parts = porDisciplina
+        ? b.disciplinas.map((d) => ({ label: d.nome, ids: [discId(d.nome)].filter(Boolean), n: d.questoes }))
+        : [{ label: b.nome, ids: bloco.disciplineIds, n: b.questoes }];
+      for (const part of parts) {
+        const got = part.ids.length ? pickQuestions(userId, concursoId, { disciplineIds: part.ids, count: part.n, banca, mode: cfg.mode }) : [];
+        if (got.length < part.n) warnings.push(`${part.label}: ${got.length} de ${part.n} questões disponíveis no banco.`);
+        bloco.ids.push(...got);
       }
-      ids.push(...got);
+      ids.push(...bloco.ids);
+      blocos.push(bloco);
     }
+    cfg = { ...cfg, blocos };
     title ||= 'Simulado completo (estrutura do edital)';
-    duration = Number(est.duracaoMin) || duration;
+    duration = prova.duracaoMin;
   } else if (kind === 'caderno_erros') {
     const rows = all(
       `SELECT e.question_id AS id FROM error_notebook e JOIN questions q ON q.id = e.question_id WHERE e.user_id = ? AND e.concurso_id = ?
@@ -129,26 +135,24 @@ export function finishSimulado(userId, concursoId, id, answers, timeUsedSec) {
   if (!s) throw Object.assign(new Error('Simulado não encontrado'), { status: 404 });
   if (s.finished_at) return JSON.parse(s.result);
   const ids = JSON.parse(s.question_ids);
-  const settings = getSettings(userId, concursoId);
-  const est = s.kind === 'completo' ? settings.estruturaProva : null;
-  const pesoDisc = Object.fromEntries((est?.disciplinas || []).map((d) => [d.disciplineId, Number(d.peso) || 1]));
-
+  const cfg = JSON.parse(s.config);
+  const blocos = s.kind === 'completo' && Array.isArray(cfg.blocos) ? cfg.blocos : null;
+  const prova = getConcurso(concursoId).prova;
   const result = tx(() => {
     const byDisc = {};
     const byTopic = {};
-    let acertos = 0, erros = 0, branco = 0, nota = 0, notaMax = 0;
+    let acertos = 0, erros = 0, branco = 0;
+    const corretas = new Set();
     for (const qid of ids) {
       const chosen = answers?.[qid] ?? null;
       const q = get('SELECT q.discipline_id, q.topic_id, d.name AS discipline, t.title AS topic FROM questions q LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id WHERE q.id = ?', qid);
       if (!q) continue;
       const r = answerQuestion(userId, concursoId, qid, chosen, { simuladoId: id, addToNotebook: true });
-      const peso = est ? pesoDisc[q.discipline_id] || 1 : 1;
-      notaMax += peso;
       const key = q.discipline_id || 0;
       const b = (byDisc[key] ||= { discipline_id: q.discipline_id, discipline: q.discipline || 'Sem disciplina', total: 0, acertos: 0, erros: 0, branco: 0 });
       b.total++;
       if (chosen == null) { branco++; b.branco++; }
-      else if (r.correct) { acertos++; b.acertos++; nota += peso; }
+      else if (r.correct) { acertos++; b.acertos++; corretas.add(qid); }
       else { erros++; b.erros++; }
       if (q.topic_id && !r.correct) {
         const tb = (byTopic[q.topic_id] ||= { topic_id: q.topic_id, topic: q.topic, discipline: q.discipline, erros: 0 });
@@ -159,17 +163,31 @@ export function finishSimulado(userId, concursoId, id, answers, timeUsedSec) {
     const pct = total ? Math.round((acertos / total) * 100) : 0;
     const res = {
       total, acertos, erros, branco, pct,
-      nota: Math.round(nota * 100) / 100,
-      notaMax: Math.round(notaMax * 100) / 100,
-      pesosAplicados: !!est,
+      nota: acertos,
+      notaMax: total,
+      pesosAplicados: false,
       tempoSeg: Number(timeUsedSec) || 0,
       porDisciplina: Object.values(byDisc).map((d) => ({ ...d, pct: d.total ? Math.round((d.acertos / d.total) * 100) : 0 })),
       reforco: Object.values(byTopic).sort((a, b) => b.erros - a.erros).slice(0, 10),
       medalha: simuladoMedal(pct),
     };
-    // Critérios de aprovação: somente se cadastrados pelo candidato a partir do edital
-    if (est?.notaMinimaTotal != null && est.notaMinimaTotal !== '') {
-      res.criterio = { notaMinimaTotal: Number(est.notaMinimaTotal), atingiu: res.nota >= Number(est.notaMinimaTotal) };
+    // Simulado completo: critério oficial do edital (escala 0–10 por prova, média ponderada, nota mínima).
+    if (blocos) {
+      const provas = blocos.map((b) => {
+        const acert = b.ids.filter((qid) => corretas.has(qid)).length;
+        const nota = b.ids.length ? (prova.escala * acert) / b.ids.length : 0;
+        return { nome: b.nome, peso: b.peso, questoes: b.ids.length, questoesEdital: b.questoesEdital, acertos: acert, nota: Math.round(nota * 100) / 100 };
+      });
+      const somaPesos = provas.reduce((a, p) => a + p.peso, 0) || 1;
+      const final = provas.reduce((a, p) => a + p.nota * p.peso, 0) / somaPesos;
+      Object.assign(res, {
+        nota: Math.round(final * 100) / 100,
+        notaMax: prova.escala,
+        pesosAplicados: true,
+        provas,
+        completoConformeEdital: provas.every((p) => p.questoes === p.questoesEdital),
+        criterio: { notaMinimaTotal: prova.notaMinima, atingiu: final >= prova.notaMinima, fonte: prova.fonte },
+      });
     }
     run('UPDATE simulados SET finished_at = ?, time_used_sec = ?, result = ? WHERE id = ?', nowLocal(), res.tempoSeg, JSON.stringify(res), id);
     return res;

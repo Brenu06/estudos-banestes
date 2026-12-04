@@ -105,6 +105,7 @@ r.get('/dashboard', wrap((req) => {
     today: today(),
     dataProva: settings.dataProva,
     diasRestantes: Math.max(0, diffDays(today(), settings.dataProva)),
+    certame: (req.concurso.cronograma || []).filter((e) => (e.fim || e.inicio) >= today()).slice(0, 4),
     horasEstudadas: Math.round((minutesTotal / 60) * 10) / 10,
     questoes: ans,
     ultimos7: { ...last7, minutos: week.reduce((s, d) => s + d.minutes, 0), dias: week },
@@ -183,6 +184,18 @@ r.post('/syllabus/import', wrap((req) => {
 }));
 
 r.get('/syllabus/export', wrap((req) => syl.exportTree(req.cid)));
+
+r.get('/syllabus/oficial', wrap((req) => {
+  const data = syl.officialSyllabus(req.cid);
+  if (!data) return { fonte: null, disciplinas: [] };
+  const count = (ns) => ns.reduce((a, n) => a + 1 + (n.children ? count(n.children) : 0), 0);
+  return { fonte: data.fonte, disciplinas: data.disciplinas.map((d) => ({ discipline: d.discipline, count: count(d.topics) })) };
+}));
+
+r.post('/syllabus/restore', wrap((req) => {
+  const ids = (req.body?.disciplineIds || []).map(Number);
+  return { imported: syl.restoreOfficial(req.cid, ids) };
+}));
 
 r.post('/topics', wrap((req) => ({ id: syl.addTopic(req.cid, req.body || {}) })));
 r.put('/topics/:id', wrap((req) => syl.updateTopic(req.cid, Number(req.params.id), req.body || {})));
@@ -340,6 +353,10 @@ r.get('/calendar', wrap((req) => {
     const items = sched.filter((s) => s.date === d);
     const important = [];
     if (d === settings.dataProva) important.push('Dia da prova');
+    for (const ev of req.concurso.cronograma || []) {
+      if (ev.prova && ev.inicio === settings.dataProva) continue;
+      if (d === ev.inicio || (ev.fim && d === ev.fim)) important.push(ev.fim && ev.fim !== ev.inicio ? `${ev.evento} (${d === ev.inicio ? 'início' : 'fim'})` : ev.evento);
+    }
     for (const f of settings.ferias || []) if (d === f.inicio) important.push('Início das férias');
     for (const f of settings.ferias || []) if (d === f.fim) important.push('Fim das férias');
     return {
@@ -414,7 +431,7 @@ r.delete('/notebook/:qid', wrap((req) => { run('DELETE FROM error_notebook WHERE
 // ---------------------------------------------------------------- simulados
 r.get('/simulados', wrap((req) => {
   const upcoming = all(`SELECT date, title, minutes, status FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND kind = 'simulado' AND date >= ? ORDER BY date LIMIT 10`, req.uid, req.cid, today());
-  return { items: S.listSimulados(req.uid, req.cid), programados: upcoming, estrutura: getSettings(req.uid, req.cid).estruturaProva };
+  return { items: S.listSimulados(req.uid, req.cid), programados: upcoming, estrutura: req.concurso.prova };
 }));
 r.post('/simulados', wrap((req) => S.createSimulado(req.uid, req.cid, req.body?.kind || 'personalizado', req.body?.config || {})));
 r.get('/simulados/:id', wrap((req) => {

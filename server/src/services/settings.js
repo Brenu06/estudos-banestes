@@ -27,8 +27,6 @@ export function defaultSettings(concursoId) {
     metaHorasSemana: 14,
     minQuestoesDominio: 10, // mínimo de respostas para classificar o domínio
     notificacoes: { revisoes: true, atrasos: true, simulados: true },
-    // Estrutura oficial da prova — preenchida pelo candidato conforme edital.
-    estruturaProva: null,
   };
 }
 

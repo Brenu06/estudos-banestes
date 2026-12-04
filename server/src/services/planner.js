@@ -73,6 +73,15 @@ const roundTo5 = (n) => Math.round(n / 5) * 5;
  * Gera (ou regenera) o cronograma.
  * @returns resumo com totais e avisos.
  */
+/**
+ * Itens do edital que enumeram muitos conceitos num só subtópico (ex.: "Conceitos
+ * básicos de seguro: proposta, proponente, segurado, …") recebem mais tempo:
+ * até o dobro para os textos mais extensos.
+ */
+function sizeFactor(title = '') {
+  return 1 + Math.min(1, Math.max(0, (title.length - 120) / 360));
+}
+
 export function generateSchedule(userId, concursoId) {
   const settings = getSettings(userId, concursoId);
   const start = settings.dataInicio && settings.dataInicio > today() ? settings.dataInicio : today();
@@ -105,7 +114,7 @@ export function generateSchedule(userId, concursoId) {
     const st = status[l.id];
     if (st?.status === 'concluido') continue;
     const peso = Number(settings.pesosDisciplinas?.[l.discipline_id] ?? 1) || 1;
-    let need = base * (DIFF_FACTOR[l.difficulty] || 1) * peso;
+    let need = base * (DIFF_FACTOR[l.difficulty] || 1) * peso * sizeFactor(l.title);
     need *= perfFactor(topicAcc[l.id] && topicAcc[l.id].total >= minAns ? topicAcc[l.id] : discAcc[l.discipline_id], minAns);
     if (st?.difficult) need *= 1.25;
     need = Math.max(MIN_BLOCK, need - (doneMinutes[l.id] || 0));
@@ -130,109 +139,130 @@ export function generateSchedule(userId, concursoId) {
       );
     } else if (minChunk < MIN_BLOCK) {
       warnings.push(`Prazo muito curto para o tamanho do edital: cada subtópico recebeu blocos de cerca de ${minChunk} min (leitura dirigida + questões). Considere ampliar a carga horária.`);
-    } else {
-      warnings.push(`Carga apertada: o tempo por subtópico foi reduzido para ${Math.round(scale * 100)}% do ideal para caber no prazo.`);
     }
   }
   scale = Math.min(scale, 1.3);
-  const round = scale < 1 ? (n) => Math.floor(n / 5) * 5 : roundTo5; // prazo curto: arredonda para baixo
-  for (const p of pending) p.minutes = Math.max(minChunk, round(p.need * scale));
+  // 3–4) quebra em blocos e distribui; se sobrar algum bloco (perdas de encaixe),
+  // reduz um pouco o tempo por subtópico e tenta de novo — nenhum subtópico fica de fora.
+  let items = [];
+  let queues;
+  const attempt = (sc) => {
+    const round = sc < 1 ? (n) => Math.floor(n / 5) * 5 : roundTo5; // prazo curto: arredonda para baixo
+    for (const p of pending) p.minutes = Math.max(minChunk, round(p.need * sc));
 
-  // 3) quebra cada subtópico em blocos (máx. 60 min cada)
-  const queues = new Map();
-  const discs = disciplinesOf(concursoId);
-  for (const d of discs) queues.set(d.id, []);
-  for (const p of pending) {
-    const parts = Math.ceil(p.minutes / MAX_BLOCK);
-    const per = roundTo5(p.minutes / parts);
-    for (let i = 1; i <= parts; i++) queues.get(p.discipline_id).push({ topic: p, minutes: Math.max(minChunk, per), part: i, parts });
-  }
-  const totals = new Map([...queues].map(([k, q]) => [k, q.reduce((s, b) => s + b.minutes, 0)]));
-  const assigned = new Map([...queues].map(([k]) => [k, 0]));
-  const discOrder = new Map(discs.map((d) => [d.id, d.ordem]));
-
-  // 4) distribuição dia a dia
-  const items = [];
-  const maxPerDay = Math.max(1, Number(settings.maxDisciplinasDia) || 3);
-  const sequential = settings.distribuicao === 'sequencial';
-  let lastDayDiscs = [];
-  for (const day of calendar) {
-    let ordem = 0;
-    if (day.simulado) {
-      items.push({ date: day.date, kind: 'simulado', title: day.final ? 'Simulado final' : `Simulado ${settings.simulados.frequencia}`, activity: 'Resolver simulado completo com tempo de prova e revisar os erros.', minutes: day.simulado, questions: 0, ordem: ordem++ });
+    // 3) quebra cada subtópico em blocos (máx. 60 min cada)
+    queues = new Map();
+    const discs = disciplinesOf(concursoId);
+    for (const d of discs) queues.set(d.id, []);
+    for (const p of pending) {
+      const parts = Math.ceil(p.minutes / MAX_BLOCK);
+      const per = roundTo5(p.minutes / parts);
+      for (let i = 1; i <= parts; i++) queues.get(p.discipline_id).push({ topic: p, minutes: Math.max(minChunk, per), part: i, parts });
     }
-    let free = day.study;
-    const dayDiscs = [];
-    while (free >= minChunk) {
-      const candidates = [...queues].filter(([, q]) => q.length);
-      if (!candidates.length) break;
-      let pool = candidates;
-      if (dayDiscs.length >= maxPerDay) pool = candidates.filter(([id]) => dayDiscs.includes(id));
-      if (!pool.length) break;
-      let pick;
-      if (sequential) {
-        pick = pool.sort((a, b) => discOrder.get(a[0]) - discOrder.get(b[0]))[0][0];
-      } else {
-        // menor progresso relativo primeiro; evita repetir as disciplinas do dia anterior quando possível
-        pool.sort((a, b) => {
-          const ra = assigned.get(a[0]) / totals.get(a[0]);
-          const rb = assigned.get(b[0]) / totals.get(b[0]);
-          const pa = lastDayDiscs.includes(a[0]) && !dayDiscs.includes(a[0]) ? 0.02 : 0;
-          const pb = lastDayDiscs.includes(b[0]) && !dayDiscs.includes(b[0]) ? 0.02 : 0;
-          return ra + pa - (rb + pb) || discOrder.get(a[0]) - discOrder.get(b[0]);
+    const totals = new Map([...queues].map(([k, q]) => [k, q.reduce((s, b) => s + b.minutes, 0)]));
+    const assigned = new Map([...queues].map(([k]) => [k, 0]));
+    const discOrder = new Map(discs.map((d) => [d.id, d.ordem]));
+
+    // 4) distribuição dia a dia
+    items = [];
+    const maxPerDay = Math.max(1, Number(settings.maxDisciplinasDia) || 3);
+    const sequential = settings.distribuicao === 'sequencial';
+    let lastDayDiscs = [];
+    for (const day of calendar) {
+      let ordem = 0;
+      if (day.simulado) {
+        items.push({ date: day.date, kind: 'simulado', title: day.final ? 'Simulado final' : `Simulado ${settings.simulados.frequencia}`, activity: 'Resolver simulado completo com tempo de prova e revisar os erros.', minutes: day.simulado, questions: 0, ordem: ordem++ });
+      }
+      let free = day.study;
+      const dayDiscs = [];
+      while (free >= minChunk) {
+        const candidates = [...queues].filter(([, q]) => q.length);
+        if (!candidates.length) break;
+        let pool = candidates;
+        if (dayDiscs.length >= maxPerDay) pool = candidates.filter(([id]) => dayDiscs.includes(id));
+        if (!pool.length) break;
+        let pick;
+        if (sequential) {
+          pick = pool.sort((a, b) => discOrder.get(a[0]) - discOrder.get(b[0]))[0][0];
+        } else {
+          // menor progresso relativo primeiro; evita repetir as disciplinas do dia anterior quando possível
+          pool.sort((a, b) => {
+            const ra = assigned.get(a[0]) / totals.get(a[0]);
+            const rb = assigned.get(b[0]) / totals.get(b[0]);
+            const pa = lastDayDiscs.includes(a[0]) && !dayDiscs.includes(a[0]) ? 0.02 : 0;
+            const pb = lastDayDiscs.includes(b[0]) && !dayDiscs.includes(b[0]) ? 0.02 : 0;
+            return ra + pa - (rb + pb) || discOrder.get(a[0]) - discOrder.get(b[0]);
+          });
+          pick = pool[0][0];
+        }
+        const q = queues.get(pick);
+        const block = q[0];
+        let minutes = block.minutes;
+        if (minutes > free) {
+          // divide o bloco se sobrar pelo menos MIN_BLOCK para cada lado
+          if (free >= minChunk && minutes - free >= minChunk) {
+            block.minutes -= free;
+            minutes = free;
+          } else if (dayDiscs.length === 0 || free >= minutes - 10) {
+            minutes = Math.min(minutes, free); // aceita bloco levemente menor
+            q.shift();
+          } else break;
+        } else q.shift();
+        assigned.set(pick, assigned.get(pick) + minutes);
+        if (!dayDiscs.includes(pick)) dayDiscs.push(pick);
+        const t = block.topic;
+        const theory = block.part === 1;
+        items.push({
+          date: day.date,
+          kind: 'estudo',
+          discipline_id: t.discipline_id,
+          topic_id: t.id,
+          title: t.title,
+          activity: minutes <= 15 ? 'Leitura dirigida e questões' : minutes <= 25 ? 'Leitura e revisão' : theory ? 'Teoria e exercícios' : 'Continuação: teoria e questões',
+          minutes,
+          questions: Math.max(5, Math.round(minutes * QUESTIONS_PER_MIN)),
+          part: block.part,
+          parts: block.parts,
+          ordem: ordem++,
         });
-        pick = pool[0][0];
+        free -= minutes;
       }
-      const q = queues.get(pick);
-      const block = q[0];
-      let minutes = block.minutes;
-      if (minutes > free) {
-        // divide o bloco se sobrar pelo menos MIN_BLOCK para cada lado
-        if (free >= minChunk && minutes - free >= minChunk) {
-          block.minutes -= free;
-          minutes = free;
-        } else if (dayDiscs.length === 0 || free >= minutes - 10) {
-          minutes = Math.min(minutes, free); // aceita bloco levemente menor
-          q.shift();
-        } else break;
-      } else q.shift();
-      assigned.set(pick, assigned.get(pick) + minutes);
-      if (!dayDiscs.includes(pick)) dayDiscs.push(pick);
-      const t = block.topic;
-      const theory = block.part === 1;
-      items.push({
-        date: day.date,
-        kind: 'estudo',
-        discipline_id: t.discipline_id,
-        topic_id: t.id,
-        title: t.title,
-        activity: minutes <= 15 ? 'Leitura dirigida e questões' : minutes <= 25 ? 'Leitura e revisão' : theory ? 'Teoria e exercícios' : 'Continuação: teoria e questões',
-        minutes,
-        questions: Math.max(5, Math.round(minutes * QUESTIONS_PER_MIN)),
-        part: block.part,
-        parts: block.parts,
-        ordem: ordem++,
-      });
-      free -= minutes;
-    }
-    if (dayDiscs.length) lastDayDiscs = dayDiscs;
-    if (day.review > 0) {
-      items.push({ date: day.date, kind: 'revisao', title: 'Revisões programadas', activity: 'Revisão espaçada dos conteúdos do dia e questões erradas (ver "Revisões pendentes").', minutes: day.review, questions: 10, ordem: ordem++ });
-    }
-    // tempo livre (sobra de capacidade) e período final: revisão geral por disciplina
-    const leftover = day.finalFree + (free >= minChunk && ![...queues].some(([, q]) => q.length) ? free : 0);
-    if (leftover >= MIN_BLOCK) {
-      const weak = rankWeakDisciplines(discs, discAcc, minAns, day.date);
-      const n = Math.min(maxPerDay, Math.max(1, Math.floor(leftover / 40)));
-      const each = Math.floor(leftover / n / 5) * 5;
-      for (let i = 0; i < n; i++) {
-        const d = weak[i % weak.length];
-        items.push({ date: day.date, kind: 'revisao_geral', discipline_id: d.id, title: `Revisão geral – ${d.name}`, activity: 'Revisão de resumos, flashcards e bateria de questões da disciplina.', minutes: each, questions: Math.round(each / 3), ordem: ordem++ });
+      if (dayDiscs.length) lastDayDiscs = dayDiscs;
+      if (day.review > 0) {
+        items.push({ date: day.date, kind: 'revisao', title: 'Revisões programadas', activity: 'Revisão espaçada dos conteúdos do dia e questões erradas (ver "Revisões pendentes").', minutes: day.review, questions: 10, ordem: ordem++ });
       }
+      // tempo livre (sobra de capacidade) e período final: revisão geral por disciplina
+      const leftover = day.finalFree + (free >= minChunk && ![...queues].some(([, q]) => q.length) ? free : 0);
+      if (leftover >= MIN_BLOCK) {
+        const weak = rankWeakDisciplines(discs, discAcc, minAns, day.date);
+        const n = Math.min(maxPerDay, Math.max(1, Math.floor(leftover / 40)));
+        const each = Math.floor(leftover / n / 5) * 5;
+        for (let i = 0; i < n; i++) {
+          const d = weak[i % weak.length];
+          items.push({ date: day.date, kind: 'revisao_geral', discipline_id: d.id, title: `Revisão geral – ${d.name}`, activity: 'Revisão de resumos, flashcards e bateria de questões da disciplina.', minutes: each, questions: Math.round(each / 3), ordem: ordem++ });
+        }
+      }
+    }
+
+    return [...queues.values()].reduce((t, q) => t + q.length, 0);
+  };
+  let usedScale = scale;
+  let remaining = attempt(usedScale);
+  for (const mc of [minChunk, 15, 10].filter((m, i, arr) => m <= minChunk && arr.indexOf(m) === i)) {
+    if (!remaining) break;
+    minChunk = mc;
+    usedScale = scale;
+    remaining = attempt(usedScale);
+    for (let i = 0; remaining && i < 40 && usedScale > 0.02; i++) {
+      usedScale *= 0.93;
+      remaining = attempt(usedScale);
     }
   }
-
-  const remaining = [...queues.values()].reduce((s, q) => s + q.length, 0);
+  if (!warnings.length) {
+    const planned = items.filter((it) => it.kind === 'estudo').reduce((t, it) => t + it.minutes, 0);
+    const pct = totalNeed ? Math.round((planned / totalNeed) * 100) : 100;
+    if (pct < 95) warnings.push(`Carga apertada: o edital recebeu ${pct}% do tempo de referência (média de ${Math.round(planned / pending.length)} min por subtópico)${minChunk < MIN_BLOCK ? `, com blocos a partir de ${minChunk} min` : ''}. Para estudar com mais profundidade, aumente a carga horária ou cadastre férias.`);
+  }
   if (remaining) warnings.push(`${remaining} bloco(s) de estudo não couberam no calendário até a prova.`);
 
   // 5) grava (preserva concluídos e estudos extras)

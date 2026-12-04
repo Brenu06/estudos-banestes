@@ -30,8 +30,9 @@ export default function Home() {
           <div className="grid g2">
             {data?.map((c) => (
               <article key={c.id} className="card concurso-card">
-                <span className="tag">Concurso {c.id === 'tecnico' ? '1' : '2'} · Banca {c.banca}</span>
+                <span className="tag">{c.orgao} · Banca {c.banca}</span>
                 <h2>{c.nome}</h2>
+                <small className="muted">{c.edital}</small>
                 <p className="muted" style={{ margin: 0 }}>{c.descricao}</p>
                 <div className="row" style={{ gap: 16 }}>
                   <span className="badge blue">{c.disciplinas} disciplinas</span>
@@ -39,16 +40,16 @@ export default function Home() {
                   <span className="badge">{c.diasRestantes} dias restantes</span>
                 </div>
                 <div>
-                  <div className="row between"><strong>Conclusão do conteúdo</strong><span>{c.edital.pct}%</span></div>
-                  <Progress value={c.edital.pct} label="Conclusão do conteúdo" />
+                  <div className="row between"><strong>Conclusão do conteúdo</strong><span>{c.progresso.pct}%</span></div>
+                  <Progress value={c.progresso.pct} label="Conclusão do conteúdo" />
                   <small>
-                    {c.edital.total
-                      ? `${c.edital.concluido} de ${c.edital.total} subtópicos concluídos`
+                    {c.progresso.total
+                      ? `${c.progresso.concluido} de ${c.progresso.total} subtópicos concluídos`
                       : 'Conteúdo programático ainda não cadastrado'}
                   </small>
                 </div>
                 <div className="grid g3" style={{ gap: 8 }}>
-                  <div className="stat"><span className="label">Progresso geral</span><strong>{c.edital.em_andamento + c.edital.concluido} iniciados</strong></div>
+                  <div className="stat"><span className="label">Progresso geral</span><strong>{c.progresso.em_andamento + c.progresso.concluido} iniciados</strong></div>
                   <div className="stat"><span className="label">Horas estudadas</span><strong>{c.horas} h</strong></div>
                   <div className="stat"><span className="label">Questões</span><strong>{c.questoes.total}{c.questoes.pct != null ? ` · ${c.questoes.pct}%` : ''}</strong></div>
                 </div>

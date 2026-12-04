@@ -263,3 +263,9 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .toast { position: fixed; bottom: 20px; right: 20px; z-index: 200; background: var(--text); color: var(--surface); padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; max-width: 380px; }
 .toast.error { background: var(--critical); color: #fff; }
+
+/* lista chave–valor (dados oficiais do edital) */
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: 0.9rem; }
+.kv dt { color: var(--text-2); font-weight: 600; }
+.kv dd { margin: 0; }
+@media (max-width: 560px) { .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: 6px; } }

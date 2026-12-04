@@ -1,0 +1,534 @@
+{
+  "fonte": "Edital nº 01/2026 – BANESTES, Anexo IV – Conteúdo Programático (TB – Técnico Bancário)",
+  "disciplinas": [
+    {
+      "discipline": "Língua Portuguesa",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Ortografia e acentuação"
+        },
+        {
+          "code": "2",
+          "title": "Emprego do sinal indicativo de crase"
+        },
+        {
+          "code": "3",
+          "title": "Compreensão e interpretação de textos de gêneros variados"
+        },
+        {
+          "code": "4",
+          "title": "Relação do texto com seu contexto histórico"
+        },
+        {
+          "code": "5",
+          "title": "Denotação e conotação"
+        },
+        {
+          "code": "6",
+          "title": "Discurso direto, discurso indireto e discurso indireto livre"
+        },
+        {
+          "code": "7",
+          "title": "Intertextualidade"
+        },
+        {
+          "code": "8",
+          "title": "Figuras de linguagem"
+        },
+        {
+          "code": "9",
+          "title": "Morfossintaxe"
+        },
+        {
+          "code": "10",
+          "title": "Elementos estruturais e processos de formação de palavras"
+        },
+        {
+          "code": "11",
+          "title": "Sinonímia e antonímia"
+        },
+        {
+          "code": "12",
+          "title": "Pontuação"
+        },
+        {
+          "code": "13",
+          "title": "Pronomes"
+        },
+        {
+          "code": "14",
+          "title": "Concordância nominal e concordância verbal"
+        },
+        {
+          "code": "15",
+          "title": "Flexão nominal e flexão verbal"
+        },
+        {
+          "code": "16",
+          "title": "Vozes do verbo"
+        },
+        {
+          "code": "17",
+          "title": "Correlação de tempos e modos verbais"
+        },
+        {
+          "code": "18",
+          "title": "Regência nominal e regência verbal"
+        },
+        {
+          "code": "19",
+          "title": "Coordenação e subordinação"
+        },
+        {
+          "code": "20",
+          "title": "Conectivos"
+        },
+        {
+          "code": "21",
+          "title": "Redação (confronto e reconhecimento de frases corretas e incorretas; organização e reorganização de orações e períodos; equivalência e transformação de estruturas)"
+        }
+      ]
+    },
+    {
+      "discipline": "Matemática/Raciocínio Lógico e Quantitativo",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir novas informações das relações fornecidas e avaliar as condições usadas para estabelecer a estrutura daquelas relações"
+        },
+        {
+          "code": "2",
+          "title": "Compreensão e elaboração da lógica das situações por meio de: raciocínio verbal, raciocínio matemático, raciocínio sequencial, orientação espacial e temporal, formação de conceitos, discriminação de elementos"
+        },
+        {
+          "code": "3",
+          "title": "Compreensão do processo lógico que, a partir de um conjunto de hipóteses, conduz, de forma válida, a conclusões determinadas"
+        },
+        {
+          "code": "4",
+          "title": "Números inteiros e racionais",
+          "children": [
+            {
+              "code": "4.1",
+              "title": "Operações (adição, subtração, multiplicação, divisão, potenciação)"
+            },
+            {
+              "code": "4.2",
+              "title": "Expressões numéricas"
+            },
+            {
+              "code": "4.3",
+              "title": "Múltiplos e divisores de números naturais"
+            },
+            {
+              "code": "4.4",
+              "title": "Problemas"
+            }
+          ]
+        },
+        {
+          "code": "5",
+          "title": "Frações e operações com frações"
+        },
+        {
+          "code": "6",
+          "title": "Números e grandezas proporcionais",
+          "children": [
+            {
+              "code": "6.1",
+              "title": "Razões e proporções"
+            },
+            {
+              "code": "6.2",
+              "title": "Divisão em partes proporcionais"
+            },
+            {
+              "code": "6.3",
+              "title": "Regra de três"
+            },
+            {
+              "code": "6.4",
+              "title": "Porcentagem e problemas envolvendo regra de três simples, cálculos de porcentagem, acréscimos e descontos"
+            }
+          ]
+        },
+        {
+          "code": "7",
+          "title": "Noções de Estatística",
+          "children": [
+            {
+              "code": "7.1",
+              "title": "Medidas de tendência central (moda, mediana, média aritmética simples e ponderada) e de dispersão (desvio médio, amplitude, variância, desvio padrão)"
+            },
+            {
+              "code": "7.2",
+              "title": "Leitura e interpretação de gráficos (histogramas, setores, infográficos) e tabelas"
+            }
+          ]
+        },
+        {
+          "code": "8",
+          "title": "Contagem: princípio multiplicativo e aditivo, permutações e combinações simples"
+        }
+      ]
+    },
+    {
+      "discipline": "Atualidades do Mercado Financeiro",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores"
+        },
+        {
+          "code": "2",
+          "title": "Política monetária, Comitê de Política Monetária (Copom) do Banco Central do Brasil, taxa Selic, inflação, taxas de juros e seus impactos na economia"
+        },
+        {
+          "code": "3",
+          "title": "Mercado financeiro e de capitais: conceitos, produtos, serviços e principais indicadores"
+        },
+        {
+          "code": "4",
+          "title": "Open Finance, Pix, moedas digitais, inovação e transformação digital no sistema financeiro"
+        },
+        {
+          "code": "5",
+          "title": "Fintechs, bancos digitais, instituições de pagamento e tendências do setor bancário"
+        },
+        {
+          "code": "6",
+          "title": "Educação financeira, inclusão financeira e proteção do consumidor financeiro"
+        },
+        {
+          "code": "7",
+          "title": "Sustentabilidade, finanças sustentáveis e ESG no mercado financeiro"
+        },
+        {
+          "code": "8",
+          "title": "Cenários econômico e geopolítico nacional e internacional e seus reflexos no sistema financeiro"
+        },
+        {
+          "code": "9",
+          "title": "Atualidades e tendências do mercado financeiro brasileiro"
+        }
+      ]
+    },
+    {
+      "discipline": "Ética, Compliance e ESG",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Ética e moral: conceitos, princípios e aplicação no ambiente organizacional"
+        },
+        {
+          "code": "2",
+          "title": "Ética no serviço público e nas instituições financeiras"
+        },
+        {
+          "code": "3",
+          "title": "Integridade, transparência, responsabilidade e conflitos de interesse"
+        },
+        {
+          "code": "4",
+          "title": "Governança corporativa: conceitos, princípios e boas práticas"
+        },
+        {
+          "code": "5",
+          "title": "Compliance: conceito, objetivos, controles internos, gestão de riscos, canais de denúncia e programas de integridade"
+        },
+        {
+          "code": "6",
+          "title": "Prevenção e combate à corrupção, fraudes e lavagem de dinheiro"
+        },
+        {
+          "code": "7",
+          "title": "Proteção de dados pessoais e privacidade"
+        },
+        {
+          "code": "8",
+          "title": "Noções da Lei Geral de Proteção de Dados Pessoais (LGPD)"
+        },
+        {
+          "code": "9",
+          "title": "ESG (Environmental, Social and Governance): conceitos, fundamentos e aplicação nas organizações"
+        },
+        {
+          "code": "10",
+          "title": "Sustentabilidade e responsabilidade socioambiental corporativa"
+        },
+        {
+          "code": "11",
+          "title": "Aspectos ambientais, sociais e de governança (ESG) aplicados ao setor financeiro"
+        },
+        {
+          "code": "12",
+          "title": "Desenvolvimento sustentável, Agenda 2030 e Objetivos de Desenvolvimento Sustentável (ODS)"
+        },
+        {
+          "code": "13",
+          "title": "Guia de Conduta Ética do Banestes (disponível em: https://www.banestes.com.br/institucional/pdf/guia_de_conduta_etica.pdf)"
+        }
+      ]
+    },
+    {
+      "discipline": "Conhecimentos Bancários/Securitários",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores"
+        },
+        {
+          "code": "2",
+          "title": "Instituições financeiras e Instituições de Pagamento: conceitos, tipos, funções e operações"
+        },
+        {
+          "code": "3",
+          "title": "Produtos e serviços bancários: contas, meios de pagamento, crédito, investimentos, cartões e canais de atendimento"
+        },
+        {
+          "code": "4",
+          "title": "Captação, intermediação e aplicação de recursos financeiros"
+        },
+        {
+          "code": "5",
+          "title": "Mercado financeiro e de capitais: conceitos básicos e principais instrumentos"
+        },
+        {
+          "code": "6",
+          "title": "Política monetária, Comitê de Política Monetária (Copom) do Banco Central do Brasil, taxas de juros, inflação e indicadores econômicos"
+        },
+        {
+          "code": "7",
+          "title": "Open Finance, Pix, meios eletrônicos de pagamento e inovação no sistema financeiro"
+        },
+        {
+          "code": "8",
+          "title": "Prevenção à lavagem de dinheiro e ao financiamento do terrorismo"
+        },
+        {
+          "code": "9",
+          "title": "Conselho de Controle de Atividades Financeiras (COAF)"
+        },
+        {
+          "code": "10",
+          "title": "Educação financeira e proteção do consumidor de produtos e serviços financeiros"
+        },
+        {
+          "code": "11",
+          "title": "Noções de seguros: conceitos, princípios, participantes e modalidades de seguros pessoais e empresariais"
+        },
+        {
+          "code": "12",
+          "title": "Previdência complementar aberta: conceitos, características e modalidades"
+        },
+        {
+          "code": "13",
+          "title": "Títulos de capitalização: conceitos, características e funcionamento"
+        },
+        {
+          "code": "14",
+          "title": "Produtos bancassurance: integração entre serviços bancários, seguros, previdência e capitalização"
+        },
+        {
+          "code": "15",
+          "title": "Consórcio"
+        },
+        {
+          "code": "16",
+          "title": "Regulação e supervisão dos mercados financeiro e securitário"
+        },
+        {
+          "code": "17",
+          "title": "Atendimento, comercialização e adequação de produtos financeiros e securitários ao perfil do cliente"
+        },
+        {
+          "code": "18",
+          "title": "Portabilidade"
+        },
+        {
+          "code": "19",
+          "title": "Resolução CMN nº 4.966/2021"
+        }
+      ]
+    },
+    {
+      "discipline": "Matemática Financeira",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Razão, proporção, porcentagem e variação percentual"
+        },
+        {
+          "code": "2",
+          "title": "Juros simples e juros compostos"
+        },
+        {
+          "code": "3",
+          "title": "Taxas de juros: nominal, efetiva, proporcional, equivalente e real"
+        },
+        {
+          "code": "4",
+          "title": "Capitalização e desconto simples e composto"
+        },
+        {
+          "code": "5",
+          "title": "Valor presente e valor futuro"
+        },
+        {
+          "code": "6",
+          "title": "Séries de pagamentos (anuidades) e sistemas de amortização"
+        },
+        {
+          "code": "7",
+          "title": "Fluxo de caixa e equivalência de capitais"
+        },
+        {
+          "code": "8",
+          "title": "Cálculo financeiro aplicado a operações de crédito e investimentos"
+        },
+        {
+          "code": "9",
+          "title": "Análise de financiamentos e empréstimos"
+        },
+        {
+          "code": "10",
+          "title": "Matemática financeira aplicada ao mercado financeiro e bancário"
+        }
+      ]
+    },
+    {
+      "discipline": "Noções de Probabilidade e Estatística",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Conceitos básicos de estatística e análise de dados"
+        },
+        {
+          "code": "2",
+          "title": "População, amostra e técnicas de amostragem"
+        },
+        {
+          "code": "3",
+          "title": "Organização, representação e interpretação de dados em tabelas e gráficos"
+        },
+        {
+          "code": "4",
+          "title": "Medidas de tendência central: média, mediana e moda"
+        },
+        {
+          "code": "5",
+          "title": "Medidas de dispersão: amplitude, variância, desvio padrão e coeficiente de variação"
+        },
+        {
+          "code": "6",
+          "title": "Probabilidade: conceitos fundamentais, eventos, espaço amostral e cálculo de probabilidades"
+        },
+        {
+          "code": "7",
+          "title": "Probabilidade condicional e independência de eventos"
+        },
+        {
+          "code": "8",
+          "title": "Distribuições de frequência e distribuição normal"
+        },
+        {
+          "code": "9",
+          "title": "Análise e interpretação de indicadores estatísticos"
+        },
+        {
+          "code": "10",
+          "title": "Aplicações de probabilidade e estatística em contextos financeiros, econômicos e organizacionais"
+        }
+      ]
+    },
+    {
+      "discipline": "Noções de Informática e Comportamentos Digitais",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Lei Geral de Proteção de Dados Pessoais (LGPD)",
+          "children": [
+            {
+              "code": "1.1",
+              "title": "Fundamentos, conceitos, princípios, bases legais, direitos dos titulares, tratamento de dados sensíveis, agentes de tratamento, encarregado, segurança, boas práticas, responsabilidade e sanções"
+            },
+            {
+              "code": "1.2",
+              "title": "Aplicações da LGPD ao setor bancário: cadastro de clientes, análise de crédito, prevenção à fraude, compartilhamento de dados, proteção do crédito e decisões automatizadas"
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "title": "Noções de Informática, Google Workspace e segurança digital: Conceitos básicos de informática, hardware, software, sistemas operacionais (Windows e Linux básico, em suas últimas versões), internet, intranet, navegadores, mecanismos de busca, correio eletrônico, computação em nuvem, redes de computadores, aplicativos de escritório, ferramentas de colaboração digital, segurança da informação, senhas, autenticação, vírus, malware, phishing, engenharia social, privacidade, proteção de dados e boas práticas de uso corporativo"
+        },
+        {
+          "code": "3",
+          "title": "Google Workspace: Gmail, Drive, Docs, Sheets, Slides, Forms, Calendar, Meet e Chat"
+        },
+        {
+          "code": "4",
+          "title": "Inteligência Artificial e novas tecnologias: Conceitos básicos de inteligência artificial, aprendizado de máquina, IA generativa, automação, chatbots, processamento de linguagem natural, Gemini no Google Workspace, aplicações bancárias da IA, análise de crédito, prevenção à fraude, atendimento ao cliente, riscos, vieses, explicabilidade, governança, segurança da informação, LGPD e decisões automatizadas"
+        }
+      ]
+    },
+    {
+      "discipline": "Vendas, Negociação e Atendimento",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Atendimento ao cliente: conceitos, princípios, qualidade, excelência e satisfação do cliente"
+        },
+        {
+          "code": "2",
+          "title": "Comunicação interpessoal, relacionamento com clientes e técnicas de atendimento presencial e digital"
+        },
+        {
+          "code": "3",
+          "title": "Perfil, necessidades e comportamento do consumidor de produtos e serviços financeiros"
+        },
+        {
+          "code": "4",
+          "title": "Técnicas de vendas e pós-venda"
+        },
+        {
+          "code": "5",
+          "title": "Prospecção, fidelização e retenção de clientes"
+        },
+        {
+          "code": "6",
+          "title": "Negociação: conceitos, etapas, estratégias e técnicas de negociação"
+        },
+        {
+          "code": "7",
+          "title": "Gestão do relacionamento com clientes (CRM)"
+        },
+        {
+          "code": "8",
+          "title": "Marketing de relacionamento e experiência do cliente"
+        },
+        {
+          "code": "9",
+          "title": "Produtos e serviços bancários: características, benefícios e adequação ao perfil do cliente"
+        },
+        {
+          "code": "10",
+          "title": "Ética, transparência e responsabilidade no atendimento e na oferta de produtos e serviços financeiros"
+        },
+        {
+          "code": "11",
+          "title": "Resolução de conflitos, tratamento de reclamações e mediação de situações de atendimento"
+        },
+        {
+          "code": "12",
+          "title": "Canais de atendimento e transformação digital no setor bancário"
+        },
+        {
+          "code": "13",
+          "title": "Educação financeira e orientação ao cliente na utilização de produtos e serviços financeiros"
+        }
+      ]
+    }
+  ]
+}

@@ -47,9 +47,9 @@ app.get('/api/concursos', requireAuth, (req, res) => {
     const s = getSettings(req.user.id, c.id);
     const mins = get('SELECT COALESCE(SUM(minutes),0) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ?', req.user.id, c.id).m;
     return {
-      id: c.id, nome: c.nome, descricao: c.descricao, banca: c.banca, disciplinas: c.disciplinas.length,
+      id: c.id, nome: c.nome, orgao: c.orgao, edital: c.edital, descricao: c.descricao, banca: c.banca, disciplinas: c.disciplinas.length,
       dataProva: s.dataProva, diasRestantes: Math.max(0, diffDays(today(), s.dataProva)),
-      edital: prog, questoes: answersSummary(req.user.id, c.id), horas: Math.round(mins / 6) / 10,
+      progresso: prog, questoes: answersSummary(req.user.id, c.id), horas: Math.round(mins / 6) / 10,
     };
   }));
 });

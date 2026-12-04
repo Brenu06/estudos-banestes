@@ -39,19 +39,32 @@ test('fluxo completo', async () => {
 
   r = await api('GET', '/concursos');
   assert.equal(r.data.length, 2);
-  assert.equal(r.data[0].edital.total, 0);
+  assert.ok(r.data[0].progresso.total > 0, 'conteúdo oficial carregado');
+  assert.equal(r.data[0].nome, 'Técnico Bancário');
 
   r = await api('GET', '/c/tecnico/info');
   const discs = r.data.disciplines;
   assert.equal(discs.length, 9);
+  assert.ok(discs.some((d) => d.name === 'Atualidades do Mercado Financeiro'));
+  assert.equal(r.data.concurso.prova.provas.reduce((n, p) => n + p.questoes, 0), 70);
+  assert.equal(r.data.settings.dataProva, '2027-01-24');
   r = await api('GET', '/c/analista/info');
-  assert.equal(r.data.disciplines.length, 16);
+  assert.equal(r.data.disciplines.length, 17);
+  assert.equal(r.data.settings.dataProva, '2027-02-21');
+  assert.equal(r.data.concurso.prova.provas.reduce((n, p) => n + p.questoes, 0), 80);
 
-  // gerar cronograma sem edital -> erro explicativo
-  r = await api('POST', '/c/tecnico/schedule/generate');
-  assert.equal(r.status, 400);
+  // conteúdo programático oficial (Anexo IV) carregado automaticamente
+  r = await api('GET', '/c/tecnico/syllabus');
+  const offLeaves = r.data.reduce((n, d) => n + d.topics.filter((t) => t.leaf).length, 0);
+  assert.ok(r.data.every((d) => d.topics.length > 0), 'todas as disciplinas com conteúdo');
+  const cb = r.data.find((d) => d.name === 'Conhecimentos Bancários/Securitários');
+  assert.ok(cb.topics.some((t) => t.title === 'Resolução CMN nº 4.966/2021'));
+  r = await api('GET', '/c/analista/syllabus');
+  assert.ok(r.data.find((d) => d.name === 'Banco de Dados').topics.some((t) => t.title === 'Oracle 19c'));
+  r = await api('GET', '/c/tecnico/syllabus/oficial');
+  assert.equal(r.data.disciplinas.length, 9);
 
-  // importação do edital (texto completo)
+  // importação manual (retificação) e restauração do texto oficial
   const text = `LÍNGUA PORTUGUESA: 1 Compreensão de textos. 2 Ortografia. 2.1 Acentuação. 2.2 Crase.
 MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; comercial.`;
   r = await api('POST', '/c/tecnico/syllabus/preview', { text, mode: 'completo' });
@@ -59,15 +72,23 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.equal(r.data.items.length, 2);
   r = await api('POST', '/c/tecnico/syllabus/import', { items: r.data.items });
   assert.equal(r.data.imported, 9);
+  r = await api('POST', '/c/tecnico/syllabus/restore', { disciplineIds: [discs.find((d) => d.name === 'Matemática Financeira').id] });
+  assert.equal(r.data.imported, 10);
 
   r = await api('GET', '/c/tecnico/syllabus');
   const lp = r.data.find((d) => d.name === 'Língua Portuguesa');
   const leaf = lp.topics.find((t) => t.title === 'Crase');
   assert.ok(leaf.leaf);
+  const totalLeaves = r.data.reduce((n, d) => n + d.topics.filter((t) => t.leaf).length, 0);
+  assert.equal(totalLeaves, offLeaves - 21 + 3);
 
-  // o outro concurso continua vazio (independência)
+  // independência: o conteúdo do outro concurso não foi alterado
   r = await api('GET', '/c/analista/syllabus');
-  assert.equal(r.data.reduce((n, d) => n + d.topics.length, 0), 0);
+  assert.equal(r.data.find((d) => d.name === 'Língua Portuguesa').topics.length, 21);
+
+  // calendário mostra as datas oficiais do certame
+  r = await api('GET', '/c/tecnico/calendar?month=2027-03');
+  assert.ok(r.data.days.find((d) => d.date === '2027-03-01').important.some((x) => x.includes('Resultado Preliminar')));
 
   // cronograma
   r = await api('POST', '/c/tecnico/schedule/generate');
@@ -75,8 +96,7 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.ok(r.data.itens > 0);
   r = await api('GET', '/c/tecnico/schedule?from=2026-01-01&to=2027-12-31');
   const estudo = r.data.items.filter((i) => i.kind === 'estudo');
-  const leaves = 7;
-  assert.equal(new Set(estudo.map((i) => i.topic_id)).size, leaves, 'todos os subtópicos distribuídos');
+  assert.equal(new Set(estudo.map((i) => i.topic_id)).size, totalLeaves, 'todos os subtópicos distribuídos');
   const perDay = {};
   for (const i of r.data.items) perDay[i.date] = (perDay[i.date] || 0) + i.minutes;
   assert.ok(Object.values(perDay).every((m) => m <= 120), 'nenhum dia sobrecarregado');
@@ -109,9 +129,18 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   r = await api('GET', '/c/tecnico/reviews');
   assert.ok(r.data.due.length + r.data.upcoming.length >= 1);
 
-  // simulado completo sem estrutura -> erro; personalizado ok
+  // simulado completo segue a estrutura oficial (avisa quando faltam questões no banco)
   r = await api('POST', '/c/tecnico/simulados', { kind: 'completo' });
-  assert.equal(r.status, 400);
+  assert.equal(r.status, 200);
+  assert.ok(r.data.warnings.length > 0);
+  const scid = r.data.id;
+  r = await api('POST', `/c/tecnico/simulados/${scid}/finish`, { answers: { [qid]: 'A' }, timeUsedSec: 100 });
+  assert.equal(r.data.notaMax, 10);
+  assert.equal(r.data.provas.length, 2);
+  assert.equal(r.data.provas[0].nota, 10);
+  assert.equal(r.data.nota, 3.33, 'média ponderada: (10×1 + 0×2) / 3');
+  assert.equal(r.data.criterio.atingiu, false);
+  assert.equal(r.data.completoConformeEdital, false);
   r = await api('POST', '/c/tecnico/simulados', { kind: 'personalizado', config: { count: 5 } });
   assert.equal(r.status, 200);
   const sid = r.data.id;
@@ -135,7 +164,7 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   // dashboard, relatórios, calendário, exportação
   r = await api('GET', '/c/tecnico/dashboard');
   assert.equal(r.status, 200);
-  assert.equal(r.data.questoes.total, 2);
+  assert.equal(r.data.questoes.total, 3);
   assert.ok(r.data.horasEstudadas > 0);
   r = await api('GET', '/c/tecnico/reports');
   assert.equal(r.status, 200);
@@ -158,7 +187,9 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   const pd = {};
   for (const i of r.data.items) pd[i.date] = (pd[i.date] || 0) + i.minutes;
   assert.ok(Object.values(pd).every((m) => m <= 120), 'analista: nenhum dia sobrecarregado');
-  assert.equal(new Set(r.data.items.filter((i) => i.kind === 'estudo').map((i) => i.topic_id)).size, 16 * 6 * 4);
+  assert.equal(new Set(r.data.items.filter((i) => i.kind === 'estudo').map((i) => i.topic_id)).size, 16 * 6 * 4 + 1, '+1: Inglês Técnico (oficial)');
+  r = await api('POST', '/c/analista/syllabus/restore', {});
+  assert.equal(r.data.imported, 255);
 
   // concurso inexistente
   r = await api('GET', '/c/xyz/info');

@@ -1,9 +1,11 @@
 # BANESTES PREPARATÓRIO 2027
 
-Plataforma web pessoal de preparação para dois concursos do BANESTES (banca FCC), que funcionam de forma **totalmente independente**:
+Plataforma web pessoal de preparação para dois concursos do BANESTES (banca Fundação Carlos Chagas – FCC), que funcionam de forma **totalmente independente**:
 
-1. **Técnico Bancário** (9 disciplinas)
-2. **Analista de TI – Desenvolvimento de Sistemas** (16 disciplinas)
+1. **Técnico Bancário**: Edital nº 01/2026, 9 disciplinas, prova em 24/01/2027.
+2. **Analista de TI – Desenvolvimento de Sistemas**: Edital nº 01/2027, revisado em 10/11/2026, 17 disciplinas, prova em 21/02/2027.
+
+Os dados oficiais dos editais já vêm carregados: conteúdo programático completo (Anexo IV), estrutura da prova, critérios de aprovação e cronograma do certame (Anexo V).
 
 Cada concurso tem seu próprio conteúdo programático, cronograma, banco de questões, simulados, revisões, caderno de erros, flashcards, estatísticas e configurações.
 
@@ -72,23 +74,27 @@ Sem a chave, a plataforma funciona normalmente. Só as funções de IA ficam des
 
 ---
 
-## Primeiros passos (importante)
+## Primeiros passos
 
-1. **Cadastre o conteúdo programático** (página **Edital**). Cole o texto oficial do edital, por disciplina ou o texto completo. O sistema identifica a hierarquia (numeração `1`, `1.1`, `1.1.1`; marcadores; ou frases no formato `Assunto: subtópico; subtópico`), preserva o texto original e mostra uma pré-visualização antes de gravar. Também é possível importar e exportar a estrutura em JSON. Depois, ajuste a estrutura em **Disciplinas › Editar estrutura**.
-2. **Revise as configurações**: data da prova, minutos por dia da semana, férias, dias sem estudo, intervalos de revisão, simulados e metas.
-3. **Gere o cronograma** (página **Cronograma**).
-4. **Cadastre questões** reais de provas anteriores (formulário ou JSON) ou gere questões autorais com IA.
-5. Para o **simulado completo**, informe a estrutura oficial da prova em **Configurações › Estrutura da prova**.
+1. Crie sua conta e escolha o concurso. O conteúdo programático oficial já está cadastrado.
+2. **Revise as configurações**: carga horária por dia da semana, férias, dias sem estudo, intervalos de revisão, simulados e metas.
+3. **Gere o cronograma** na página **Cronograma**.
+4. **Cadastre questões** reais de provas anteriores (pelo formulário ou em JSON) ou gere questões autorais com IA.
 
-### Por que o edital e as questões não vêm pré-cadastrados?
+### Dados oficiais incluídos (fonte: editais da FCC)
 
-Seguindo as regras do projeto (não inventar tópicos, pesos, notas de corte nem questões oficiais), a plataforma não traz conteúdo que não pôde ser verificado no edital oficial:
+| | Técnico Bancário | Analista de TI – Desenv. de Sistemas |
+|---|---|---|
+| Edital | Nº 01/2026 – BANESTES (14/10/2026) | Nº 01/2027 – BANESTES (revisado em 10/11/2026) |
+| Prova objetiva | 24/01/2027, manhã | 21/02/2027, manhã |
+| Conhecimentos Gerais (peso 1) | 30 questões: Português 10, Matemática/RLQ 10, Atualidades do Mercado Financeiro 5, Ética/Compliance/ESG 5 | 30 questões: Português 10, Raciocínio Lógico e Estatística 10, Atualidades 5, Ética/Compliance/ESG 5 |
+| Conhecimentos Específicos (peso 2) | 40 questões: Bancários 15, Mat. Financeira 5, Probabilidade e Estatística 5, Informática 5, Vendas/Negociação/Atendimento 10 | 50 questões, sem divisão por assunto no edital |
+| Critério | Cada prova vale de 0 a 10; nota final = média ponderada; aprovação com nota ≥ 6,00 | idem |
 
-- **Disciplinas**: cadastradas com os nomes informados para cada cargo.
-- **Tópicos e subtópicos**: inseridos a partir do texto oficial que você cola.
-- **Estrutura da prova** (número de questões, pesos, duração e critérios): fica vazia até você preenchê-la com os dados do edital.
-- **Questões oficiais**: exigem banca, ano e fonte. Questões geradas por IA são sempre marcadas como *autorais*.
-- **Data da prova**: Técnico em 24/01/2027 (informada por você). Analista em 21/02/2027, data divulgada em notícias sobre o edital de nível superior e que deve ser **conferida** no edital oficial. As duas são editáveis.
+- O **conteúdo programático** está em `server/src/data/syllabus/*.json`, gerado por `server/scripts/build-syllabus.js` a partir da transcrição literal do Anexo IV. Cada frase do edital vira um tópico, e itens "Assunto: a; b; c" viram subtópicos. Nada é acrescentado nem resumido. Em caso de retificação, use **Edital › Atualizar manualmente** ou edite o script e rode `node scripts/build-syllabus.js`. O botão **Restaurar oficial** recarrega o texto do edital.
+- O **simulado completo** reproduz a prova: número de questões por prova e disciplina, 4 h de duração, nota de 0 a 10 por prova, média ponderada e verificação da nota mínima. No Analista, as 50 questões específicas são sorteadas entre todas as disciplinas específicas, pois o edital não define a divisão.
+- As **datas do certame** aparecem no Dashboard (próximas datas), no Calendário e na página Edital.
+- **Questões oficiais** exigem banca, ano e fonte. Questões geradas por IA são sempre marcadas como *autorais*.
 
 ---
 
@@ -103,21 +109,22 @@ Seguindo as regras do projeto (não inventar tópicos, pesos, notas de corte nem
 | **Disciplinas** | Hierarquia disciplina > assunto > subtópico; status (não iniciado, em andamento, concluído); % de conclusão; questões e acertos; domínio; edição da estrutura e da dificuldade |
 | **Conteúdo** | Material teórico, resumo, exemplos, questões relacionadas, anotações, histórico; marcar como estudado (inicia a revisão espaçada); adicionar à revisão; marcar como difícil; mapa mental e textos com IA |
 | **Banco de questões** | Filtros por disciplina, assunto/subtópico, banca, ano, dificuldade, origem, resolvidas, não resolvidas, erradas e favoritas; correção com gabarito, comentário e explicação por alternativa; histórico; refazer erradas; cadastro e importação JSON; geração com IA |
-| **Simulados** | Completo (estrutura do edital, com pesos e nota mínima se cadastrados), personalizado (quantidade, disciplinas, assuntos, dificuldade, tempo, inéditas ou já resolvidas), caderno de erros e periódicos (semanal, quinzenal, mensal e finais); cronômetro; salvamento automático; resultado por disciplina, assuntos para reforço, comparativo e revisão completa |
+| **Simulados** | Completo (estrutura oficial: questões por prova, pesos, escala 0–10 e nota mínima 6,00), personalizado (quantidade, disciplinas, assuntos, dificuldade, tempo, inéditas ou já resolvidas), caderno de erros e periódicos (semanal, quinzenal, mensal e finais); cronômetro; salvamento automático; resultado por disciplina, assuntos para reforço, comparativo e revisão completa |
 | **Revisões pendentes** | Revisão espaçada (padrão 1, 7, 15 e 30 dias, configurável), alimentada por conteúdo estudado, questões erradas, baixo desempenho, conteúdos difíceis e erros em simulados |
 | **Caderno de erros** | Questão, disciplina, assunto, resposta escolhida, gabarito, explicação, data e número de erros; observações; ranking dos assuntos com mais erros; simulado só com o caderno |
 | **Flashcards** | Criação manual ou por IA; revisão com fácil, médio e difícil; agendamento automático |
 | **Assistente IA** | Chat de professor particular com o contexto do seu desempenho; explicar, resumir, mapa mental, exemplos, comparar conceitos, identificar lacunas e recomendar reforço; cita fonte e versão de normas |
 | **Relatórios** | Horas por dia, semana e mês; acertos geral, por disciplina, semanal e mensal; conteúdos concluídos e pendentes; assuntos com mais erros; comparação de simulados; domínio por assunto; conquistas; exportação CSV e JSON |
 | **Gamificação** | Sequência, metas diárias e semanais, pontos, conquistas, medalhas por simulado e consistência, tudo discreto |
-| **Configurações** | Nome, senha, data da prova, horários, dias de estudo, minutos por dia, férias, distribuição, prioridade por disciplina, metas, intervalos de revisão, simulados, notificações do navegador, estrutura da prova e exportação |
+| **Edital** | Dados oficiais do cargo, estrutura da prova, cronograma do certame, conteúdo programático (restaurar o oficial, atualizar manualmente, importar e exportar JSON) |
+| **Configurações** | Nome, senha, data da prova, horários, dias de estudo, minutos por dia, férias, distribuição, prioridade por disciplina, metas, intervalos de revisão, simulados, notificações do navegador, estrutura oficial da prova e exportação |
 
 ### Como o cronograma é calculado (`server/src/services/planner.js`)
 
 1. **Unidades de estudo**: todos os tópicos-folha (subtópicos) pendentes do edital.
-2. **Necessidade de tempo** de cada subtópico: duração de referência × dificuldade (fácil 0,75; médio 1; difícil 1,4) × prioridade da disciplina × desempenho (acertos < 50% → +30%; < 70% → +15%; ≥ 85% → −15%) × 1,25 se marcado como difícil, descontando o que já foi estudado.
+2. **Necessidade de tempo** de cada subtópico: duração de referência × extensão do item no edital (até 2× para itens longos) × dificuldade (fácil 0,75; médio 1; difícil 1,4) × prioridade da disciplina × desempenho (acertos < 50% → +30%; < 70% → +15%; ≥ 85% → −15%) × 1,25 se marcado como difícil, descontando o que já foi estudado.
 3. **Capacidade diária**: minutos do dia da semana (ou das férias), menos o simulado do dia (quando programado) e a reserva percentual para revisões. Os últimos N dias antes da prova ficam só para revisão geral e simulados.
-4. **Ajuste ao prazo**: o tempo é escalonado para caber no período. Se o prazo for curto, os blocos diminuem até 10 min por subtópico e o sistema avisa quantas horas faltariam.
+4. **Ajuste ao prazo**: o tempo é escalonado para caber no período, de modo que **todos** os subtópicos entrem no calendário. Se o prazo for curto, os blocos diminuem até 10 min, e o sistema informa qual percentual do tempo de referência foi possível.
 5. **Distribuição**: intercalada (prioriza a disciplina com menor progresso relativo, até N disciplinas por dia, evitando repetir as do dia anterior) ou sequencial. Blocos de no máximo 60 min; subtópicos maiores são divididos em partes.
 6. **Questões recomendadas**: cerca de 15 questões a cada 40 min.
 7. **Regenerar ou redistribuir** mantém tudo o que foi concluído e os estudos extras, e redistribui o pendente a partir de hoje **sem ultrapassar a capacidade de nenhum dia**.
@@ -135,10 +142,12 @@ server/                      Back-end (Node.js + Express + SQLite nativo)
   src/index.js               Servidor HTTP, segurança, rotas e front-end compilado
   src/db.js                  Esquema do banco (todas as tabelas com user_id + concurso_id)
   src/auth.js                Senhas (scrypt) e sessão assinada (HMAC) em cookie httpOnly
-  src/data/concursos.js      Cadastro dos 2 concursos e suas disciplinas
+  src/data/concursos.js      Dados oficiais dos 2 concursos (cargo, disciplinas, prova, critérios, cronograma)
+  src/data/syllabus/         Conteúdo programático oficial (Anexo IV) em JSON
+  scripts/build-syllabus.js  Gera o JSON a partir do texto literal do edital
   src/routes/                API REST (/api/auth, /api/concursos, /api/c/:concurso/...)
   src/services/              Regras de negócio
-    syllabusParser.js        Leitura do texto do edital em hierarquia
+    syllabusParser.js        Leitura do texto do edital em hierarquia (atualização manual)
     syllabus.js              Conteúdo programático (árvore, edição, exportação)
     planner.js               Planejador de estudos
     questions.js             Módulo de questões e caderno de erros

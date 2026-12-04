@@ -128,15 +128,23 @@ function Result({ s }) {
         <div className="row">{r.medalha && <span className="badge amber" style={{ fontSize: '0.95rem' }}>{MEDAL[r.medalha]}</span>}<Link className="btn" to={`/c/${cid}/simulados`}>Voltar</Link></div>
       </div>
       <div className="grid g4">
-        <Stat label="Nota total" value={r.pesosAplicados ? `${r.nota} / ${r.notaMax}` : `${r.acertos} / ${r.total}`} sub={r.pesosAplicados ? 'com pesos cadastrados do edital' : 'pontuação: 1 ponto por acerto'} />
+        <Stat label="Nota total" value={r.pesosAplicados ? `${r.nota} / ${r.notaMax}` : `${r.acertos} / ${r.total}`} sub={r.pesosAplicados ? 'média ponderada das provas (escala do edital)' : 'pontuação: 1 ponto por acerto'} />
         <Stat label="Aproveitamento" value={`${r.pct}%`} sub={avgPrev != null ? `Média dos 5 anteriores: ${avgPrev}%` : 'Primeiro simulado'} />
         <Stat label="Acertos · Erros · Em branco" value={`${r.acertos} · ${r.erros} · ${r.branco}`} />
         <Stat label="Tempo utilizado" value={fmtSec(r.tempoSeg)} sub={s.duration_min ? `de ${s.duration_min} min` : 'sem limite'} />
       </div>
       {r.criterio && (
         <div className={`alert ${r.criterio.atingiu ? 'ok' : 'warn'}`}>
-          Critério cadastrado a partir do edital (nota mínima {r.criterio.notaMinimaTotal}): {r.criterio.atingiu ? 'atingido' : 'não atingido'}.
+          Nota mínima para aprovação, conforme o edital ({String(r.criterio.notaMinimaTotal.toFixed?.(2) ?? r.criterio.notaMinimaTotal).replace('.', ',')}): <strong>{r.criterio.atingiu ? 'atingida' : 'não atingida'}</strong>.
+          {r.completoConformeEdital === false && ' Atenção: o banco não tinha questões suficientes para reproduzir a prova inteira; a nota foi calculada sobre as questões disponíveis.'}
+          {r.criterio.fonte && <div><small>Fonte: {r.criterio.fonte}.</small></div>}
         </div>
+      )}
+      {r.provas && (
+        <Card title="Nota por prova">
+          <table className="table"><thead><tr><th>Prova</th><th>Acertos</th><th>Nota (0 a {r.notaMax})</th><th>Peso</th></tr></thead>
+            <tbody>{r.provas.map((p) => <tr key={p.nome}><td>{p.nome}</td><td>{p.acertos}/{p.questoes}{p.questoes !== p.questoesEdital ? ` (edital: ${p.questoesEdital})` : ''}</td><td>{p.nota}</td><td>{p.peso}</td></tr>)}</tbody></table>
+        </Card>
       )}
       <div className="grid g2">
         <Card title="Desempenho por disciplina">

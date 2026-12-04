@@ -1,0 +1,1118 @@
+{
+  "fonte": "Edital nº 01/2027 – BANESTES (revisado em 10/11/2026), Anexo IV – Conteúdo Programático (04 – Analista de TI – Desenvolvimento de Sistemas)",
+  "disciplinas": [
+    {
+      "discipline": "Língua Portuguesa",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Ortografia e acentuação"
+        },
+        {
+          "code": "2",
+          "title": "Emprego do sinal indicativo de crase"
+        },
+        {
+          "code": "3",
+          "title": "Compreensão e interpretação de textos de gêneros variados"
+        },
+        {
+          "code": "4",
+          "title": "Relação do texto com seu contexto histórico"
+        },
+        {
+          "code": "5",
+          "title": "Denotação e conotação"
+        },
+        {
+          "code": "6",
+          "title": "Discurso direto, discurso indireto e discurso indireto livre"
+        },
+        {
+          "code": "7",
+          "title": "Intertextualidade"
+        },
+        {
+          "code": "8",
+          "title": "Figuras de linguagem"
+        },
+        {
+          "code": "9",
+          "title": "Morfossintaxe"
+        },
+        {
+          "code": "10",
+          "title": "Elementos estruturais e processos de formação de palavras"
+        },
+        {
+          "code": "11",
+          "title": "Sinonímia e antonímia"
+        },
+        {
+          "code": "12",
+          "title": "Pontuação"
+        },
+        {
+          "code": "13",
+          "title": "Pronomes"
+        },
+        {
+          "code": "14",
+          "title": "Concordância nominal e concordância verbal"
+        },
+        {
+          "code": "15",
+          "title": "Flexão nominal e flexão verbal"
+        },
+        {
+          "code": "16",
+          "title": "Vozes do verbo"
+        },
+        {
+          "code": "17",
+          "title": "Correlação de tempos e modos verbais"
+        },
+        {
+          "code": "18",
+          "title": "Regência nominal e regência verbal"
+        },
+        {
+          "code": "19",
+          "title": "Coordenação e subordinação"
+        },
+        {
+          "code": "20",
+          "title": "Conectivos"
+        },
+        {
+          "code": "21",
+          "title": "Redação (confronto e reconhecimento de frases corretas e incorretas; organização e reorganização de orações e períodos; equivalência e transformação de estruturas)"
+        }
+      ]
+    },
+    {
+      "discipline": "Raciocínio Lógico e Estatística",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir novas informações das relações fornecidas e avaliar as condições usadas para estabelecer a estrutura daquelas relações"
+        },
+        {
+          "code": "2",
+          "title": "Compreensão e elaboração da lógica das situações por meio de: raciocínio verbal, raciocínio matemático, raciocínio sequencial, orientação espacial e temporal, formação de conceitos, discriminação de elementos"
+        },
+        {
+          "code": "3",
+          "title": "Compreensão do processo lógico que, a partir de um conjunto de hipóteses, conduz, de forma válida, a conclusões determinadas"
+        },
+        {
+          "code": "4",
+          "title": "Números inteiros e racionais",
+          "children": [
+            {
+              "code": "4.1",
+              "title": "Operações (adição, subtração, multiplicação, divisão, potenciação)"
+            },
+            {
+              "code": "4.2",
+              "title": "Expressões numéricas"
+            },
+            {
+              "code": "4.3",
+              "title": "Múltiplos e divisores de números naturais"
+            },
+            {
+              "code": "4.4",
+              "title": "Problemas"
+            }
+          ]
+        },
+        {
+          "code": "5",
+          "title": "Frações e operações com frações"
+        },
+        {
+          "code": "6",
+          "title": "Números e grandezas proporcionais",
+          "children": [
+            {
+              "code": "6.1",
+              "title": "Razões e proporções"
+            },
+            {
+              "code": "6.2",
+              "title": "Divisão em partes proporcionais"
+            },
+            {
+              "code": "6.3",
+              "title": "Regra de três"
+            },
+            {
+              "code": "6.4",
+              "title": "Porcentagem e problemas envolvendo regra de três simples, cálculos de porcentagem, acréscimos e descontos"
+            }
+          ]
+        },
+        {
+          "code": "7",
+          "title": "Noções de Estatística",
+          "children": [
+            {
+              "code": "7.1",
+              "title": "Medidas de tendência central (moda, mediana, média aritmética simples e ponderada) e de dispersão (desvio médio, amplitude, variância, desvio padrão)"
+            },
+            {
+              "code": "7.2",
+              "title": "Leitura e interpretação de gráficos (histogramas, setores, infográficos) e tabelas"
+            }
+          ]
+        },
+        {
+          "code": "8",
+          "title": "Contagem: princípio multiplicativo e aditivo, permutações e combinações simples"
+        },
+        {
+          "code": "9",
+          "title": "Matemática Financeira",
+          "children": [
+            {
+              "code": "9.1",
+              "title": "Regimes de capitalização em juros simples e compostos"
+            },
+            {
+              "code": "9.2",
+              "title": "Montante, juros e número de períodos"
+            },
+            {
+              "code": "9.3",
+              "title": "Taxas nominal, efetiva e real (com inflação) e conversão de taxas"
+            },
+            {
+              "code": "9.4",
+              "title": "Equivalência de taxas e de capitais (data focal)"
+            },
+            {
+              "code": "9.5",
+              "title": "Capitalização contínua"
+            },
+            {
+              "code": "9.6",
+              "title": "Séries de pagamentos uniformes e não uniformes"
+            },
+            {
+              "code": "9.7",
+              "title": "Descontos: descontos simples comercial (bancário) e racional, e descontos compostos comercial e racional"
+            },
+            {
+              "code": "9.8",
+              "title": "Amortizações: Sistema Price (francês), Sistema de Amortização Constante (SAC) e Sistema Misto"
+            },
+            {
+              "code": "9.9",
+              "title": "Fluxo de caixa, valor presente e valor futuro"
+            },
+            {
+              "code": "9.10",
+              "title": "Avaliação econômica de projetos: Valor Presente Líquido, Taxa Interna de Retorno"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "discipline": "Atualidades do Mercado Financeiro",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Sistema Financeiro Nacional: estrutura, órgãos normativos, supervisores e operadores"
+        },
+        {
+          "code": "2",
+          "title": "Política monetária, Comitê de Política Monetária (Copom) do Banco Central do Brasil, taxa Selic, inflação, taxas de juros e seus impactos na economia"
+        },
+        {
+          "code": "3",
+          "title": "Mercado financeiro e de capitais: conceitos, produtos, serviços e principais indicadores"
+        },
+        {
+          "code": "4",
+          "title": "Open Finance, Pix, moedas digitais, inovação e transformação digital no sistema financeiro"
+        },
+        {
+          "code": "5",
+          "title": "Fintechs, bancos digitais, instituições de pagamento e tendências do setor bancário"
+        },
+        {
+          "code": "6",
+          "title": "Educação financeira, inclusão financeira e proteção do consumidor financeiro"
+        },
+        {
+          "code": "7",
+          "title": "Sustentabilidade, finanças sustentáveis e ESG no mercado financeiro"
+        },
+        {
+          "code": "8",
+          "title": "Cenários econômico e geopolítico nacional e internacional e seus reflexos no sistema financeiro"
+        },
+        {
+          "code": "9",
+          "title": "Atualidades e tendências do mercado financeiro brasileiro"
+        }
+      ]
+    },
+    {
+      "discipline": "Ética, Compliance e ESG",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Ética e moral: conceitos, princípios e aplicação no ambiente organizacional"
+        },
+        {
+          "code": "2",
+          "title": "Ética no serviço público e nas instituições financeiras"
+        },
+        {
+          "code": "3",
+          "title": "Integridade, transparência, responsabilidade e conflitos de interesse"
+        },
+        {
+          "code": "4",
+          "title": "Governança corporativa: conceitos, princípios e boas práticas"
+        },
+        {
+          "code": "5",
+          "title": "Compliance: conceito, objetivos, controles internos, gestão de riscos, canais de denúncia e programas de integridade"
+        },
+        {
+          "code": "6",
+          "title": "Prevenção e combate à corrupção, fraudes e lavagem de dinheiro"
+        },
+        {
+          "code": "7",
+          "title": "Proteção de dados pessoais e privacidade"
+        },
+        {
+          "code": "8",
+          "title": "Noções da Lei Geral de Proteção de Dados Pessoais (LGPD)"
+        },
+        {
+          "code": "9",
+          "title": "ESG (Environmental, Social and Governance): conceitos, fundamentos e aplicação nas organizações"
+        },
+        {
+          "code": "10",
+          "title": "Sustentabilidade e responsabilidade socioambiental corporativa"
+        },
+        {
+          "code": "11",
+          "title": "Aspectos ambientais, sociais e de governança (ESG) aplicados ao setor financeiro"
+        },
+        {
+          "code": "12",
+          "title": "Desenvolvimento sustentável, Agenda 2030 e Objetivos de Desenvolvimento Sustentável (ODS)"
+        },
+        {
+          "code": "13",
+          "title": "Guia de Conduta Ética do Banestes (disponível em: https://www.banestes.com.br/institucional/pdf/guia_de_conduta_etica.pdf)"
+        }
+      ]
+    },
+    {
+      "discipline": "Processo de Desenvolvimento de Software",
+      "topics": [
+        {
+          "code": "1",
+          "title": "CMMI-DEV v2.0"
+        },
+        {
+          "code": "2",
+          "title": "ABNT NBR ISO/IEC/IEEE 12207:2021"
+        },
+        {
+          "code": "3",
+          "title": "MR-MPS-SW versão 2023"
+        },
+        {
+          "code": "4",
+          "title": "UML 2.5"
+        },
+        {
+          "code": "5",
+          "title": "BPMN"
+        },
+        {
+          "code": "6",
+          "title": "Métodos ágeis (Scrum, Kanban, XP e similares)"
+        },
+        {
+          "code": "7",
+          "title": "Engenharia de requisitos"
+        },
+        {
+          "code": "8",
+          "title": "Engenharia de software"
+        },
+        {
+          "code": "9",
+          "title": "Modelagem e especificação de processos e sistemas"
+        },
+        {
+          "code": "10",
+          "title": "Desenvolvimento low-code e no-code"
+        },
+        {
+          "code": "11",
+          "title": "Modelagem de dados estruturados, semiestruturados (XML, JSON) e não estruturados"
+        },
+        {
+          "code": "12",
+          "title": "Boas práticas de documentação técnica, dicionário de dados e rastreabilidade de requisitos"
+        },
+        {
+          "code": "13",
+          "title": "Qualidade de software segundo o modelo ISO/IEC 25010:2024"
+        },
+        {
+          "code": "14",
+          "title": "Tipos de testes de software (funcionais, não funcionais, unitários, de integração, de sistema, de aceitação, de desempenho, de carga, de estresse, de segurança e de usabilidade)"
+        },
+        {
+          "code": "15",
+          "title": "Gestão da configuração de software"
+        },
+        {
+          "code": "16",
+          "title": "Versionamento semântico"
+        },
+        {
+          "code": "17",
+          "title": "Revisão de código (code review)"
+        }
+      ]
+    },
+    {
+      "discipline": "Gestão e Governança de Tecnologia da Informação",
+      "topics": [
+        {
+          "code": "1",
+          "title": "PMBOK – 8ª edição"
+        },
+        {
+          "code": "2",
+          "title": "ITIL (Version 5)"
+        },
+        {
+          "code": "3",
+          "title": "COBIT 2019"
+        },
+        {
+          "code": "4",
+          "title": "Planejamento estratégico de TIC (PETIC, PDTIC)"
+        },
+        {
+          "code": "5",
+          "title": "Gestão de portfólio de projetos e produtos digitais"
+        },
+        {
+          "code": "6",
+          "title": "Gestão de níveis de serviço (SLAs e OLAs)"
+        },
+        {
+          "code": "7",
+          "title": "Melhoria contínua"
+        },
+        {
+          "code": "8",
+          "title": "Gestão financeira de TI (TCO, ROI, CAPEX, OPEX e FinOps)"
+        },
+        {
+          "code": "9",
+          "title": "Gestão de riscos de TI baseada na ABNT NBR ISO 31000:2018"
+        },
+        {
+          "code": "10",
+          "title": "Gestão de contratos e fornecedores de TIC com foco na Lei nº 14.133/2021"
+        },
+        {
+          "code": "11",
+          "title": "Critérios de desempenho e conformidade em contratações de TIC"
+        },
+        {
+          "code": "12",
+          "title": "Gestão de stakeholders e comunicação"
+        },
+        {
+          "code": "13",
+          "title": "Redação técnica e normativa em TIC"
+        },
+        {
+          "code": "14",
+          "title": "Conceitos de arquitetura corporativa, alinhamento estratégico entre TIC e negócio, interoperabilidade e padronização de soluções no setor público"
+        },
+        {
+          "code": "15",
+          "title": "Fundamentos conceituais de arquitetura corporativa com base no TOGAF"
+        }
+      ]
+    },
+    {
+      "discipline": "Programação",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Conhecimento das linguagens PHP, Python, C, Java e C#"
+        },
+        {
+          "code": "2",
+          "title": "Arcabouço de desenvolvimento .NET"
+        },
+        {
+          "code": "3",
+          "title": "Fundamentos de programação: sintaxe, estrutura de programas, compilação e execução"
+        },
+        {
+          "code": "4",
+          "title": "Tipos primitivos de dados"
+        },
+        {
+          "code": "5",
+          "title": "Variáveis, literais e strings"
+        },
+        {
+          "code": "6",
+          "title": "Operadores e precedência"
+        },
+        {
+          "code": "7",
+          "title": "Estruturas de controle e repetição"
+        },
+        {
+          "code": "8",
+          "title": "Definição de classes, interfaces, métodos e atributos"
+        },
+        {
+          "code": "9",
+          "title": "Encapsulamento, herança e polimorfismo"
+        },
+        {
+          "code": "10",
+          "title": "Packages"
+        },
+        {
+          "code": "11",
+          "title": "Sobrecarga e sobrescrita de métodos"
+        },
+        {
+          "code": "12",
+          "title": "Tratamento de exceções"
+        },
+        {
+          "code": "13",
+          "title": "Acesso a banco de dados"
+        },
+        {
+          "code": "14",
+          "title": "Princípios de orientação a objetos e princípios SOLID"
+        },
+        {
+          "code": "15",
+          "title": "Testes automatizados unitários e de integração"
+        },
+        {
+          "code": "16",
+          "title": "TDD e BDD"
+        },
+        {
+          "code": "17",
+          "title": "Uso de sistemas de controle de versão (Git)"
+        },
+        {
+          "code": "18",
+          "title": "Fluxos de trabalho colaborativos (GitFlow, pull requests e code review)"
+        },
+        {
+          "code": "19",
+          "title": "Uso responsável de assistentes de código baseados em inteligência artificial"
+        }
+      ]
+    },
+    {
+      "discipline": "Banco de Dados",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Modelo entidade-relacionamento"
+        },
+        {
+          "code": "2",
+          "title": "Normalização"
+        },
+        {
+          "code": "3",
+          "title": "Comandos SQL: DML, DDL e DCL"
+        },
+        {
+          "code": "4",
+          "title": "Controle de transações"
+        },
+        {
+          "code": "5",
+          "title": "SQL, PL/SQL e PL/pgSQL"
+        },
+        {
+          "code": "6",
+          "title": "PostgreSQL versões 14 e 15"
+        },
+        {
+          "code": "7",
+          "title": "Oracle 19c"
+        },
+        {
+          "code": "8",
+          "title": "H2 Database"
+        },
+        {
+          "code": "9",
+          "title": "Uso de subconsultas, Common Table Expressions (CTEs) e funções analíticas (window functions)"
+        },
+        {
+          "code": "10",
+          "title": "Conceitos de modelagem dimensional (fatos, dimensões, métricas, esquemas estrela e floco de neve)"
+        },
+        {
+          "code": "11",
+          "title": "Conceitos de data warehouse, data mart, OLAP e data lake em nível conceitual"
+        },
+        {
+          "code": "12",
+          "title": "Bancos de dados NoSQL (documentos, chave-valor, colunas largas e grafos) em nível conceitual"
+        },
+        {
+          "code": "13",
+          "title": "Fundamentos de governança e qualidade de dados (integridade, consistência e rastreabilidade)"
+        }
+      ]
+    },
+    {
+      "discipline": "Desenvolvimento de Aplicações Web e Mobile",
+      "topics": [
+        {
+          "code": "1",
+          "title": "HTML5, CSS3, Bootstrap 5, JavaScript, TypeScript, Python e .NET"
+        },
+        {
+          "code": "2",
+          "title": "Frameworks JavaScript (React, React Native, Angular, Vue.js ou equivalentes) e ambiente de execução Node.js"
+        },
+        {
+          "code": "3",
+          "title": "Web Services REST"
+        },
+        {
+          "code": "4",
+          "title": "XML: criação, declaração, definição de elementos e atributos, e XML Schema"
+        },
+        {
+          "code": "5",
+          "title": "Servidores de aplicação e servidores web"
+        },
+        {
+          "code": "6",
+          "title": "Ambientes internet, extranet, intranet e portais"
+        },
+        {
+          "code": "7",
+          "title": "Desenvolvimento de APIs RESTful"
+        },
+        {
+          "code": "8",
+          "title": "Versionamento de APIs"
+        },
+        {
+          "code": "9",
+          "title": "Contratos de API (OpenAPI/Swagger)"
+        },
+        {
+          "code": "10",
+          "title": "Princípios de design de APIs (idempotência, paginação, autenticação e autorização)"
+        },
+        {
+          "code": "11",
+          "title": "Desenvolvimento responsivo (mobile-first)"
+        },
+        {
+          "code": "12",
+          "title": "Usabilidade, experiência do usuário (UX) e acessibilidade digital conforme WCAG versões 2.1/2.2 e ABNT NBR 17225:2025"
+        },
+        {
+          "code": "13",
+          "title": "Integração com serviços externos"
+        },
+        {
+          "code": "14",
+          "title": "Uso de JSON em integrações e APIs públicas"
+        },
+        {
+          "code": "15",
+          "title": "Governança de APIs"
+        }
+      ]
+    },
+    {
+      "discipline": "Arquitetura de Sistemas",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Arquiteturas multicamadas, cliente-servidor e objetos distribuídos"
+        },
+        {
+          "code": "2",
+          "title": "Conceitos de SOA"
+        },
+        {
+          "code": "3",
+          "title": "Arquiteturas orientadas a eventos, filas e mensageria"
+        },
+        {
+          "code": "4",
+          "title": "Padrões arquiteturais MVC, DDD (Domain-Driven Design), arquitetura hexagonal e arquiteturas cloud-native"
+        },
+        {
+          "code": "5",
+          "title": "Padrões de resiliência: API Gateway, Service Discovery, circuit breaker, retries e timeouts"
+        },
+        {
+          "code": "6",
+          "title": "Integração entre sistemas legados e modernos"
+        },
+        {
+          "code": "7",
+          "title": "Arquiteturas orientadas a serviços e a microsserviços em ambientes institucionais"
+        }
+      ]
+    },
+    {
+      "discipline": "DevOps e DevSecOps",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Integração contínua (CI) e entrega contínua (CD)"
+        },
+        {
+          "code": "2",
+          "title": "Pipelines de build, teste e deploy"
+        },
+        {
+          "code": "3",
+          "title": "Infraestrutura como código"
+        },
+        {
+          "code": "4",
+          "title": "Automação de testes de regressão"
+        },
+        {
+          "code": "5",
+          "title": "Segurança em pipelines (DevSecOps)"
+        },
+        {
+          "code": "6",
+          "title": "Observabilidade (logs, métricas e traces)"
+        },
+        {
+          "code": "7",
+          "title": "Monitoramento contínuo de aplicações"
+        },
+        {
+          "code": "8",
+          "title": "Containers e imagens"
+        },
+        {
+          "code": "9",
+          "title": "Docker"
+        },
+        {
+          "code": "10",
+          "title": "Ambientes em cluster"
+        },
+        {
+          "code": "11",
+          "title": "Kubernetes"
+        },
+        {
+          "code": "12",
+          "title": "Ferramentas de orquestração de containers"
+        },
+        {
+          "code": "13",
+          "title": "Estratégias de blue/green deployment e canary releases"
+        }
+      ]
+    },
+    {
+      "discipline": "Sistemas Operacionais",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Gerenciamento de processos e threads"
+        },
+        {
+          "code": "2",
+          "title": "Alocação de CPU"
+        },
+        {
+          "code": "3",
+          "title": "Sincronização"
+        },
+        {
+          "code": "4",
+          "title": "Deadlocks e starvation"
+        },
+        {
+          "code": "5",
+          "title": "Gerenciamento de memória: segmentação, memória virtual e paginação"
+        },
+        {
+          "code": "6",
+          "title": "Sistemas de entrada e saída"
+        },
+        {
+          "code": "7",
+          "title": "Armazenamento secundário e terciário"
+        },
+        {
+          "code": "8",
+          "title": "Linux (Red Hat e Oracle Linux): instalação, configuração, administração e comandos"
+        },
+        {
+          "code": "9",
+          "title": "Microsoft Windows (Windows 11, Windows Server 2019 e Windows Server 2022): instalação, configuração e administração"
+        },
+        {
+          "code": "10",
+          "title": "Active Directory"
+        },
+        {
+          "code": "11",
+          "title": "PowerShell"
+        },
+        {
+          "code": "12",
+          "title": "Conceitos de virtualização de servidores"
+        },
+        {
+          "code": "13",
+          "title": "Containers em sistemas operacionais"
+        },
+        {
+          "code": "14",
+          "title": "Automação de tarefas administrativas"
+        },
+        {
+          "code": "15",
+          "title": "Hardening de sistemas operacionais"
+        }
+      ]
+    },
+    {
+      "discipline": "Redes de Computadores",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Tipos e meios de transmissão"
+        },
+        {
+          "code": "2",
+          "title": "Comutação de circuitos, pacotes e células"
+        },
+        {
+          "code": "3",
+          "title": "PAN, LAN, MAN, WAN, WPAN, WLAN, WMAN e WWAN"
+        },
+        {
+          "code": "4",
+          "title": "Elementos de interconexão"
+        },
+        {
+          "code": "5",
+          "title": "Arquitetura TCP/IP"
+        },
+        {
+          "code": "6",
+          "title": "IPv4 e IPv6"
+        },
+        {
+          "code": "7",
+          "title": "Protocolos TCP, UDP, IPsec, ARP, SSH, SMTP, HTTP, FTP, LDAP, DNS, DHCP, POP e IMAP"
+        },
+        {
+          "code": "8",
+          "title": "Conceitos de MPLS"
+        },
+        {
+          "code": "9",
+          "title": "Protocolos de roteamento OSPF e BGP"
+        },
+        {
+          "code": "10",
+          "title": "Cabeamento estruturado categorias 5e, 6, 6a e 7 conforme ABNT NBR 14565:2019"
+        },
+        {
+          "code": "11",
+          "title": "Fibras ópticas monomodo e multimodo"
+        },
+        {
+          "code": "12",
+          "title": "Padrões IEEE 802.1D, 802.1Q/p, 802.1D-2004, 802.1Q-2005, 802.1X, 802.3, 802.3u, 802.3z, 802.3ae e 802.3af"
+        },
+        {
+          "code": "13",
+          "title": "Redes sem fio IEEE 802.11n/ac/ax"
+        },
+        {
+          "code": "14",
+          "title": "Conceitos de SDN, NFV, VLAN, VXLAN e redes modernas de data center"
+        }
+      ]
+    },
+    {
+      "discipline": "Serviços e Gerenciamento de Redes",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Serviços de e-mail, DHCP e Web Proxy"
+        },
+        {
+          "code": "2",
+          "title": "Servidores de aplicação (WildFly, JBoss EAP, Apache HTTP Server, IIS): administração e configuração"
+        },
+        {
+          "code": "3",
+          "title": "Análise de desempenho de redes"
+        },
+        {
+          "code": "4",
+          "title": "Gerenciamento de usuários"
+        },
+        {
+          "code": "5",
+          "title": "Configuração, administração e logs de serviços"
+        },
+        {
+          "code": "6",
+          "title": "VPNs corporativas"
+        },
+        {
+          "code": "7",
+          "title": "Acesso remoto seguro"
+        },
+        {
+          "code": "8",
+          "title": "QoS para voz, vídeo e dados"
+        },
+        {
+          "code": "9",
+          "title": "SNMP, agentes, gerentes e MIBs"
+        },
+        {
+          "code": "10",
+          "title": "Níveis de serviço e métricas de desempenho"
+        },
+        {
+          "code": "11",
+          "title": "Métodos de avaliação de desempenho"
+        },
+        {
+          "code": "12",
+          "title": "RFC 2889 e RFC 2544"
+        },
+        {
+          "code": "13",
+          "title": "VoIP, ToIP e videoconferência: SIP, H.323, Multicast e IGMP"
+        },
+        {
+          "code": "14",
+          "title": "Ferramentas de monitoramento e logs: Zabbix, Elasticsearch, Logstash, Kibana, Grafana, Prometheus e Fluentd"
+        }
+      ]
+    },
+    {
+      "discipline": "Segurança da Informação",
+      "topics": [
+        {
+          "code": "1",
+          "title": "ABNT NBR ISO/IEC 27001:2024 e ABNT NBR ISO/IEC 27002:2022"
+        },
+        {
+          "code": "2",
+          "title": "Sistemas de proteção: firewall, WAF, UTM, DMZ, proxy, NAC, antivírus e antispam"
+        },
+        {
+          "code": "3",
+          "title": "IDS e IPS"
+        },
+        {
+          "code": "4",
+          "title": "Monitoramento de tráfego"
+        },
+        {
+          "code": "5",
+          "title": "Segurança em redes sem fio (EAP, WPA, WPA2 e WPA3)"
+        },
+        {
+          "code": "6",
+          "title": "VPN, VPN-SSL e ZTNA"
+        },
+        {
+          "code": "7",
+          "title": "Ataques e ameaças: malware, DoS e DDoS"
+        },
+        {
+          "code": "8",
+          "title": "Criptografia simétrica e assimétrica"
+        },
+        {
+          "code": "9",
+          "title": "Certificados e assinaturas digitais"
+        },
+        {
+          "code": "10",
+          "title": "Hashes criptográficos"
+        },
+        {
+          "code": "11",
+          "title": "Controle de acesso: autenticação, autorização e auditoria"
+        },
+        {
+          "code": "12",
+          "title": "RBAC e MFA"
+        },
+        {
+          "code": "13",
+          "title": "SSL/TLS"
+        },
+        {
+          "code": "14",
+          "title": "Lei Geral de Proteção de Dados Pessoais – LGPD (Lei nº 13.709/2018): fundamentos, princípios, bases legais, tratamento pelo Poder Público, direitos dos titulares, agentes de tratamento e papel da ANPD"
+        },
+        {
+          "code": "15",
+          "title": "Anonimização e pseudonimização"
+        },
+        {
+          "code": "16",
+          "title": "Gestão de riscos de segurança segundo ABNT NBR ISO/IEC 27005:2023"
+        },
+        {
+          "code": "17",
+          "title": "Gestão de incidentes conforme ABNT NBR ISO/IEC 27035-1:2023 e NIST SP 800-61 Rev. 3"
+        },
+        {
+          "code": "18",
+          "title": "Segurança em nuvem conforme ABNT NBR ISO/IEC 27017:2016"
+        },
+        {
+          "code": "19",
+          "title": "Defesa em profundidade"
+        },
+        {
+          "code": "20",
+          "title": "Zero Trust"
+        },
+        {
+          "code": "21",
+          "title": "SOC, SIEM, EDR e segurança de endpoints"
+        },
+        {
+          "code": "22",
+          "title": "Gestão e correlação de logs"
+        },
+        {
+          "code": "23",
+          "title": "Segurança de APIs e aplicações web conforme OWASP Top 10:2021"
+        },
+        {
+          "code": "24",
+          "title": "IAM, SSO, OAuth 2.0 e OpenID Connect (OIDC)"
+        }
+      ]
+    },
+    {
+      "discipline": "Computação em Nuvem",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Conceitos de nuvem pública, privada, híbrida e multicloud"
+        },
+        {
+          "code": "2",
+          "title": "Modelos de serviço IaaS, PaaS e SaaS"
+        },
+        {
+          "code": "3",
+          "title": "Estratégias de migração de aplicações"
+        },
+        {
+          "code": "4",
+          "title": "Governança de nuvem"
+        },
+        {
+          "code": "5",
+          "title": "Controle de custos"
+        },
+        {
+          "code": "6",
+          "title": "Escalabilidade"
+        },
+        {
+          "code": "7",
+          "title": "Alta disponibilidade e resiliência"
+        },
+        {
+          "code": "8",
+          "title": "Uso de serviços gerenciados de banco de dados, mensageria, armazenamento e integração"
+        },
+        {
+          "code": "9",
+          "title": "Versionamento de código com Git"
+        },
+        {
+          "code": "10",
+          "title": "Ambientes em cluster com Kubernetes"
+        },
+        {
+          "code": "11",
+          "title": "Orquestração de containers com Rancher"
+        },
+        {
+          "code": "12",
+          "title": "Gerenciamento de clusters Kubernetes com Rancher"
+        },
+        {
+          "code": "13",
+          "title": "Deploy de aplicações"
+        },
+        {
+          "code": "14",
+          "title": "Integração contínua e entrega contínua (CI/CD)"
+        },
+        {
+          "code": "15",
+          "title": "Levantamento de requisitos, testes, integração e documentação técnica"
+        },
+        {
+          "code": "16",
+          "title": "Governança de dados, autenticação e controle de acesso"
+        }
+      ]
+    },
+    {
+      "discipline": "Inglês Técnico",
+      "topics": [
+        {
+          "code": "1",
+          "title": "Inglês técnico"
+        }
+      ]
+    }
+  ]
+}

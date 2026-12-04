@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useConcurso } from '../context.jsx';
 import { Card, Stat, Progress, Spinner, ErrorBox, Empty, DomainBadge, useLoad, useToast } from '../components/ui.jsx';
 import { LineChart, BarChart } from '../components/Charts.jsx';
+import { CronogramaCertame } from '../components/Edital.jsx';
 import { fmtDate, fmtDateLong, fmtMin, KIND, WD_SHORT, parseISO } from '../util.js';
 
 function greeting() {
@@ -128,6 +129,12 @@ export default function Dashboard() {
           ))}
         </Card>
       </div>
+
+      {d.certame?.length > 0 && (
+        <Card title="Próximas datas do certame" actions={<Link className="btn small" to={`/c/${cid}/edital`}>Edital e cronograma</Link>}>
+          <CronogramaCertame concurso={info.concurso} eventos={d.certame} hoje={d.today} />
+        </Card>
+      )}
 
       <div className="grid g2">
         <Card title="Desempenho nos últimos 7 dias">

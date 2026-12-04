@@ -5,6 +5,7 @@ import { Card, Spinner, ErrorBox, Empty, Tabs, useLoad, useToast } from '../comp
 import { LineChart } from '../components/Charts.jsx';
 import { fmtDate, fmtMin, fmtSec } from '../util.js';
 import { useTopics } from './Questoes.jsx';
+import { ProvaEstrutura } from '../components/Edital.jsx';
 
 const MEDAL = { ouro: '🥇 Ouro', prata: '🥈 Prata', bronze: '🥉 Bronze' };
 const KIND_LABEL = { completo: 'Completo', personalizado: 'Personalizado', caderno_erros: 'Caderno de erros', periodico: 'Periódico' };
@@ -48,18 +49,11 @@ export default function Simulados() {
         <Card title="Novo simulado">
           <Tabs tabs={[['personalizado', 'Personalizado'], ['completo', 'Completo (edital)'], ['caderno_erros', 'Caderno de erros']]} value={tab} onChange={setTab} />
           {tab === 'completo' && (
-            est?.disciplinas?.length ? (
-              <div className="stack">
-                <p>Reproduz a estrutura cadastrada a partir do edital: <strong>{est.disciplinas.reduce((s, d) => s + Number(d.questoes || 0), 0)} questões</strong>, duração de <strong>{fmtMin(est.duracaoMin)}</strong>{est.alternativas ? `, ${est.alternativas} alternativas` : ''}.</p>
-                {est.regras && <p className="muted">Regras: {est.regras}</p>}
-                <button className="primary" disabled={busy} onClick={() => start('completo')}>Iniciar simulado completo</button>
-              </div>
-            ) : (
-              <div className="alert warn">
-                A estrutura oficial da prova (nº de questões por disciplina, duração, pontuação e critérios) ainda não foi cadastrada. O sistema não presume esses dados:
-                informe-os conforme o edital em <Link to={`/c/${cid}/configuracoes`}>Configurações › Estrutura da prova</Link>.
-              </div>
-            )
+            <div className="stack">
+              <p style={{ margin: 0 }}>Reproduz a prova oficial: mesmo número de questões por prova e disciplina, mesma duração e cálculo da nota conforme o edital.</p>
+              <ProvaEstrutura prova={est} compact />
+              <button className="primary" disabled={busy} onClick={() => start('completo')}>Iniciar simulado completo</button>
+            </div>
           )}
           {tab === 'personalizado' && (
             <div className="stack" style={{ gap: 12 }}>
@@ -104,7 +98,7 @@ export default function Simulados() {
           {data.programados.length ? data.programados.map((p, i) => (
             <div key={i} className="list-item">
               <div className="grow"><strong>{p.title}</strong><div><small>{fmtDate(p.date)} · {fmtMin(p.minutes)}</small></div></div>
-              {p.status === 'concluido' ? <span className="badge green">feito</span> : <button className="small" disabled={busy} onClick={() => start(est?.disciplinas?.length ? 'completo' : 'periodico', { count: 30, minutes: p.minutes, title: p.title })}>Fazer agora</button>}
+              {p.status === 'concluido' ? <span className="badge green">feito</span> : <button className="small" disabled={busy} onClick={() => start('completo', { title: p.title })}>Fazer agora</button>}
             </div>
           )) : <Empty>Nenhum simulado programado. Gere o cronograma e ajuste a frequência (semanal, quinzenal, mensal) em Configurações; o período final antes da prova recebe simulados automaticamente.</Empty>}
         </Card>
