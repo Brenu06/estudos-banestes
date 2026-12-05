@@ -23,8 +23,8 @@ export function domainLevel(correct, total, minAnswers) {
   return { key: lvl.key, label: lvl.label };
 }
 
-export function accuracyByDiscipline(userId, concursoId) {
-  return all(
+export async function accuracyByDiscipline(userId, concursoId) {
+  return await all(
     `SELECT q.discipline_id AS id, COUNT(*) AS total, SUM(a.is_correct) AS correct
      FROM answers a JOIN questions q ON q.id = a.question_id
      WHERE a.user_id = ? AND a.concurso_id = ? GROUP BY q.discipline_id`,
@@ -32,8 +32,8 @@ export function accuracyByDiscipline(userId, concursoId) {
   );
 }
 
-export function accuracyByTopic(userId, concursoId) {
-  return all(
+export async function accuracyByTopic(userId, concursoId) {
+  return await all(
     `SELECT q.topic_id AS id, COUNT(*) AS total, SUM(a.is_correct) AS correct
      FROM answers a JOIN questions q ON q.id = a.question_id
      WHERE a.user_id = ? AND a.concurso_id = ? AND q.topic_id IS NOT NULL GROUP BY q.topic_id`,
@@ -41,8 +41,8 @@ export function accuracyByTopic(userId, concursoId) {
   );
 }
 
-export function minutesByDay(userId, concursoId, from, to) {
-  const rows = all(
+export async function minutesByDay(userId, concursoId, from, to) {
+  const rows = await all(
     'SELECT date, SUM(minutes) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ? AND date BETWEEN ? AND ? GROUP BY date',
     userId, concursoId, from, to
   );
@@ -51,8 +51,8 @@ export function minutesByDay(userId, concursoId, from, to) {
 }
 
 /** Dias com atividade (estudo registrado ou questões respondidas). */
-function activeDays(userId, concursoId) {
-  const rows = all(
+async function activeDays(userId, concursoId) {
+  const rows = await all(
     `SELECT date AS d FROM study_sessions WHERE user_id = ? AND concurso_id = ? AND minutes > 0
      UNION SELECT substr(answered_at, 1, 10) AS d FROM answers WHERE user_id = ? AND concurso_id = ?`,
     userId, concursoId, userId, concursoId
@@ -60,8 +60,8 @@ function activeDays(userId, concursoId) {
   return new Set(rows.map((r) => r.d));
 }
 
-export function streak(userId, concursoId) {
-  const days = activeDays(userId, concursoId);
+export async function streak(userId, concursoId) {
+  const days = await activeDays(userId, concursoId);
   let d = today();
   if (!days.has(d)) d = addDays(d, -1); // a sequência não "quebra" antes do fim do dia
   let current = 0;
@@ -81,11 +81,11 @@ export function streak(userId, concursoId) {
 }
 
 /** Consistência: % de dias com estudo nos últimos 28 dias que tinham carga planejada. */
-export function consistency(userId, concursoId) {
-  const days = activeDays(userId, concursoId);
+export async function consistency(userId, concursoId) {
+  const days = await activeDays(userId, concursoId);
   const from = addDays(today(), -27);
   const planned = new Set(
-    all('SELECT DISTINCT date FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND date BETWEEN ? AND ?', userId, concursoId, from, today()).map((r) => r.date)
+    (await all('SELECT DISTINCT date FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND date BETWEEN ? AND ?', userId, concursoId, from, today())).map((r) => r.date)
   );
   const base = planned.size ? [...planned] : [];
   if (!base.length) return null;
@@ -93,10 +93,10 @@ export function consistency(userId, concursoId) {
   return Math.round((hit / base.length) * 100);
 }
 
-export function topicProgress(userId, concursoId) {
-  const leaves = leafTopics(concursoId);
+export async function topicProgress(userId, concursoId) {
+  const leaves = await leafTopics(concursoId);
   const st = Object.fromEntries(
-    all('SELECT ut.topic_id, ut.status FROM user_topics ut JOIN topics t ON t.id = ut.topic_id WHERE ut.user_id = ? AND t.concurso_id = ?', userId, concursoId).map((r) => [r.topic_id, r.status])
+    (await all('SELECT ut.topic_id, ut.status FROM user_topics ut JOIN topics t ON t.id = ut.topic_id WHERE ut.user_id = ? AND t.concurso_id = ?', userId, concursoId)).map((r) => [r.topic_id, r.status])
   );
   const byDisc = {};
   for (const l of leaves) {
@@ -111,8 +111,8 @@ export function topicProgress(userId, concursoId) {
   return { total, concluido, em_andamento: andamento, pendentes: total - concluido, pct: total ? Math.round((concluido / total) * 100) : 0, byDisc };
 }
 
-export function answersSummary(userId, concursoId, from = null) {
-  const r = get(
+export async function answersSummary(userId, concursoId, from = null) {
+  const r = await get(
     `SELECT COUNT(*) AS total, COALESCE(SUM(is_correct), 0) AS correct FROM answers
      WHERE user_id = ? AND concurso_id = ? ${from ? 'AND answered_at >= ?' : ''}`,
     ...[userId, concursoId, ...(from ? [from] : [])]
@@ -121,8 +121,8 @@ export function answersSummary(userId, concursoId, from = null) {
 }
 
 /** Evolução do percentual de acertos por semana (somente semanas com respostas). */
-export function accuracyTimeline(userId, concursoId, weeks = 12) {
-  const rows = all(
+export async function accuracyTimeline(userId, concursoId, weeks = 12) {
+  const rows = await all(
     `SELECT substr(answered_at, 1, 10) AS d, COUNT(*) AS total, SUM(is_correct) AS correct FROM answers
      WHERE user_id = ? AND concurso_id = ? AND answered_at >= ? GROUP BY d ORDER BY d`,
     userId, concursoId, addDays(today(), -7 * weeks)
@@ -137,17 +137,17 @@ export function accuracyTimeline(userId, concursoId, weeks = 12) {
   return Object.values(byWeek).map((b) => ({ ...b, pct: Math.round((b.correct / b.total) * 100) }));
 }
 
-export function accuracyDaily(userId, concursoId, days = 30) {
-  return all(
+export async function accuracyDaily(userId, concursoId, days = 30) {
+  return (await all(
     `SELECT substr(answered_at, 1, 10) AS date, COUNT(*) AS total, SUM(is_correct) AS correct FROM answers
      WHERE user_id = ? AND concurso_id = ? AND answered_at >= ? GROUP BY date ORDER BY date`,
     userId, concursoId, addDays(today(), -days)
-  ).map((r) => ({ ...r, pct: Math.round((r.correct / r.total) * 100) }));
+  )).map((r) => ({ ...r, pct: Math.round((r.correct / r.total) * 100) }));
 }
 
-export function hoursByWeek(userId, concursoId, weeks = 12) {
+export async function hoursByWeek(userId, concursoId, weeks = 12) {
   const from = startOfWeek(addDays(today(), -7 * (weeks - 1)));
-  const days = minutesByDay(userId, concursoId, from, today());
+  const days = await minutesByDay(userId, concursoId, from, today());
   const byWeek = {};
   for (const d of days) {
     const w = startOfWeek(d.date);
@@ -156,8 +156,8 @@ export function hoursByWeek(userId, concursoId, weeks = 12) {
   return Object.entries(byWeek).map(([week, minutes]) => ({ week, minutes }));
 }
 
-export function hoursByMonth(userId, concursoId) {
-  return all(
+export async function hoursByMonth(userId, concursoId) {
+  return await all(
     `SELECT substr(date, 1, 7) AS month, SUM(minutes) AS minutes FROM study_sessions
      WHERE user_id = ? AND concurso_id = ? GROUP BY month ORDER BY month`,
     userId, concursoId
@@ -165,14 +165,14 @@ export function hoursByMonth(userId, concursoId) {
 }
 
 /** Desempenho detalhado por disciplina (progresso do edital + questões + domínio). */
-export function disciplineStats(userId, concursoId) {
-  const settings = getSettings(userId, concursoId);
-  const acc = Object.fromEntries(accuracyByDiscipline(userId, concursoId).map((r) => [r.id, r]));
-  const prog = topicProgress(userId, concursoId).byDisc;
+export async function disciplineStats(userId, concursoId) {
+  const settings = await getSettings(userId, concursoId);
+  const acc = Object.fromEntries((await accuracyByDiscipline(userId, concursoId)).map((r) => [r.id, r]));
+  const prog = (await topicProgress(userId, concursoId)).byDisc;
   const mins = Object.fromEntries(
-    all('SELECT discipline_id AS id, SUM(minutes) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ? GROUP BY discipline_id', userId, concursoId).map((r) => [r.id, r.m])
+    (await all('SELECT discipline_id AS id, SUM(minutes) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ? GROUP BY discipline_id', userId, concursoId)).map((r) => [r.id, r.m])
   );
-  return disciplinesOf(concursoId).map((d) => {
+  return (await disciplinesOf(concursoId)).map((d) => {
     const a = acc[d.id] || { total: 0, correct: 0 };
     const p = prog[d.id] || { total: 0, concluido: 0, em_andamento: 0, nao_iniciado: 0 };
     return {
@@ -192,20 +192,20 @@ export function disciplineStats(userId, concursoId) {
 }
 
 /** Assuntos com maior índice de erros (com amostra mínima). */
-export function weakTopics(userId, concursoId, limit = 10) {
-  const settings = getSettings(userId, concursoId);
+export async function weakTopics(userId, concursoId, limit = 10) {
+  const settings = await getSettings(userId, concursoId);
   const min = Math.max(3, Math.floor(settings.minQuestoesDominio / 2));
-  return all(
+  return (await all(
     `SELECT t.id, t.title, d.name AS discipline, d.id AS discipline_id, COUNT(*) AS total, SUM(a.is_correct) AS correct
      FROM answers a JOIN questions q ON q.id = a.question_id JOIN topics t ON t.id = q.topic_id JOIN disciplines d ON d.id = t.discipline_id
      WHERE a.user_id = ? AND a.concurso_id = ? GROUP BY t.id HAVING COUNT(*) >= ?
      ORDER BY (1.0 * SUM(a.is_correct) / COUNT(*)) ASC, COUNT(*) DESC LIMIT ?`,
     userId, concursoId, min, limit
-  ).map((r) => ({ ...r, wrong: r.total - r.correct, pct: Math.round((r.correct / r.total) * 100), dominio: domainLevel(r.correct, r.total, settings.minQuestoesDominio) }));
+  )).map((r) => ({ ...r, wrong: r.total - r.correct, pct: Math.round((r.correct / r.total) * 100), dominio: domainLevel(r.correct, r.total, settings.minQuestoesDominio) }));
 }
 
-export function lastActivity(userId, concursoId) {
-  return get(
+export async function lastActivity(userId, concursoId) {
+  return await get(
     `SELECT l.kind, l.created_at, t.id AS topic_id, t.title AS topic, d.id AS discipline_id, d.name AS discipline
      FROM activity_log l LEFT JOIN topics t ON t.id = l.topic_id LEFT JOIN disciplines d ON d.id = COALESCE(l.discipline_id, t.discipline_id)
      WHERE l.user_id = ? AND l.concurso_id = ? AND (l.topic_id IS NOT NULL OR l.discipline_id IS NOT NULL)
@@ -214,9 +214,9 @@ export function lastActivity(userId, concursoId) {
   ) || null;
 }
 
-export function simuladoHistory(userId, concursoId) {
-  return all(
+export async function simuladoHistory(userId, concursoId) {
+  return (await all(
     'SELECT id, title, kind, started_at, finished_at, result FROM simulados WHERE user_id = ? AND concurso_id = ? AND finished_at IS NOT NULL ORDER BY finished_at',
     userId, concursoId
-  ).map((s) => ({ ...s, result: JSON.parse(s.result || '{}') }));
+  )).map((s) => ({ ...s, result: JSON.parse(s.result || '{}') }));
 }

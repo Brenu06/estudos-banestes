@@ -18,7 +18,7 @@
  * apenas o que está pendente (inclusive atividades atrasadas), respeitando a
  * capacidade de cada dia — os próximos dias nunca são sobrecarregados.
  */
-import { all, get, run, tx } from '../db.js';
+import { all, get, run, tx, batch } from '../db.js';
 import { getSettings, minutesForDate } from './settings.js';
 import { leafTopics, disciplinesOf } from './syllabus.js';
 import { accuracyByDiscipline, accuracyByTopic } from './stats.js';
@@ -82,29 +82,29 @@ function sizeFactor(title = '') {
   return 1 + Math.min(1, Math.max(0, (title.length - 120) / 360));
 }
 
-export function generateSchedule(userId, concursoId) {
-  const settings = getSettings(userId, concursoId);
+export async function generateSchedule(userId, concursoId) {
+  const settings = await getSettings(userId, concursoId);
   const start = settings.dataInicio && settings.dataInicio > today() ? settings.dataInicio : today();
   const end = addDays(settings.dataProva, -1);
   if (end < start) throw new Error('A data da prova já passou ou é hoje. Ajuste a data em Configurações.');
 
-  const leaves = leafTopics(concursoId);
+  const leaves = await leafTopics(concursoId);
   if (!leaves.length) {
     throw new Error('Nenhum conteúdo programático cadastrado para este concurso. Cadastre o edital na página "Edital" antes de gerar o cronograma.');
   }
 
   const status = Object.fromEntries(
-    all('SELECT topic_id, status, difficult FROM user_topics WHERE user_id = ?', userId).map((r) => [r.topic_id, r])
+    (await all('SELECT topic_id, status, difficult FROM user_topics WHERE user_id = ?', userId)).map((r) => [r.topic_id, r])
   );
   const doneMinutes = Object.fromEntries(
-    all(
+    (await all(
       `SELECT topic_id, SUM(COALESCE(actual_minutes, minutes)) AS m FROM schedule_items
        WHERE user_id = ? AND concurso_id = ? AND kind = 'estudo' AND status = 'concluido' GROUP BY topic_id`,
       userId, concursoId
-    ).map((r) => [r.topic_id, r.m])
+    )).map((r) => [r.topic_id, r.m])
   );
-  const discAcc = Object.fromEntries(accuracyByDiscipline(userId, concursoId).map((r) => [r.id, r]));
-  const topicAcc = Object.fromEntries(accuracyByTopic(userId, concursoId).map((r) => [r.id, r]));
+  const discAcc = Object.fromEntries((await accuracyByDiscipline(userId, concursoId)).map((r) => [r.id, r]));
+  const topicAcc = Object.fromEntries((await accuracyByTopic(userId, concursoId)).map((r) => [r.id, r]));
   const minAns = settings.minQuestoesDominio || 10;
   const base = Number(settings.duracaoBaseTopico) || 60;
 
@@ -146,13 +146,13 @@ export function generateSchedule(userId, concursoId) {
   // reduz um pouco o tempo por subtópico e tenta de novo — nenhum subtópico fica de fora.
   let items = [];
   let queues;
+  const discs = await disciplinesOf(concursoId);
   const attempt = (sc) => {
     const round = sc < 1 ? (n) => Math.floor(n / 5) * 5 : roundTo5; // prazo curto: arredonda para baixo
     for (const p of pending) p.minutes = Math.max(minChunk, round(p.need * sc));
 
     // 3) quebra cada subtópico em blocos (máx. 60 min cada)
     queues = new Map();
-    const discs = disciplinesOf(concursoId);
     for (const d of discs) queues.set(d.id, []);
     for (const p of pending) {
       const parts = Math.ceil(p.minutes / MAX_BLOCK);
@@ -266,13 +266,11 @@ export function generateSchedule(userId, concursoId) {
   if (remaining) warnings.push(`${remaining} bloco(s) de estudo não couberam no calendário até a prova.`);
 
   // 5) grava (preserva concluídos e estudos extras)
-  tx(() => {
-    run(`DELETE FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND status != 'concluido' AND kind != 'extra'`, userId, concursoId);
+  await tx(async () => {
+    await run(`DELETE FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND status != 'concluido' AND kind != 'extra'`, userId, concursoId);
     const ins = `INSERT INTO schedule_items (user_id, concurso_id, date, kind, discipline_id, topic_id, title, activity, minutes, questions, ordem, part, parts)
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
-    for (const it of items) {
-      run(ins, userId, concursoId, it.date, it.kind, it.discipline_id ?? null, it.topic_id ?? null, it.title, it.activity, it.minutes, it.questions, it.ordem, it.part || 1, it.parts || 1);
-    }
+    await batch(items.map((it) => [ins, userId, concursoId, it.date, it.kind, it.discipline_id ?? null, it.topic_id ?? null, it.title, it.activity, it.minutes, it.questions, it.ordem, it.part || 1, it.parts || 1]));
   });
 
   return {
@@ -300,30 +298,30 @@ function rankWeakDisciplines(discs, acc, minAns, seed) {
 }
 
 /** Atividades atrasadas (pendentes em datas passadas). */
-export function overdueItems(userId, concursoId) {
-  return all(
+export async function overdueItems(userId, concursoId) {
+  return await all(
     `SELECT * FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND status = 'pendente' AND date < ? ORDER BY date, ordem`,
     userId, concursoId, today()
   );
 }
 
 /** Reprograma uma atividade para o próximo dia com capacidade livre (ou para a data informada). */
-export function rescheduleItem(userId, concursoId, itemId, targetDate = null) {
-  const item = get('SELECT * FROM schedule_items WHERE id = ? AND user_id = ? AND concurso_id = ?', itemId, userId, concursoId);
+export async function rescheduleItem(userId, concursoId, itemId, targetDate = null) {
+  const item = await get('SELECT * FROM schedule_items WHERE id = ? AND user_id = ? AND concurso_id = ?', itemId, userId, concursoId);
   if (!item) throw new Error('Atividade não encontrada');
   if (item.status === 'concluido') throw new Error('Atividade já concluída');
-  const settings = getSettings(userId, concursoId);
+  const settings = await getSettings(userId, concursoId);
   const end = addDays(settings.dataProva, -1);
   let date = targetDate;
   if (!date) {
     for (let d = addDays(today() > item.date ? today() : item.date, 1); d <= end; d = addDays(d, 1)) {
       const cap = minutesForDate(settings, d, weekday(d));
-      const used = get(`SELECT COALESCE(SUM(minutes), 0) AS m FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND date = ? AND status != 'reprogramado'`, userId, concursoId, d).m;
+      const used = (await get(`SELECT COALESCE(SUM(minutes), 0) AS m FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND date = ? AND status != 'reprogramado'`, userId, concursoId, d)).m;
       if (cap - used >= item.minutes) { date = d; break; }
     }
     if (!date) throw new Error('Não há dia com tempo livre suficiente até a prova. Regenere o cronograma ou aumente a carga horária.');
   }
-  const maxOrd = get('SELECT COALESCE(MAX(ordem), 0) AS m FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND date = ?', userId, concursoId, date).m;
-  run('UPDATE schedule_items SET date = ?, ordem = ? WHERE id = ?', date, maxOrd + 1, itemId);
+  const maxOrd = (await get('SELECT COALESCE(MAX(ordem), 0) AS m FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND date = ?', userId, concursoId, date)).m;
+  await run('UPDATE schedule_items SET date = ?, ordem = ? WHERE id = ?', date, maxOrd + 1, itemId);
   return date;
 }

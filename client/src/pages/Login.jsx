@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { useAuth } from '../context.jsx';
 
@@ -8,7 +8,16 @@ export default function Login() {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [canRegister, setCanRegister] = useState(true);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  useEffect(() => {
+    api.get('/auth/status').then((s) => {
+      setCanRegister(s.registrationOpen);
+      // primeira vez (nenhuma conta ainda): já abre no cadastro
+      setMode(s.registrationOpen ? 'register' : 'login');
+    }).catch(() => {});
+  }, []);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -42,9 +51,13 @@ export default function Login() {
           </label>
           {error && <div className="alert error">{error}</div>}
           <button className="primary" disabled={busy}>{busy ? 'Aguarde…' : mode === 'login' ? 'Entrar' : 'Criar conta'}</button>
-          <button type="button" className="ghost" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null); }}>
-            {mode === 'login' ? 'Não tem conta? Cadastre-se' : 'Já tem conta? Entrar'}
-          </button>
+          {canRegister ? (
+            <button type="button" className="ghost" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null); }}>
+              {mode === 'login' ? 'Não tem conta? Cadastre-se' : 'Já tem conta? Entrar'}
+            </button>
+          ) : (
+            <p className="muted" style={{ fontSize: 13, margin: 0 }}>Novos cadastros estão desativados nesta instalação.</p>
+          )}
         </form>
       </div>
     </div>

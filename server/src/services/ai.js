@@ -87,7 +87,7 @@ export async function chat(concursoId, history, context = '') {
 
 /** Pedido de texto único (explicação, resumo, mapa mental, comparação...). */
 export async function ask(concursoId, prompt) {
-  return chat(concursoId, [{ role: 'user', content: prompt }]);
+  return await chat(concursoId, [{ role: 'user', content: prompt }]);
 }
 
 const QUESTION_SCHEMA = {

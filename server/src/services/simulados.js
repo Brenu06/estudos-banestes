@@ -22,7 +22,7 @@ const shuffle = (a) => {
   return arr;
 };
 
-function pickQuestions(userId, concursoId, { disciplineIds, topicIds, difficulty, origin, mode, count, banca }) {
+async function pickQuestions(userId, concursoId, { disciplineIds, topicIds, difficulty, origin, mode, count, banca }) {
   const where = ['q.concurso_id = ?'];
   const params = [concursoId];
   if (disciplineIds?.length) { where.push(`q.discipline_id IN (${disciplineIds.map(() => '?').join(',')})`); params.push(...disciplineIds.map(Number)); }
@@ -35,7 +35,7 @@ function pickQuestions(userId, concursoId, { disciplineIds, topicIds, difficulty
   if (mode === 'ineditas') { where.push('NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id = q.id AND a.user_id = ?)'); params.push(userId); }
   if (mode === 'resolvidas') { where.push('EXISTS (SELECT 1 FROM answers a WHERE a.question_id = q.id AND a.user_id = ?)'); params.push(userId); }
   // prioridade: questões oficiais da banca do concurso, depois não resolvidas
-  const rows = all(
+  const rows = await all(
     `SELECT q.id, (q.origin = 'oficial') AS of, (q.banca = ?) AS mesma_banca,
        NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id = q.id AND a.user_id = ?) AS nova
      FROM questions q WHERE ${where.join(' AND ')}`,
@@ -45,7 +45,7 @@ function pickQuestions(userId, concursoId, { disciplineIds, topicIds, difficulty
   return scored.slice(0, count).map((r) => r.id);
 }
 
-export function createSimulado(userId, concursoId, kind, cfg = {}) {
+export async function createSimulado(userId, concursoId, kind, cfg = {}) {
   const banca = getConcurso(concursoId).banca;
   let ids = [];
   let title = cfg.title;
@@ -54,7 +54,8 @@ export function createSimulado(userId, concursoId, kind, cfg = {}) {
 
   if (kind === 'completo') {
     const prova = getConcurso(concursoId).prova;
-    const discId = (nome) => get('SELECT id FROM disciplines WHERE concurso_id = ? AND name = ?', concursoId, nome)?.id;
+    const discMap = new Map((await all('SELECT id, name FROM disciplines WHERE concurso_id = ?', concursoId)).map((d) => [d.name, d.id]));
+    const discId = (nome) => discMap.get(nome);
     const blocos = [];
     for (const b of prova.provas) {
       const bloco = { nome: b.nome, peso: b.peso, questoesEdital: b.questoes, disciplineIds: b.disciplinas.map((d) => discId(d.nome)).filter(Boolean), ids: [] };
@@ -63,7 +64,7 @@ export function createSimulado(userId, concursoId, kind, cfg = {}) {
         ? b.disciplinas.map((d) => ({ label: d.nome, ids: [discId(d.nome)].filter(Boolean), n: d.questoes }))
         : [{ label: b.nome, ids: bloco.disciplineIds, n: b.questoes }];
       for (const part of parts) {
-        const got = part.ids.length ? pickQuestions(userId, concursoId, { disciplineIds: part.ids, count: part.n, banca, mode: cfg.mode }) : [];
+        const got = part.ids.length ? await pickQuestions(userId, concursoId, { disciplineIds: part.ids, count: part.n, banca, mode: cfg.mode }) : [];
         if (got.length < part.n) warnings.push(`${part.label}: ${got.length} de ${part.n} questões disponíveis no banco.`);
         bloco.ids.push(...got);
       }
@@ -74,7 +75,7 @@ export function createSimulado(userId, concursoId, kind, cfg = {}) {
     title ||= 'Simulado completo (estrutura do edital)';
     duration = prova.duracaoMin;
   } else if (kind === 'caderno_erros') {
-    const rows = all(
+    const rows = await all(
       `SELECT e.question_id AS id FROM error_notebook e JOIN questions q ON q.id = e.question_id WHERE e.user_id = ? AND e.concurso_id = ?
        ${cfg.disciplineIds?.length ? `AND q.discipline_id IN (${cfg.disciplineIds.map(() => '?').join(',')})` : ''}`,
       userId, concursoId, ...(cfg.disciplineIds || []).map(Number)
@@ -82,7 +83,7 @@ export function createSimulado(userId, concursoId, kind, cfg = {}) {
     ids = shuffle(rows.map((r) => r.id)).slice(0, Number(cfg.count) || rows.length);
     title ||= 'Simulado do caderno de erros';
   } else {
-    ids = pickQuestions(userId, concursoId, {
+    ids = await pickQuestions(userId, concursoId, {
       disciplineIds: cfg.disciplineIds, topicIds: cfg.topicIds, difficulty: cfg.difficulty, origin: cfg.origin, mode: cfg.mode, count: Math.min(200, Number(cfg.count) || 20), banca,
     });
     if (ids.length < (Number(cfg.count) || 20)) warnings.push(`Foram encontradas ${ids.length} questões com os filtros escolhidos.`);
@@ -91,28 +92,28 @@ export function createSimulado(userId, concursoId, kind, cfg = {}) {
 
   if (!ids.length) throw Object.assign(new Error('Nenhuma questão disponível com esses critérios. Cadastre questões no Banco de Questões (oficiais ou geradas por IA).'), { status: 400 });
 
-  const r = run(
+  const r = await run(
     'INSERT INTO simulados (user_id, concurso_id, kind, title, config, question_ids, duration_min, started_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
     userId, concursoId, kind, title, JSON.stringify({ ...cfg, progress: {} }), JSON.stringify(ids), duration, nowLocal()
   );
   return { id: Number(r.lastInsertRowid), warnings };
 }
 
-export function getSimulado(userId, concursoId, id) {
-  const s = get('SELECT * FROM simulados WHERE id = ? AND user_id = ? AND concurso_id = ?', id, userId, concursoId);
+export async function getSimulado(userId, concursoId, id) {
+  const s = await get('SELECT * FROM simulados WHERE id = ? AND user_id = ? AND concurso_id = ?', id, userId, concursoId);
   if (!s) return null;
   const ids = JSON.parse(s.question_ids);
   const finished = !!s.finished_at;
   const qs = ids.length
-    ? all(
+    ? (await all(
         `SELECT q.*, d.name AS discipline, t.title AS topic FROM questions q LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id
          WHERE q.id IN (${ids.map(() => '?').join(',')})`,
         ...ids
-      ).map(hydrate)
+      )).map(hydrate)
     : [];
   const byId = Object.fromEntries(qs.map((q) => [q.id, q]));
   const chosen = finished
-    ? Object.fromEntries(all('SELECT question_id, chosen FROM answers WHERE simulado_id = ?', id).map((a) => [a.question_id, a.chosen]))
+    ? Object.fromEntries((await all('SELECT question_id, chosen FROM answers WHERE simulado_id = ?', id)).map((a) => [a.question_id, a.chosen]))
     : JSON.parse(s.config).progress || {};
   const questions = ids.map((qid) => byId[qid]).filter(Boolean).map((q) => {
     const base = { id: q.id, statement: q.statement, discipline: q.discipline, discipline_id: q.discipline_id, topic: q.topic, origin: q.origin, banca: q.banca, ano: q.ano, orgao: q.orgao, source_ref: q.source_ref, chosen: chosen[q.id] ?? null };
@@ -122,32 +123,32 @@ export function getSimulado(userId, concursoId, id) {
   return { ...s, config: JSON.parse(s.config), result: s.result ? JSON.parse(s.result) : null, questions };
 }
 
-export function saveProgress(userId, concursoId, id, answers) {
-  const s = get('SELECT config, finished_at FROM simulados WHERE id = ? AND user_id = ? AND concurso_id = ?', id, userId, concursoId);
+export async function saveProgress(userId, concursoId, id, answers) {
+  const s = await get('SELECT config, finished_at FROM simulados WHERE id = ? AND user_id = ? AND concurso_id = ?', id, userId, concursoId);
   if (!s || s.finished_at) return;
   const cfg = JSON.parse(s.config);
   cfg.progress = answers || {};
-  run('UPDATE simulados SET config = ? WHERE id = ?', JSON.stringify(cfg), id);
+  await run('UPDATE simulados SET config = ? WHERE id = ?', JSON.stringify(cfg), id);
 }
 
-export function finishSimulado(userId, concursoId, id, answers, timeUsedSec) {
-  const s = get('SELECT * FROM simulados WHERE id = ? AND user_id = ? AND concurso_id = ?', id, userId, concursoId);
+export async function finishSimulado(userId, concursoId, id, answers, timeUsedSec) {
+  const s = await get('SELECT * FROM simulados WHERE id = ? AND user_id = ? AND concurso_id = ?', id, userId, concursoId);
   if (!s) throw Object.assign(new Error('Simulado não encontrado'), { status: 404 });
   if (s.finished_at) return JSON.parse(s.result);
   const ids = JSON.parse(s.question_ids);
   const cfg = JSON.parse(s.config);
   const blocos = s.kind === 'completo' && Array.isArray(cfg.blocos) ? cfg.blocos : null;
   const prova = getConcurso(concursoId).prova;
-  const result = tx(() => {
+  const result = await tx(async () => {
     const byDisc = {};
     const byTopic = {};
     let acertos = 0, erros = 0, branco = 0;
     const corretas = new Set();
     for (const qid of ids) {
       const chosen = answers?.[qid] ?? null;
-      const q = get('SELECT q.discipline_id, q.topic_id, d.name AS discipline, t.title AS topic FROM questions q LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id WHERE q.id = ?', qid);
+      const q = await get('SELECT q.discipline_id, q.topic_id, d.name AS discipline, t.title AS topic FROM questions q LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id WHERE q.id = ?', qid);
       if (!q) continue;
-      const r = answerQuestion(userId, concursoId, qid, chosen, { simuladoId: id, addToNotebook: true });
+      const r = await answerQuestion(userId, concursoId, qid, chosen, { simuladoId: id, addToNotebook: true });
       const key = q.discipline_id || 0;
       const b = (byDisc[key] ||= { discipline_id: q.discipline_id, discipline: q.discipline || 'Sem disciplina', total: 0, acertos: 0, erros: 0, branco: 0 });
       b.total++;
@@ -189,22 +190,22 @@ export function finishSimulado(userId, concursoId, id, answers, timeUsedSec) {
         criterio: { notaMinimaTotal: prova.notaMinima, atingiu: final >= prova.notaMinima, fonte: prova.fonte },
       });
     }
-    run('UPDATE simulados SET finished_at = ?, time_used_sec = ?, result = ? WHERE id = ?', nowLocal(), res.tempoSeg, JSON.stringify(res), id);
+    await run('UPDATE simulados SET finished_at = ?, time_used_sec = ?, result = ? WHERE id = ?', nowLocal(), res.tempoSeg, JSON.stringify(res), id);
     return res;
   });
-  addPoints(userId, concursoId, 'simulado', 20 + result.acertos);
-  logActivity(userId, concursoId, 'simulado');
-  ensureLowPerformanceReviews(userId, concursoId);
+  await addPoints(userId, concursoId, 'simulado', 20 + result.acertos);
+  await logActivity(userId, concursoId, 'simulado');
+  await ensureLowPerformanceReviews(userId, concursoId);
   return result;
 }
 
-export function listSimulados(userId, concursoId) {
-  return all(
+export async function listSimulados(userId, concursoId) {
+  return (await all(
     'SELECT id, kind, title, started_at, finished_at, duration_min, time_used_sec, result, json_array_length(question_ids) AS n FROM simulados WHERE user_id = ? AND concurso_id = ? ORDER BY id DESC',
     userId, concursoId
-  ).map((s) => ({ ...s, result: s.result ? JSON.parse(s.result) : null }));
+  )).map((s) => ({ ...s, result: s.result ? JSON.parse(s.result) : null }));
 }
 
-export function deleteSimulado(userId, concursoId, id) {
-  run('DELETE FROM simulados WHERE id = ? AND user_id = ? AND concurso_id = ? AND finished_at IS NULL', id, userId, concursoId);
+export async function deleteSimulado(userId, concursoId, id) {
+  await run('DELETE FROM simulados WHERE id = ? AND user_id = ? AND concurso_id = ? AND finished_at IS NULL', id, userId, concursoId);
 }

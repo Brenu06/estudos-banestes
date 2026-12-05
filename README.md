@@ -13,7 +13,7 @@ Cada concurso tem seu próprio conteúdo programático, cronograma, banco de que
 
 ## Como executar
 
-Requisitos: **Node.js 22.13 ou superior**. O banco SQLite nativo do Node (`node:sqlite`) dispensa banco externo e compilação nativa.
+Requisitos: **Node.js 22.13 ou superior**. Localmente o banco é um arquivo SQLite (via `@libsql/client`), sem instalar nada além do Node. Em produção, o mesmo código usa o Turso (SQLite na nuvem); veja [Deploy gratuito](#deploy-gratuito-render--turso).
 
 ```bash
 npm run install:all
@@ -27,7 +27,7 @@ npm run build
 npm start
 ```
 
-Acesse `http://localhost:3001`, crie sua conta e escolha o concurso.
+Acesse `http://localhost:3001`, crie sua conta e escolha o concurso. A primeira conta criada é a dona da instalação: depois dela, novos cadastros ficam bloqueados (veja `ALLOW_REGISTRATION`).
 
 **Desenvolvimento** (recarga automática), em dois terminais:
 
@@ -52,9 +52,12 @@ npm test
 | Variável | Para quê | Padrão |
 |---|---|---|
 | `PORT` | Porta HTTP | `3001` |
-| `DATA_DIR` | Pasta do banco de dados e do segredo da sessão | `server/data` |
+| `DATA_DIR` | Pasta do banco local (quando não há Turso) | `server/data` |
+| `TURSO_DATABASE_URL` | Endereço do banco no Turso (`libsql://...`). Sem ela, usa o arquivo local | — |
+| `TURSO_AUTH_TOKEN` | Token de acesso ao banco do Turso | — |
+| `ALLOW_REGISTRATION` | `true` permite novos cadastros mesmo já existindo uma conta | cadastro só enquanto não há contas |
 | `TZ` | Fuso horário do calendário | `America/Sao_Paulo` |
-| `SESSION_SECRET` | Segredo para assinar a sessão (gerado e salvo automaticamente se ausente) | — |
+| `SESSION_SECRET` | Segredo para assinar a sessão (se ausente, é gerado e guardado no próprio banco) | — |
 | `ANTHROPIC_API_KEY` | **Necessária para as funções de IA** | — |
 | `ANTHROPIC_MODEL` | Modelo usado pelo assistente | `claude-opus-5-5` |
 | `NODE_ENV=production` | Ativa o cookie `Secure` (use com HTTPS) | — |
@@ -135,12 +138,60 @@ Baixo (< 50%), intermediário (50 a 69%), bom (70 a 84%) e excelente (≥ 85%). 
 
 ---
 
+## Deploy gratuito (Render + Turso)
+
+O site roda no **Render** (plano gratuito) e os dados ficam no **Turso** (banco SQLite na nuvem, plano gratuito). O disco do Render gratuito é apagado a cada reinício, por isso o banco precisa ficar fora dele.
+
+### 1. Criar o banco no Turso
+
+1. Crie uma conta em `turso.tech` (dá para entrar com o GitHub).
+2. No painel, crie um banco (por exemplo `banestes`). Escolha a região mais próxima do servidor do Render (para `oregon`, uma região dos EUA).
+3. Na página do banco, copie a **URL** (começa com `libsql://`) e gere um **token** (*Create Token*, com permissão de leitura e escrita, sem expiração).
+
+Pela linha de comando do Turso, o equivalente é:
+
+```bash
+turso db create banestes
+```
+
+```bash
+turso db show banestes --url
+```
+
+```bash
+turso db tokens create banestes
+```
+
+As tabelas e o conteúdo oficial dos editais são criados sozinhos na primeira vez que o servidor sobe.
+
+### 2. Publicar no Render
+
+1. Crie uma conta em `render.com` e conecte o GitHub.
+2. Clique em **New → Blueprint** e escolha este repositório. O Render lê o arquivo `render.yaml` e monta o serviço.
+3. Quando pedir os valores, preencha:
+   - `TURSO_DATABASE_URL`: a URL do passo 1;
+   - `TURSO_AUTH_TOKEN`: o token do passo 1;
+   - `ANTHROPIC_API_KEY`: opcional; deixe em branco se não for usar a IA agora.
+4. Confirme. O primeiro build leva alguns minutos. No fim, o Render mostra o endereço do site (`https://banestes-preparatorio.onrender.com` ou parecido).
+5. Abra o endereço e **crie sua conta logo em seguida**: a primeira conta é a dona, e depois dela o cadastro é fechado.
+
+Se o Blueprint não aparecer, crie um **Web Service** comum com: build `npm run install:all && npm run build`, start `npm start`, plano *Free*, e as variáveis acima, mais `NODE_ENV=production` e `TZ=America/Sao_Paulo`.
+
+### Limitações do plano gratuito
+
+- O Render **adormece o site após cerca de 15 minutos sem acesso**. O próximo acesso demora de 30 a 60 segundos para acordar. Os dados não se perdem, porque estão no Turso.
+- O Render gratuito tem uma cota mensal de horas de execução. Para uma pessoa, ela costuma sobrar.
+- O plano gratuito do Turso tem limites de armazenamento e de leituras e escritas por mês, muito acima do uso de uma pessoa.
+- **Backup**: use *Configurações → Exportar* na plataforma (JSON), ou `turso db shell banestes .dump > backup.sql`.
+
+---
+
 ## Arquitetura
 
 ```
-server/                      Back-end (Node.js + Express + SQLite nativo)
+server/                      Back-end (Node.js + Express + SQLite/libSQL)
   src/index.js               Servidor HTTP, segurança, rotas e front-end compilado
-  src/db.js                  Esquema do banco (todas as tabelas com user_id + concurso_id)
+  src/db.js                  Conexão (arquivo local ou Turso) e esquema do banco (tabelas com user_id + concurso_id)
   src/auth.js                Senhas (scrypt) e sessão assinada (HMAC) em cookie httpOnly
   src/data/concursos.js      Dados oficiais dos 2 concursos (cargo, disciplinas, prova, critérios, cronograma)
   src/data/syllabus/         Conteúdo programático oficial (Anexo IV) em JSON
@@ -165,7 +216,7 @@ client/                      Front-end (React + Vite + Chart.js)
 
 **Segurança**: senhas com scrypt e sal; sessão assinada em cookie `httpOnly`/`SameSite=Lax`; escrita na API somente via JSON (mitigação de CSRF); todas as consultas parametrizadas; isolamento por usuário e por concurso em todas as rotas; Markdown renderizado com escape de HTML; gabarito nunca enviado antes da resposta.
 
-**Persistência**: tudo é salvo no SQLite a cada ação, e o progresso dos simulados é salvo automaticamente durante a prova. Atualizar ou fechar a página não perde dados. Para backup, copie `server/data/banestes.db` ou use a exportação JSON.
+**Persistência**: tudo é salvo no SQLite a cada ação, e o progresso dos simulados é salvo automaticamente durante a prova. Atualizar ou fechar a página não perde dados. Para backup local, copie `server/data/banestes.db`; no Turso, veja a seção de deploy. A exportação JSON funciona nos dois casos.
 
 ### Formato JSON de importação
 

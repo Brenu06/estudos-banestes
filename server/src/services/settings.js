@@ -30,21 +30,21 @@ export function defaultSettings(concursoId) {
   };
 }
 
-export function getUserName(userId) {
-  return get('SELECT name FROM users WHERE id = ?', userId)?.name || '';
+export async function getUserName(userId) {
+  return (await get('SELECT name FROM users WHERE id = ?', userId))?.name || '';
 }
 
-export function getSettings(userId, concursoId) {
-  const row = get('SELECT data FROM settings WHERE user_id = ? AND concurso_id = ?', userId, concursoId);
+export async function getSettings(userId, concursoId) {
+  const row = await get('SELECT data FROM settings WHERE user_id = ? AND concurso_id = ?', userId, concursoId);
   const base = defaultSettings(concursoId);
   if (!row) return base;
   const saved = JSON.parse(row.data);
   return { ...base, ...saved, simulados: { ...base.simulados, ...(saved.simulados || {}) }, notificacoes: { ...base.notificacoes, ...(saved.notificacoes || {}) } };
 }
 
-export function saveSettings(userId, concursoId, patch) {
+export async function saveSettings(userId, concursoId, patch) {
   const merged = { ...getSettings(userId, concursoId), ...patch };
-  run(
+  await run(
     `INSERT INTO settings (user_id, concurso_id, data) VALUES (?, ?, ?)
      ON CONFLICT(user_id, concurso_id) DO UPDATE SET data = excluded.data`,
     userId, concursoId, JSON.stringify(merged)

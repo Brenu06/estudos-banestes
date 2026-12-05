@@ -2,22 +2,10 @@
  * Autenticação: senhas com scrypt + token assinado (HMAC-SHA256) em cookie httpOnly.
  */
 import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { get } from './db.js';
+import { get, getAppSecret } from './db.js';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const SECRET_FILE = path.join(process.env.DATA_DIR || path.join(here, '..', 'data'), '.session-secret');
-
-function loadSecret() {
-  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
-  if (fs.existsSync(SECRET_FILE)) return fs.readFileSync(SECRET_FILE, 'utf8').trim();
-  const s = crypto.randomBytes(48).toString('hex');
-  fs.writeFileSync(SECRET_FILE, s, { mode: 0o600 });
-  return s;
-}
-const SECRET = loadSecret();
+// SESSION_SECRET (variável de ambiente) tem prioridade; sem ela, usa o segredo gerado e guardado no banco.
+const secret = () => process.env.SESSION_SECRET || getAppSecret();
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 30; // 30 dias
 export const COOKIE = 'bp_session';
 
@@ -33,7 +21,7 @@ export function verifyPassword(pw, stored) {
 }
 
 const b64 = (s) => Buffer.from(s).toString('base64url');
-const sign = (data) => crypto.createHmac('sha256', SECRET).update(data).digest('base64url');
+const sign = (data) => crypto.createHmac('sha256', secret()).update(data).digest('base64url');
 
 export function createToken(userId) {
   const payload = b64(JSON.stringify({ uid: userId, exp: Date.now() + TOKEN_TTL_MS }));
@@ -63,10 +51,19 @@ export function setSessionCookie(res, userId) {
   });
 }
 
+/**
+ * Cadastro: livre enquanto não houver nenhum usuário (o primeiro é o dono).
+ * Depois disso só com ALLOW_REGISTRATION=true.
+ */
+export async function registrationOpen() {
+  if (String(process.env.ALLOW_REGISTRATION).toLowerCase() === 'true') return true;
+  return !(await get('SELECT 1 FROM users LIMIT 1'));
+}
+
 /** Middleware: exige usuário autenticado. */
-export function requireAuth(req, res, next) {
+export async function requireAuth(req, res, next) {
   const uid = readToken(req.cookies?.[COOKIE]);
-  const user = uid ? get('SELECT id, name, email FROM users WHERE id = ?', uid) : null;
+  const user = uid ? await get('SELECT id, name, email FROM users WHERE id = ?', uid) : null;
   if (!user) return res.status(401).json({ error: 'Não autenticado' });
   req.user = user;
   next();

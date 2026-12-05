@@ -17,7 +17,7 @@ let server, base, cookie = '';
 async function api(method, url, body) {
   const res = await fetch(base + url, {
     method,
-    headers: { 'Content-Type': 'application/json', cookie },
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'banestes', cookie },
     body: body ? JSON.stringify(body) : undefined,
   });
   const sc = res.headers.get('set-cookie');
@@ -27,7 +27,8 @@ async function api(method, url, body) {
 }
 
 before(async () => {
-  const { default: app } = await import('../src/index.js');
+  const { default: app, ready } = await import('../src/index.js');
+  await ready;
   server = app.listen(0);
   base = `http://127.0.0.1:${server.address().port}/api`;
 });
@@ -190,6 +191,26 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.equal(new Set(r.data.items.filter((i) => i.kind === 'estudo').map((i) => i.topic_id)).size, 16 * 6 * 4 + 1, '+1: Inglês Técnico (oficial)');
   r = await api('POST', '/c/analista/syllabus/restore', {});
   assert.equal(r.data.imported, 255);
+
+  // exclusões limpam o que depende do item
+  r = await api('POST', '/c/tecnico/topics', { disciplineId: discs[0].id, title: 'Tópico temporário' });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  const tmpId = r.data.id;
+  r = await api('POST', '/c/tecnico/topics', { disciplineId: discs[0].id, parentId: tmpId, title: 'Filho temporário' });
+  r = await api('DELETE', `/c/tecnico/topics/${tmpId}`);
+  assert.equal(r.status, 200);
+  r = await api('GET', `/c/tecnico/topics/${tmpId}`);
+  assert.equal(r.status, 404);
+  r = await api('DELETE', `/c/tecnico/questions/${qid}`);
+  assert.equal(r.status, 200);
+  r = await api('GET', '/c/tecnico/notebook');
+  assert.equal(r.data.items.length, 0, 'caderno de erros limpo junto com a questão');
+
+  // cadastro fechado depois da primeira conta
+  r = await api('GET', '/auth/status');
+  assert.equal(r.data.registrationOpen, false);
+  r = await api('POST', '/auth/register', { name: 'Outro', email: 'o@teste.com', password: 'senhaforte2' });
+  assert.equal(r.status, 403);
 
   // concurso inexistente
   r = await api('GET', '/c/xyz/info');

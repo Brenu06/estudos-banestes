@@ -12,26 +12,26 @@ import { all, get, run } from '../db.js';
 import { getSettings } from './settings.js';
 import { today, addDays, nowLocal } from './dates.js';
 
-function intervals(userId, concursoId) {
-  const iv = getSettings(userId, concursoId).intervalosRevisao;
+async function intervals(userId, concursoId) {
+  const iv = (await getSettings(userId, concursoId)).intervalosRevisao;
   return Array.isArray(iv) && iv.length ? iv.map(Number).filter((n) => n > 0) : [1, 7, 15, 30];
 }
 
-function pendingFor(userId, topicId) {
-  return get('SELECT * FROM reviews WHERE user_id = ? AND topic_id = ? AND done_at IS NULL ORDER BY due_date LIMIT 1', userId, topicId);
+async function pendingFor(userId, topicId) {
+  return await get('SELECT * FROM reviews WHERE user_id = ? AND topic_id = ? AND done_at IS NULL ORDER BY due_date LIMIT 1', userId, topicId);
 }
 
 /** Inicia (ou reinicia) o ciclo de revisões de um tópico. */
-export function scheduleReviewCycle(userId, concursoId, topicId, reason = 'estudo') {
-  const iv = intervals(userId, concursoId);
-  const existing = pendingFor(userId, topicId);
+export async function scheduleReviewCycle(userId, concursoId, topicId, reason = 'estudo') {
+  const iv = await intervals(userId, concursoId);
+  const existing = await pendingFor(userId, topicId);
   const due = addDays(today(), iv[0]);
   if (existing) {
     // antecipa a revisão já existente quando o motivo é um erro/dificuldade
-    if (reason !== 'estudo' && existing.due_date > due) run('UPDATE reviews SET due_date = ?, reason = ? WHERE id = ?', due, reason, existing.id);
+    if (reason !== 'estudo' && existing.due_date > due) await run('UPDATE reviews SET due_date = ?, reason = ? WHERE id = ?', due, reason, existing.id);
     return existing.id;
   }
-  const r = run('INSERT INTO reviews (user_id, concurso_id, topic_id, stage, reason, due_date, created_at) VALUES (?, ?, ?, 1, ?, ?, ?)', userId, concursoId, topicId, reason, due, nowLocal());
+  const r = await run('INSERT INTO reviews (user_id, concurso_id, topic_id, stage, reason, due_date, created_at) VALUES (?, ?, ?, 1, ?, ?, ?)', userId, concursoId, topicId, reason, due, nowLocal());
   return Number(r.lastInsertRowid);
 }
 
@@ -39,22 +39,22 @@ export function scheduleReviewCycle(userId, concursoId, topicId, reason = 'estud
  * Conclui uma revisão. `result`: 'ok' avança para o próximo intervalo,
  * 'dificil' reinicia o ciclo (volta para o primeiro intervalo).
  */
-export function completeReview(userId, concursoId, reviewId, result = 'ok') {
-  const r = get('SELECT * FROM reviews WHERE id = ? AND user_id = ? AND concurso_id = ?', reviewId, userId, concursoId);
+export async function completeReview(userId, concursoId, reviewId, result = 'ok') {
+  const r = await get('SELECT * FROM reviews WHERE id = ? AND user_id = ? AND concurso_id = ?', reviewId, userId, concursoId);
   if (!r) throw new Error('Revisão não encontrada');
   if (r.done_at) return null;
-  run('UPDATE reviews SET done_at = ? WHERE id = ?', nowLocal(), reviewId);
-  const iv = intervals(userId, concursoId);
+  await run('UPDATE reviews SET done_at = ? WHERE id = ?', nowLocal(), reviewId);
+  const iv = await intervals(userId, concursoId);
   const nextStage = result === 'dificil' ? 1 : r.stage + 1;
   if (nextStage > iv.length) return null; // ciclo concluído
   const due = addDays(today(), iv[nextStage - 1]);
-  run('INSERT INTO reviews (user_id, concurso_id, topic_id, stage, reason, due_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)', userId, concursoId, r.topic_id, nextStage, result === 'dificil' ? 'dificil' : r.reason, due, nowLocal());
+  await run('INSERT INTO reviews (user_id, concurso_id, topic_id, stage, reason, due_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)', userId, concursoId, r.topic_id, nextStage, result === 'dificil' ? 'dificil' : r.reason, due, nowLocal());
   return due;
 }
 
 /** Revisões pendentes até a data informada (inclui atrasadas). */
-export function dueReviews(userId, concursoId, until = today()) {
-  return all(
+export async function dueReviews(userId, concursoId, until = today()) {
+  return await all(
     `SELECT r.*, t.title AS topic, t.code, d.name AS discipline, d.id AS discipline_id,
        (SELECT COUNT(*) FROM answers a JOIN questions q ON q.id = a.question_id WHERE a.user_id = r.user_id AND q.topic_id = r.topic_id) AS answered,
        (SELECT COALESCE(SUM(a.is_correct),0) FROM answers a JOIN questions q ON q.id = a.question_id WHERE a.user_id = r.user_id AND q.topic_id = r.topic_id) AS correct,
@@ -66,8 +66,8 @@ export function dueReviews(userId, concursoId, until = today()) {
   );
 }
 
-export function upcomingReviews(userId, concursoId, days = 30) {
-  return all(
+export async function upcomingReviews(userId, concursoId, days = 30) {
+  return await all(
     `SELECT r.id, r.due_date, r.stage, r.reason, t.title AS topic, d.name AS discipline
      FROM reviews r JOIN topics t ON t.id = r.topic_id JOIN disciplines d ON d.id = t.discipline_id
      WHERE r.user_id = ? AND r.concurso_id = ? AND r.done_at IS NULL AND r.due_date > ? AND r.due_date <= ?
@@ -80,15 +80,15 @@ export function upcomingReviews(userId, concursoId, days = 30) {
  * Detecta assuntos com baixo desempenho e garante que tenham revisão agendada.
  * Chamado após responder questões / finalizar simulados.
  */
-export function ensureLowPerformanceReviews(userId, concursoId) {
-  const s = getSettings(userId, concursoId);
+export async function ensureLowPerformanceReviews(userId, concursoId) {
+  const s = await getSettings(userId, concursoId);
   const min = Math.max(3, Math.floor((s.minQuestoesDominio || 10) / 2));
-  const weak = all(
+  const weak = await all(
     `SELECT q.topic_id AS id FROM answers a JOIN questions q ON q.id = a.question_id
      WHERE a.user_id = ? AND a.concurso_id = ? AND q.topic_id IS NOT NULL
      GROUP BY q.topic_id HAVING COUNT(*) >= ? AND (1.0 * SUM(a.is_correct) / COUNT(*)) < 0.6`,
     userId, concursoId, min
   );
-  for (const w of weak) if (!pendingFor(userId, w.id)) scheduleReviewCycle(userId, concursoId, w.id, 'baixo_desempenho');
+  for (const w of weak) if (!await pendingFor(userId, w.id)) await scheduleReviewCycle(userId, concursoId, w.id, 'baixo_desempenho');
   return weak.length;
 }

@@ -5,26 +5,26 @@
 import { all, get, run } from '../db.js';
 import { nowLocal, today, startOfWeek, addDays } from './dates.js';
 
-export function logActivity(userId, concursoId, kind, topicId = null, disciplineId = null) {
-  run('INSERT INTO activity_log (user_id, concurso_id, kind, topic_id, discipline_id, created_at) VALUES (?, ?, ?, ?, ?, ?)', userId, concursoId, kind, topicId, disciplineId, nowLocal());
+export async function logActivity(userId, concursoId, kind, topicId = null, disciplineId = null) {
+  await run('INSERT INTO activity_log (user_id, concurso_id, kind, topic_id, discipline_id, created_at) VALUES (?, ?, ?, ?, ?, ?)', userId, concursoId, kind, topicId, disciplineId, nowLocal());
 }
 
-export function addPoints(userId, concursoId, kind, amount) {
-  run('INSERT INTO points (user_id, concurso_id, kind, amount, created_at) VALUES (?, ?, ?, ?, ?)', userId, concursoId, kind, amount, nowLocal());
+export async function addPoints(userId, concursoId, kind, amount) {
+  await run('INSERT INTO points (user_id, concurso_id, kind, amount, created_at) VALUES (?, ?, ?, ?, ?)', userId, concursoId, kind, amount, nowLocal());
 }
 
-export function totalPoints(userId, concursoId) {
-  return get('SELECT COALESCE(SUM(amount), 0) AS p FROM points WHERE user_id = ? AND concurso_id = ?', userId, concursoId).p;
+export async function totalPoints(userId, concursoId) {
+  return (await get('SELECT COALESCE(SUM(amount), 0) AS p FROM points WHERE user_id = ? AND concurso_id = ?', userId, concursoId)).p;
 }
 
-export function goals(userId, concursoId, settings) {
+export async function goals(userId, concursoId, settings) {
   const t = today();
   const w = startOfWeek(t);
-  const qToday = get("SELECT COUNT(*) AS n FROM answers WHERE user_id = ? AND concurso_id = ? AND substr(answered_at,1,10) = ?", userId, concursoId, t).n;
-  const qWeek = get("SELECT COUNT(*) AS n FROM answers WHERE user_id = ? AND concurso_id = ? AND substr(answered_at,1,10) >= ?", userId, concursoId, w).n;
-  const mToday = get('SELECT COALESCE(SUM(minutes),0) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ? AND date = ?', userId, concursoId, t).m;
-  const mWeek = get('SELECT COALESCE(SUM(minutes),0) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ? AND date >= ?', userId, concursoId, w).m;
-  const plannedToday = get(`SELECT COALESCE(SUM(minutes),0) AS m FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND date = ?`, userId, concursoId, t).m;
+  const qToday = (await get("SELECT COUNT(*) AS n FROM answers WHERE user_id = ? AND concurso_id = ? AND substr(answered_at,1,10) = ?", userId, concursoId, t)).n;
+  const qWeek = (await get("SELECT COUNT(*) AS n FROM answers WHERE user_id = ? AND concurso_id = ? AND substr(answered_at,1,10) >= ?", userId, concursoId, w)).n;
+  const mToday = (await get('SELECT COALESCE(SUM(minutes),0) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ? AND date = ?', userId, concursoId, t)).m;
+  const mWeek = (await get('SELECT COALESCE(SUM(minutes),0) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ? AND date >= ?', userId, concursoId, w)).m;
+  const plannedToday = (await get(`SELECT COALESCE(SUM(minutes),0) AS m FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND date = ?`, userId, concursoId, t)).m;
   return {
     questoesHoje: { atual: qToday, meta: settings.metaQuestoesDia },
     questoesSemana: { atual: qWeek, meta: settings.metaQuestoesDia * 7 },
@@ -49,15 +49,15 @@ const ACHIEVEMENTS = [
   { id: 'revisor', title: 'Revisor', desc: 'Concluiu 20 revisões', test: (s) => s.reviews >= 20 },
 ];
 
-export function achievements(userId, concursoId, ctx) {
+export async function achievements(userId, concursoId, ctx) {
   const s = {
-    answers: get('SELECT COUNT(*) AS n FROM answers WHERE user_id = ? AND concurso_id = ?', userId, concursoId).n,
+    answers: (await get('SELECT COUNT(*) AS n FROM answers WHERE user_id = ? AND concurso_id = ?', userId, concursoId)).n,
     topics: ctx.topicsDone,
     editalPct: ctx.editalPct,
     bestStreak: ctx.bestStreak,
-    minutes: get('SELECT COALESCE(SUM(minutes),0) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ?', userId, concursoId).m,
-    simulados: get('SELECT COUNT(*) AS n FROM simulados WHERE user_id = ? AND concurso_id = ? AND finished_at IS NOT NULL', userId, concursoId).n,
-    reviews: get('SELECT COUNT(*) AS n FROM reviews WHERE user_id = ? AND concurso_id = ? AND done_at IS NOT NULL', userId, concursoId).n,
+    minutes: (await get('SELECT COALESCE(SUM(minutes),0) AS m FROM study_sessions WHERE user_id = ? AND concurso_id = ?', userId, concursoId)).m,
+    simulados: (await get('SELECT COUNT(*) AS n FROM simulados WHERE user_id = ? AND concurso_id = ? AND finished_at IS NOT NULL', userId, concursoId)).n,
+    reviews: (await get('SELECT COUNT(*) AS n FROM reviews WHERE user_id = ? AND concurso_id = ? AND done_at IS NOT NULL', userId, concursoId)).n,
   };
   return ACHIEVEMENTS.map(({ test, ...a }) => ({ ...a, unlocked: test(s) }));
 }
@@ -70,6 +70,6 @@ export function simuladoMedal(pct) {
   return null;
 }
 
-export function pointsLastDays(userId, concursoId, days = 7) {
-  return all('SELECT substr(created_at,1,10) AS d, SUM(amount) AS p FROM points WHERE user_id = ? AND concurso_id = ? AND created_at >= ? GROUP BY d', userId, concursoId, addDays(today(), -days));
+export async function pointsLastDays(userId, concursoId, days = 7) {
+  return await all('SELECT substr(created_at,1,10) AS d, SUM(amount) AS p FROM points WHERE user_id = ? AND concurso_id = ? AND created_at >= ? GROUP BY d', userId, concursoId, addDays(today(), -days));
 }

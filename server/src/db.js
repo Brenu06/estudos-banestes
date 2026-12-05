@@ -1,25 +1,130 @@
+import crypto from 'node:crypto';
 /**
- * Camada de banco de dados (SQLite nativo do Node.js — módulo `node:sqlite`).
+ * Camada de banco de dados (SQLite / libSQL via `@libsql/client`).
+ *
+ * - Desenvolvimento e testes: arquivo SQLite local (DATA_DIR/banestes.db).
+ * - Produção: banco Turso (libSQL na nuvem), definido por TURSO_DATABASE_URL
+ *   e TURSO_AUTH_TOKEN — permite hospedar o app em serviços sem disco
+ *   persistente (ex.: Render, plano gratuito).
  *
  * Todas as tabelas de dados do candidato possuem `user_id` e `concurso_id`,
  * garantindo a separação completa entre os dois concursos.
+ *
+ * As funções all/get/run são assíncronas. Dentro de `tx(fn)` elas usam
+ * automaticamente a transação aberta (AsyncLocalStorage).
  */
-import { DatabaseSync } from 'node:sqlite';
+import { createClient } from '@libsql/client';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONCURSOS } from './data/concursos.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = process.env.DATA_DIR || path.join(here, '..', 'data');
-fs.mkdirSync(DATA_DIR, { recursive: true });
+export const DATA_DIR = process.env.DATA_DIR || path.join(here, '..', 'data');
 const SYLLABUS_DIR = path.join(here, 'data', 'syllabus');
-const DB_FILE = process.env.DB_FILE || path.join(DATA_DIR, 'banestes.db');
+const REMOTE_URL = process.env.TURSO_DATABASE_URL || '';
+let url = REMOTE_URL;
+if (!url) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  url = 'file:' + (process.env.DB_FILE || path.join(DATA_DIR, 'banestes.db'));
+}
+export const isRemote = !!REMOTE_URL;
+export const client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN || undefined });
 
-export const db = new DatabaseSync(DB_FILE);
-db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+const als = new AsyncLocalStorage();
+const norm = (v) => (v === undefined ? null : typeof v === 'boolean' ? (v ? 1 : 0) : v);
+const conn = () => als.getStore() || client;
+const exec = (sql, params) => conn().execute({ sql, args: params.map(norm) });
+
+/** Todas as linhas da consulta, como objetos simples. */
+export async function all(sql, ...params) {
+  const rs = await exec(sql, params);
+  return rs.rows.map((r) => ({ ...r }));
+}
+/** Primeira linha da consulta (ou undefined). */
+export async function get(sql, ...params) {
+  const rs = await exec(sql, params);
+  return rs.rows[0] ? { ...rs.rows[0] } : undefined;
+}
+/** Executa uma instrução de escrita. */
+export async function run(sql, ...params) {
+  const rs = await exec(sql, params);
+  return { changes: rs.rowsAffected, lastInsertRowid: rs.lastInsertRowid != null ? Number(rs.lastInsertRowid) : undefined };
+}
+/** Várias instruções de escrita numa única ida ao banco: [[sql, ...params], ...] */
+export async function batch(statements) {
+  if (!statements.length) return;
+  const stmts = statements.map(([sql, ...params]) => ({ sql, args: params.map(norm) }));
+  const t = als.getStore();
+  if (t) await t.batch(stmts);
+  else await client.batch(stmts, 'write');
+}
+
+/** Executa `fn` (assíncrona) dentro de uma transação de escrita. */
+export async function tx(fn) {
+  if (als.getStore()) return fn();
+  const t = await client.transaction('write');
+  try {
+    const r = await als.run(t, fn);
+    await t.commit();
+    return r;
+  } catch (e) {
+    await t.rollback().catch(() => {});
+    throw e;
+  } finally {
+    t.close();
+  }
+}
+
+/**
+ * Instruções para inserir uma árvore de tópicos com IDs definidos de antemão
+ * (permite gravar centenas de tópicos numa só ida ao banco).
+ */
+export function topicTreeStatements(concursoId, disciplineId, tree, firstId) {
+  const out = [];
+  let id = firstId;
+  let ordem = 0;
+  const walk = (nodes, parentId, depth) => {
+    for (const n of nodes) {
+      const title = String(n.title || '').trim();
+      if (!title) continue;
+      const myId = id++;
+      out.push(['INSERT INTO topics (id, concurso_id, discipline_id, parent_id, code, title, ordem, depth, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        myId, concursoId, disciplineId, parentId, n.code || null, title, ++ordem, depth, Number(n.difficulty) || 2]);
+      if (n.children?.length) walk(n.children, myId, depth + 1);
+    }
+  };
+  walk(tree, null, 0);
+  return out;
+}
+
+/**
+ * Limpa explicitamente o que depende dos tópicos removidos (não dependemos de
+ * PRAGMA foreign_keys, que pode estar desligado no banco remoto).
+ */
+export function topicCleanupStatements(ids) {
+  if (!ids.length) return [];
+  const out = [];
+  for (let i = 0; i < ids.length; i += 500) {
+    const part = ids.slice(i, i + 500);
+    const q = part.map(() => '?').join(',');
+    for (const t of ['user_topics', 'schedule_items', 'reviews']) out.push([`DELETE FROM ${t} WHERE topic_id IN (${q})`, ...part]);
+    for (const t of ['study_sessions', 'questions', 'flashcards', 'activity_log']) out.push([`UPDATE ${t} SET topic_id = NULL WHERE topic_id IN (${q})`, ...part]);
+  }
+  return out;
+}
+
+export async function nextTopicId() {
+  return ((await get('SELECT MAX(id) AS m FROM topics'))?.m || 0) + 1;
+}
 
 const SCHEMA = `
+CREATE TABLE IF NOT EXISTS app_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -239,26 +344,23 @@ CREATE TABLE IF NOT EXISTS activity_log (
 );
 `;
 
-db.exec(SCHEMA);
-
 /**
  * Garante que as disciplinas de cada concurso estejam cadastradas, na ordem
  * do edital. Disciplinas antigas que não constam do edital são removidas se
  * estiverem vazias (sem tópicos); se tiverem conteúdo, vão para o fim da lista.
  */
-function seedDisciplines() {
-  const upsert = db.prepare(
-    `INSERT INTO disciplines (concurso_id, name, ordem) VALUES (?, ?, ?)
-     ON CONFLICT(concurso_id, name) DO UPDATE SET ordem = excluded.ordem`
-  );
+async function seedDisciplines() {
   for (const c of Object.values(CONCURSOS)) {
-    c.disciplinas.forEach((name, i) => upsert.run(c.id, name, i + 1));
-    const extras = db.prepare('SELECT id, name FROM disciplines WHERE concurso_id = ? ORDER BY ordem').all(c.id).filter((d) => !c.disciplinas.includes(d.name));
-    extras.forEach((d, i) => {
-      const n = db.prepare('SELECT COUNT(*) AS n FROM topics WHERE discipline_id = ?').get(d.id).n;
-      if (!n) db.prepare('DELETE FROM disciplines WHERE id = ?').run(d.id);
-      else db.prepare('UPDATE disciplines SET ordem = ? WHERE id = ?').run(100 + i, d.id);
-    });
+    await batch(c.disciplinas.map((name, i) => [
+      `INSERT INTO disciplines (concurso_id, name, ordem) VALUES (?, ?, ?)
+       ON CONFLICT(concurso_id, name) DO UPDATE SET ordem = excluded.ordem`, c.id, name, i + 1,
+    ]));
+    const extras = (await all('SELECT id, name FROM disciplines WHERE concurso_id = ? ORDER BY ordem', c.id)).filter((d) => !c.disciplinas.includes(d.name));
+    for (const [i, d] of extras.entries()) {
+      const n = (await get('SELECT COUNT(*) AS n FROM topics WHERE discipline_id = ?', d.id)).n;
+      if (!n) await run('DELETE FROM disciplines WHERE id = ?', d.id);
+      else await run('UPDATE disciplines SET ordem = ? WHERE id = ?', 100 + i, d.id);
+    }
   }
 }
 
@@ -266,45 +368,42 @@ function seedDisciplines() {
  * Carrega o conteúdo programático oficial (data/syllabus/<concurso>.json) nas
  * disciplinas que ainda não têm tópicos. Nunca sobrescreve o que já existe.
  */
-function seedSyllabus() {
-  const ins = db.prepare('INSERT INTO topics (concurso_id, discipline_id, parent_id, code, title, ordem, depth, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, 2)');
+async function seedSyllabus() {
   for (const c of Object.values(CONCURSOS)) {
     const file = path.join(SYLLABUS_DIR, `${c.id}.json`);
     if (!fs.existsSync(file)) continue;
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const counts = Object.fromEntries((await all(
+      'SELECT d.name, COUNT(t.id) AS n FROM disciplines d LEFT JOIN topics t ON t.discipline_id = d.id WHERE d.concurso_id = ? GROUP BY d.id', c.id
+    )).map((r) => [r.name, r.n]));
+    const ids = Object.fromEntries((await all('SELECT id, name FROM disciplines WHERE concurso_id = ?', c.id)).map((r) => [r.name, r.id]));
     for (const d of data.disciplinas) {
-      const disc = db.prepare('SELECT id FROM disciplines WHERE concurso_id = ? AND name = ?').get(c.id, d.discipline);
-      if (!disc) continue;
-      if (db.prepare('SELECT COUNT(*) AS n FROM topics WHERE discipline_id = ?').get(disc.id).n) continue;
-      let ordem = 0;
-      const walk = (nodes, parentId, depth) => {
-        for (const n of nodes) {
-          const r = ins.run(c.id, disc.id, parentId, n.code || null, n.title, ++ordem, depth);
-          if (n.children?.length) walk(n.children, Number(r.lastInsertRowid), depth + 1);
-        }
-      };
-      db.exec('BEGIN');
-      try { walk(d.topics, null, 0); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
+      if (!ids[d.discipline] || counts[d.discipline]) continue;
+      await tx(async () => batch(topicTreeStatements(c.id, ids[d.discipline], d.topics, await nextTopicId())));
     }
   }
 }
 
-seedDisciplines();
-seedSyllabus();
-
-/** Executa uma função dentro de uma transação. */
-export function tx(fn) {
-  db.exec('BEGIN');
-  try {
-    const r = fn();
-    db.exec('COMMIT');
-    return r;
-  } catch (e) {
-    db.exec('ROLLBACK');
-    throw e;
-  }
+let appSecret = null;
+/** Segredo usado para assinar as sessões, guardado no banco (sobrevive a reinícios em hospedagens sem disco). */
+async function loadAppSecret() {
+  await run('INSERT OR IGNORE INTO app_meta (key, value) VALUES (?, ?)', 'session_secret', crypto.randomBytes(48).toString('hex'));
+  appSecret = (await get('SELECT value FROM app_meta WHERE key = ?', 'session_secret')).value;
+}
+export function getAppSecret() {
+  if (!appSecret) throw new Error('Banco de dados ainda não inicializado');
+  return appSecret;
 }
 
-export const all = (sql, ...p) => db.prepare(sql).all(...p);
-export const get = (sql, ...p) => db.prepare(sql).get(...p);
-export const run = (sql, ...p) => db.prepare(sql).run(...p);
+let readyPromise;
+/** Cria as tabelas e carrega os dados oficiais (idempotente). */
+export function initDb() {
+  readyPromise ||= (async () => {
+    if (!isRemote) await client.execute('PRAGMA journal_mode = WAL');
+    await client.executeMultiple(SCHEMA);
+    await loadAppSecret();
+    await seedDisciplines();
+    await seedSyllabus();
+  })();
+  return readyPromise;
+}

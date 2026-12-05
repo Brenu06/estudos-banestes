@@ -14,7 +14,7 @@ import { logActivity, addPoints } from './gamification.js';
 export const ORIGINS = ['oficial', 'autoral_ia', 'autoral_usuario'];
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
-export function validateQuestion(concursoId, q) {
+export async function validateQuestion(concursoId, q) {
   const errors = [];
   if (!q.statement || String(q.statement).trim().length < 5) errors.push('Enunciado obrigatório');
   if (!ORIGINS.includes(q.origin)) errors.push('Origem inválida');
@@ -28,11 +28,11 @@ export function validateQuestion(concursoId, q) {
   const letters = alts.map((a) => a.letter);
   if (!letters.includes(q.correct)) errors.push('O gabarito deve corresponder a uma das alternativas');
   if (q.discipline_id) {
-    const d = get('SELECT id FROM disciplines WHERE id = ? AND concurso_id = ?', q.discipline_id, concursoId);
+    const d = await get('SELECT id FROM disciplines WHERE id = ? AND concurso_id = ?', q.discipline_id, concursoId);
     if (!d) errors.push('Disciplina não pertence a este concurso');
   }
   if (q.topic_id) {
-    const t = get('SELECT id, discipline_id FROM topics WHERE id = ? AND concurso_id = ?', q.topic_id, concursoId);
+    const t = await get('SELECT id, discipline_id FROM topics WHERE id = ? AND concurso_id = ?', q.topic_id, concursoId);
     if (!t) errors.push('Assunto não pertence a este concurso');
     else if (q.discipline_id && t.discipline_id !== Number(q.discipline_id)) errors.push('Assunto não pertence à disciplina informada');
   }
@@ -45,12 +45,12 @@ export function normalizeAlternatives(alts) {
     .map((a, i) => ({ letter: a.letter || LETTERS[i] || String(i + 1), text: String(a.text).trim(), explanation: String(a.explanation || '').trim() }));
 }
 
-export function createQuestion(concursoId, userId, q) {
+export async function createQuestion(concursoId, userId, q) {
   const data = { ...q, alternatives: normalizeAlternatives(q.alternatives) };
-  if (!data.discipline_id && data.topic_id) data.discipline_id = get('SELECT discipline_id FROM topics WHERE id = ?', data.topic_id)?.discipline_id;
-  const errors = validateQuestion(concursoId, data);
+  if (!data.discipline_id && data.topic_id) data.discipline_id = (await get('SELECT discipline_id FROM topics WHERE id = ?', data.topic_id))?.discipline_id;
+  const errors = await validateQuestion(concursoId, data);
   if (errors.length) throw Object.assign(new Error(errors.join('; ')), { status: 400 });
-  const r = run(
+  const r = await run(
     `INSERT INTO questions (concurso_id, discipline_id, topic_id, origin, banca, orgao, cargo, ano, source_ref, difficulty, statement, alternatives, correct, comment, created_by, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     concursoId, data.discipline_id || null, data.topic_id || null, data.origin, data.banca || null, data.orgao || null, data.cargo || null,
@@ -60,37 +60,37 @@ export function createQuestion(concursoId, userId, q) {
   return Number(r.lastInsertRowid);
 }
 
-export function updateQuestion(concursoId, id, q) {
-  const cur = get('SELECT * FROM questions WHERE id = ? AND concurso_id = ?', id, concursoId);
+export async function updateQuestion(concursoId, id, q) {
+  const cur = await get('SELECT * FROM questions WHERE id = ? AND concurso_id = ?', id, concursoId);
   if (!cur) throw Object.assign(new Error('Questão não encontrada'), { status: 404 });
   const data = { ...hydrate(cur), ...q, alternatives: normalizeAlternatives(q.alternatives ?? JSON.parse(cur.alternatives)) };
-  const errors = validateQuestion(concursoId, data);
+  const errors = await validateQuestion(concursoId, data);
   if (errors.length) throw Object.assign(new Error(errors.join('; ')), { status: 400 });
-  run(
+  await run(
     `UPDATE questions SET discipline_id = ?, topic_id = ?, origin = ?, banca = ?, orgao = ?, cargo = ?, ano = ?, source_ref = ?, difficulty = ?, statement = ?, alternatives = ?, correct = ?, comment = ? WHERE id = ?`,
     data.discipline_id || null, data.topic_id || null, data.origin, data.banca || null, data.orgao || null, data.cargo || null, data.ano ? Number(data.ano) : null,
     data.source_ref || null, Number(data.difficulty) || 2, data.statement, JSON.stringify(data.alternatives), data.correct, data.comment || '', id
   );
 }
 
-export function importQuestions(concursoId, userId, list) {
+export async function importQuestions(concursoId, userId, list) {
   const results = { inserted: 0, errors: [] };
-  tx(() => {
-    list.forEach((q, i) => {
+  await tx(async () => {
+    for (const [i, q] of list.entries()) {
       try {
         // permite informar disciplina/assunto por nome
         if (!q.discipline_id && q.discipline) {
-          q.discipline_id = get('SELECT id FROM disciplines WHERE concurso_id = ? AND name = ?', concursoId, q.discipline)?.id;
+          q.discipline_id = (await get('SELECT id FROM disciplines WHERE concurso_id = ? AND name = ?', concursoId, q.discipline))?.id;
         }
         if (!q.topic_id && q.topic && q.discipline_id) {
-          q.topic_id = get('SELECT id FROM topics WHERE discipline_id = ? AND title = ?', q.discipline_id, q.topic)?.id;
+          q.topic_id = (await get('SELECT id FROM topics WHERE discipline_id = ? AND title = ?', q.discipline_id, q.topic))?.id;
         }
-        createQuestion(concursoId, userId, q);
+        await createQuestion(concursoId, userId, q);
         results.inserted++;
       } catch (e) {
         results.errors.push(`Questão ${i + 1}: ${e.message}`);
       }
-    });
+    }
   });
   return results;
 }
@@ -100,7 +100,7 @@ export function hydrate(q) {
 }
 
 /** Lista questões com filtros. Não revela gabarito/comentário (enviado só após responder). */
-export function listQuestions(userId, concursoId, f = {}) {
+export async function listQuestions(userId, concursoId, f = {}) {
   const where = ['q.concurso_id = ?'];
   const params = [concursoId];
   if (f.discipline_id) { where.push('q.discipline_id = ?'); params.push(Number(f.discipline_id)); }
@@ -120,10 +120,10 @@ export function listQuestions(userId, concursoId, f = {}) {
   if (['resolvidas', 'nao_resolvidas', 'erradas', 'favoritas'].includes(f.status)) params.push(userId);
   if (f.q) { where.push('q.statement LIKE ?'); params.push(`%${f.q}%`); }
 
-  const total = get(`SELECT COUNT(*) AS n FROM questions q WHERE ${where.join(' AND ')}`, ...params).n;
+  const total = (await get(`SELECT COUNT(*) AS n FROM questions q WHERE ${where.join(' AND ')}`, ...params)).n;
   const limit = Math.min(100, Number(f.limit) || 20);
   const offset = Math.max(0, Number(f.offset) || 0);
-  const rows = all(
+  const rows = await all(
     `SELECT q.id, q.discipline_id, q.topic_id, q.origin, q.banca, q.orgao, q.cargo, q.ano, q.source_ref, q.difficulty, q.statement, q.alternatives,
        d.name AS discipline, t.title AS topic,
        (SELECT COUNT(*) FROM answers a WHERE a.question_id = q.id AND a.user_id = ?) AS times_answered,
@@ -140,8 +140,8 @@ function stripAnswer(q) {
   return { ...q, alternatives: q.alternatives.map(({ letter, text }) => ({ letter, text })) };
 }
 
-export function getQuestionFull(concursoId, id) {
-  const q = get(
+export async function getQuestionFull(concursoId, id) {
+  const q = await get(
     `SELECT q.*, d.name AS discipline, t.title AS topic FROM questions q LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id
      WHERE q.id = ? AND q.concurso_id = ?`,
     id, concursoId
@@ -150,36 +150,36 @@ export function getQuestionFull(concursoId, id) {
 }
 
 /** Registra a resposta e devolve correção, gabarito e explicações. */
-export function answerQuestion(userId, concursoId, questionId, chosen, { simuladoId = null, addToNotebook = null } = {}) {
-  const q = getQuestionFull(concursoId, questionId);
+export async function answerQuestion(userId, concursoId, questionId, chosen, { simuladoId = null, addToNotebook = null } = {}) {
+  const q = await getQuestionFull(concursoId, questionId);
   if (!q) throw Object.assign(new Error('Questão não encontrada'), { status: 404 });
   const isCorrect = chosen != null && chosen === q.correct ? 1 : 0;
-  run('INSERT INTO answers (user_id, concurso_id, question_id, chosen, is_correct, simulado_id, answered_at) VALUES (?, ?, ?, ?, ?, ?, ?)', userId, concursoId, questionId, chosen ?? null, isCorrect, simuladoId, nowLocal());
+  await run('INSERT INTO answers (user_id, concurso_id, question_id, chosen, is_correct, simulado_id, answered_at) VALUES (?, ?, ?, ?, ?, ?, ?)', userId, concursoId, questionId, chosen ?? null, isCorrect, simuladoId, nowLocal());
   if (!simuladoId) {
-    logActivity(userId, concursoId, 'questao', q.topic_id, q.discipline_id);
-    addPoints(userId, concursoId, isCorrect ? 'acerto' : 'questao', isCorrect ? 2 : 1);
+    await logActivity(userId, concursoId, 'questao', q.topic_id, q.discipline_id);
+    await addPoints(userId, concursoId, isCorrect ? 'acerto' : 'questao', isCorrect ? 2 : 1);
   }
   if (!isCorrect && chosen != null) {
-    if (q.topic_id) scheduleReviewCycle(userId, concursoId, q.topic_id, simuladoId ? 'simulado' : 'erro');
-    if (addToNotebook) addToErrorNotebook(userId, concursoId, questionId);
+    if (q.topic_id) await scheduleReviewCycle(userId, concursoId, q.topic_id, simuladoId ? 'simulado' : 'erro');
+    if (addToNotebook) await addToErrorNotebook(userId, concursoId, questionId);
   }
-  if (q.topic_id) ensureLowPerformanceReviews(userId, concursoId);
-  return { correct: !!isCorrect, chosen, answer: q.correct, comment: q.comment, alternatives: q.alternatives, inNotebook: !!get('SELECT 1 FROM error_notebook WHERE user_id = ? AND question_id = ?', userId, questionId) };
+  if (q.topic_id) await ensureLowPerformanceReviews(userId, concursoId);
+  return { correct: !!isCorrect, chosen, answer: q.correct, comment: q.comment, alternatives: q.alternatives, inNotebook: !!await get('SELECT 1 FROM error_notebook WHERE user_id = ? AND question_id = ?', userId, questionId) };
 }
 
-export function addToErrorNotebook(userId, concursoId, questionId) {
-  run('INSERT OR IGNORE INTO error_notebook (user_id, concurso_id, question_id, added_at) VALUES (?, ?, ?, ?)', userId, concursoId, questionId, nowLocal());
+export async function addToErrorNotebook(userId, concursoId, questionId) {
+  await run('INSERT OR IGNORE INTO error_notebook (user_id, concurso_id, question_id, added_at) VALUES (?, ?, ?, ?)', userId, concursoId, questionId, nowLocal());
 }
 
-export function toggleFavorite(userId, questionId) {
-  const ex = get('SELECT 1 FROM favorites WHERE user_id = ? AND question_id = ?', userId, questionId);
-  if (ex) run('DELETE FROM favorites WHERE user_id = ? AND question_id = ?', userId, questionId);
-  else run('INSERT INTO favorites (user_id, question_id) VALUES (?, ?)', userId, questionId);
+export async function toggleFavorite(userId, questionId) {
+  const ex = await get('SELECT 1 FROM favorites WHERE user_id = ? AND question_id = ?', userId, questionId);
+  if (ex) await run('DELETE FROM favorites WHERE user_id = ? AND question_id = ?', userId, questionId);
+  else await run('INSERT INTO favorites (user_id, question_id) VALUES (?, ?)', userId, questionId);
   return !ex;
 }
 
-export function answerHistory(userId, concursoId, limit = 100) {
-  return all(
+export async function answerHistory(userId, concursoId, limit = 100) {
+  return await all(
     `SELECT a.id, a.question_id, a.chosen, a.is_correct, a.answered_at, a.simulado_id, q.correct, substr(q.statement, 1, 160) AS statement, d.name AS discipline, t.title AS topic, q.origin, q.banca, q.ano
      FROM answers a JOIN questions q ON q.id = a.question_id LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id
      WHERE a.user_id = ? AND a.concurso_id = ? ORDER BY a.id DESC LIMIT ?`,
@@ -187,12 +187,12 @@ export function answerHistory(userId, concursoId, limit = 100) {
   );
 }
 
-export function errorNotebook(userId, concursoId, f = {}) {
+export async function errorNotebook(userId, concursoId, f = {}) {
   const where = ['e.user_id = ?', 'e.concurso_id = ?'];
   const params = [userId, concursoId];
   if (f.discipline_id) { where.push('q.discipline_id = ?'); params.push(Number(f.discipline_id)); }
   if (f.topic_id) { where.push('q.topic_id = ?'); params.push(Number(f.topic_id)); }
-  const rows = all(
+  const rows = (await all(
     `SELECT e.question_id, e.notes, e.added_at, q.statement, q.alternatives, q.correct, q.comment, q.origin, q.banca, q.ano, q.discipline_id, q.topic_id,
        d.name AS discipline, t.title AS topic,
        (SELECT COUNT(*) FROM answers a WHERE a.question_id = q.id AND a.user_id = e.user_id AND a.is_correct = 0) AS times_wrong,
@@ -201,8 +201,8 @@ export function errorNotebook(userId, concursoId, f = {}) {
      FROM error_notebook e JOIN questions q ON q.id = e.question_id LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id
      WHERE ${where.join(' AND ')} ORDER BY times_wrong DESC, e.added_at DESC`,
     ...params
-  ).map(hydrate);
-  const byTopic = all(
+  )).map(hydrate);
+  const byTopic = await all(
     `SELECT d.name AS discipline, t.title AS topic, q.topic_id, q.discipline_id, COUNT(*) AS n FROM error_notebook e JOIN questions q ON q.id = e.question_id
      LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id
      WHERE e.user_id = ? AND e.concurso_id = ? GROUP BY q.discipline_id, q.topic_id ORDER BY n DESC`,
@@ -211,9 +211,9 @@ export function errorNotebook(userId, concursoId, f = {}) {
   return { items: rows, byTopic };
 }
 
-export function bancas(concursoId) {
-  return all('SELECT DISTINCT banca FROM questions WHERE concurso_id = ? AND banca IS NOT NULL ORDER BY banca', concursoId).map((r) => r.banca);
+export async function bancas(concursoId) {
+  return (await all('SELECT DISTINCT banca FROM questions WHERE concurso_id = ? AND banca IS NOT NULL ORDER BY banca', concursoId)).map((r) => r.banca);
 }
-export function anos(concursoId) {
-  return all('SELECT DISTINCT ano FROM questions WHERE concurso_id = ? AND ano IS NOT NULL ORDER BY ano DESC', concursoId).map((r) => r.ano);
+export async function anos(concursoId) {
+  return (await all('SELECT DISTINCT ano FROM questions WHERE concurso_id = ? AND ano IS NOT NULL ORDER BY ano DESC', concursoId)).map((r) => r.ano);
 }

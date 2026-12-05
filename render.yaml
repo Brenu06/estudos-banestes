@@ -1,0 +1,29 @@
+# Deploy gratuito no Render (Blueprint). O banco fica no Turso (gratuito):
+# o disco do Render é apagado a cada reinício, então nada é salvo localmente.
+services:
+  - type: web
+    name: banestes-preparatorio
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: America/Sao_Paulo
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ALLOW_REGISTRATION
+        value: "false"
