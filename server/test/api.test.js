@@ -132,8 +132,13 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.ok(r.data.items.every((x) => x.topic_id), 'questões ligadas a um assunto do edital');
   r = await api('GET', '/c/analista/questions?origin=inedita_fcc');
   assert.equal(r.data.total, 161);
-  r = await api('GET', '/c/tecnico/questions?origin=oficial');
-  assert.equal(r.data.total, 0);
+  // questões oficiais (FGV) com gabarito definitivo, ligadas ao edital atual
+  r = await api('GET', '/c/tecnico/questions?origin=oficial&limit=200');
+  assert.equal(r.data.total, 92);
+  assert.ok(r.data.items.every((x) => x.banca === 'FGV' && x.ano));
+  r = await api('GET', '/c/analista/questions?origin=oficial&limit=200');
+  assert.equal(r.data.total, 85);
+  assert.ok(r.data.items.every((x) => x.topic_id), 'oficiais ligadas a um assunto do edital');
 
   // revisões geradas pelo erro
   r = await api('GET', '/c/tecnico/reviews');
@@ -148,8 +153,8 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.equal(r.data.questions.length, 70);
   // acerta todas as da prova de Conhecimentos Gerais (peso 1) e erra as Específicas (peso 2)
   const cgDiscs = new Set(['Língua Portuguesa', 'Matemática/Raciocínio Lógico e Quantitativo', 'Atualidades do Mercado Financeiro', 'Ética, Compliance e ESG']);
-  const { questoesDoConcurso } = await import('../src/data/questoes/index.js');
-  const banco = new Map(questoesDoConcurso('tecnico').map((x) => [x.statement, x]));
+  const { questoesDoConcurso, oficiaisDoConcurso } = await import('../src/data/questoes/index.js');
+  const banco = new Map([...questoesDoConcurso('tecnico'), ...oficiaisDoConcurso('tecnico')].map((x) => [x.statement, x]));
   const gab = {};
   for (const sq of r.data.questions) {
     const x = banco.get(sq.statement);
@@ -213,6 +218,9 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.equal(new Set(r.data.items.filter((i) => i.kind === 'estudo').map((i) => i.topic_id)).size, 16 * 6 * 4 + 1, '+1: Inglês Técnico (oficial)');
   r = await api('POST', '/c/analista/syllabus/restore', {});
   assert.equal(r.data.imported, 255);
+  // depois de restaurar o conteúdo, as questões da plataforma voltam a ter assunto
+  r = await api('GET', '/c/analista/questions?origin=oficial&limit=200');
+  assert.ok(r.data.items.every((x) => x.topic_id), 'questões religadas após restaurar o edital');
 
   // exclusões limpam o que depende do item
   r = await api('POST', '/c/tecnico/topics', { disciplineId: discs[0].id, title: 'Tópico temporário' });

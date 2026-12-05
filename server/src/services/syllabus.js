@@ -2,7 +2,7 @@
  * Conteúdo programático: leitura da árvore, importação e edição.
  */
 import { readFileSync } from 'node:fs';
-import { all, get, run, tx, batch, topicTreeStatements, topicCleanupStatements, nextTopicId } from '../db.js';
+import { all, get, run, tx, batch, topicTreeStatements, topicCleanupStatements, nextTopicId, relinkPlatformQuestions } from '../db.js';
 
 export async function disciplinesOf(concursoId) {
   return await all('SELECT id, name, ordem FROM disciplines WHERE concurso_id = ? ORDER BY ordem', concursoId);
@@ -45,7 +45,7 @@ export async function topicPath(topicId) {
 export async function replaceDisciplineTree(concursoId, disciplineId, tree) {
   const disc = await get('SELECT id FROM disciplines WHERE id = ? AND concurso_id = ?', disciplineId, concursoId);
   if (!disc) throw new Error('Disciplina não encontrada neste concurso');
-  return await tx(async () => {
+  const count = await tx(async () => {
     const old = (await all('SELECT id FROM topics WHERE discipline_id = ?', disciplineId)).map((t) => t.id);
     await batch(topicCleanupStatements(old));
     await run('DELETE FROM topics WHERE discipline_id = ?', disciplineId);
@@ -53,6 +53,8 @@ export async function replaceDisciplineTree(concursoId, disciplineId, tree) {
     await batch(stmts);
     return stmts.length;
   });
+  await relinkPlatformQuestions(concursoId);
+  return count;
 }
 
 export async function addTopic(concursoId, { disciplineId, parentId, title, code, difficulty }) {

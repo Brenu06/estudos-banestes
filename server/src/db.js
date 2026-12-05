@@ -386,12 +386,15 @@ async function seedSyllabus() {
 
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-/** Carrega as questões inéditas da plataforma que ainda não estão no banco (idempotente). */
+/** Carrega as questões oficiais (FGV) e as inéditas da plataforma que ainda não estão no banco (idempotente). */
 async function seedQuestions() {
-  const { questoesDoConcurso, SOURCE_PREFIX } = await import('./data/questoes/index.js');
+  const { questoesDoConcurso, oficiaisDoConcurso, SOURCE_PREFIX } = await import('./data/questoes/index.js');
   for (const c of Object.values(CONCURSOS)) {
-    const have = new Set((await all("SELECT source_ref FROM questions WHERE concurso_id = ? AND origin = 'inedita_fcc'", c.id)).map((r) => r.source_ref));
-    const lista = questoesDoConcurso(c.id).filter((x) => !have.has(SOURCE_PREFIX + x.id));
+    const have = new Set((await all("SELECT source_ref FROM questions WHERE concurso_id = ? AND origin IN ('inedita_fcc', 'oficial') AND created_by IS NULL", c.id)).map((r) => r.source_ref));
+    const lista = [
+      ...oficiaisDoConcurso(c.id).map((x) => ({ ...x, origin: 'oficial', source_ref: x.ref, difficulty: 2 })),
+      ...questoesDoConcurso(c.id).map((x) => ({ ...x, origin: 'inedita_fcc', source_ref: SOURCE_PREFIX + x.id })),
+    ].filter((x) => !have.has(x.source_ref));
     if (!lista.length) continue;
     const discs = Object.fromEntries((await all('SELECT id, name FROM disciplines WHERE concurso_id = ?', c.id)).map((d) => [d.name, d.id]));
     const leaves = await all('SELECT t.id, t.discipline_id, t.title FROM topics t WHERE t.concurso_id = ? AND NOT EXISTS (SELECT 1 FROM topics f WHERE f.parent_id = t.id) ORDER BY t.ordem', c.id);
@@ -401,13 +404,37 @@ async function seedQuestions() {
       if (!discId) throw new Error(`Questão ${x.id}: disciplina "${x.discipline}" não existe em ${c.id}`);
       const topic = x.assunto ? leaves.find((t) => t.discipline_id === discId && semAcento(t.title).includes(semAcento(x.assunto))) : null;
       stmts.push([
-        `INSERT INTO questions (concurso_id, discipline_id, topic_id, origin, banca, source_ref, difficulty, statement, alternatives, correct, comment, created_at)
-         VALUES (?, ?, ?, 'inedita_fcc', NULL, ?, ?, ?, ?, ?, ?, datetime('now'))`,
-        c.id, discId, topic?.id ?? null, SOURCE_PREFIX + x.id, x.difficulty, x.statement, JSON.stringify(x.alternatives), x.correct, x.comment,
+        `INSERT INTO questions (concurso_id, discipline_id, topic_id, origin, banca, orgao, cargo, ano, source_ref, difficulty, statement, alternatives, correct, comment, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`,
+        c.id, discId, topic?.id ?? null, x.origin, x.banca ?? null, x.orgao ?? null, x.cargo ?? null, x.ano ?? null, x.source_ref,
+        x.difficulty, x.statement, JSON.stringify(x.alternatives), x.correct, x.comment,
       ]);
     }
     for (let i = 0; i < stmts.length; i += 100) await batch(stmts.slice(i, i + 100));
   }
+}
+
+/**
+ * Religa aos subtópicos do edital as questões da plataforma (oficiais e inéditas)
+ * que ficaram sem assunto, por exemplo depois de restaurar ou reimportar o conteúdo.
+ */
+export async function relinkPlatformQuestions(concursoId) {
+  const { questoesDoConcurso, oficiaisDoConcurso, SOURCE_PREFIX } = await import('./data/questoes/index.js');
+  const assunto = new Map([
+    ...oficiaisDoConcurso(concursoId).map((x) => [x.ref, x.assunto]),
+    ...questoesDoConcurso(concursoId).map((x) => [SOURCE_PREFIX + x.id, x.assunto]),
+  ]);
+  const soltas = await all("SELECT id, discipline_id, source_ref FROM questions WHERE concurso_id = ? AND topic_id IS NULL AND created_by IS NULL AND origin IN ('oficial', 'inedita_fcc')", concursoId);
+  if (!soltas.length) return 0;
+  const leaves = await all('SELECT t.id, t.discipline_id, t.title FROM topics t WHERE t.concurso_id = ? AND NOT EXISTS (SELECT 1 FROM topics f WHERE f.parent_id = t.id) ORDER BY t.ordem', concursoId);
+  const stmts = [];
+  for (const q of soltas) {
+    const a = assunto.get(q.source_ref);
+    const t = a && leaves.find((l) => l.discipline_id === q.discipline_id && semAcento(l.title).includes(semAcento(a)));
+    if (t) stmts.push(['UPDATE questions SET topic_id = ? WHERE id = ?', t.id, q.id]);
+  }
+  if (stmts.length) await batch(stmts);
+  return stmts.length;
 }
 
 let appSecret = null;

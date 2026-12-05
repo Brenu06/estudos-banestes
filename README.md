@@ -101,7 +101,18 @@ Sem a chave, a plataforma funciona normalmente. Só as funções de IA ficam des
 
 A plataforma já vem com **106 questões para Técnico Bancário** e **161 para Analista de TI**, cobrindo todas as disciplinas, em `server/src/data/questoes/`. As provas anteriores do BANESTES foram aplicadas por outras bancas (FGV em 2021, Idecan em 2012, Instituto ACCESS em 2024), e não pela FCC. Por isso, essas questões são **inéditas, escritas no formato da FCC** (cinco alternativas, de A a E). Elas aparecem com o selo "Inédita – estilo FCC" e **nunca são apresentadas como oficiais**. Cada uma está ligada a um subtópico do edital e traz comentário com a resolução. Elas são carregadas sozinhas no banco de dados e bastam para montar o simulado completo dos dois cargos.
 
-Para cadastrar questões oficiais de provas anteriores, use *Banco de questões → Importar* (JSON) informando banca, ano e fonte.
+### Questões oficiais de provas anteriores (FGV)
+
+Também vêm **117 questões oficiais da FGV** de provas anteriores do BANESTES, com o **gabarito definitivo** divulgado pela banca. São 92 para o Técnico e 85 para o Analista, porque as de Português, Raciocínio Lógico e Sistema Financeiro valem para os dois cargos. As fontes são:
+
+- **Técnico Bancário**: prova de 05/03/2023 (edital de 2022), Tipo 3, com 61 questões.
+- **Analista em TI**: prova de 19/12/2021, Tipo 1, com 56 questões.
+
+Ficaram de fora as questões anuladas e as que dependem de figura ou de formatação que não pode ser reproduzida em texto, como um conectivo sublinhado. As questões de Conhecimentos Bancários, Atualidades e Ética podem estar desatualizadas por mudanças de regulamentação, e o comentário de cada uma avisa sobre isso. As provas da Idecan (2012) e do Instituto ACCESS (2024) não foram importadas, porque não foi possível obter os gabaritos oficiais.
+
+Fontes: [FGV – BANESTES](https://conhecimento.fgv.br/concursos/banestes21), [gabarito definitivo de 2021](https://conhecimento.fgv.br/sites/default/files/concursos/banestes2021_gabarito_definitivo.pdf) e [gabaritos definitivos de 2023](https://conhecimento.fgv.br/sites/default/files/concursos/banestes-gabaritos-definitivos.pdf).
+
+Para cadastrar mais questões oficiais, use *Banco de questões → Importar* (JSON) informando banca, ano e fonte.
 
 ### Assistente com a sua assinatura do Claude (sem chave de API)
 

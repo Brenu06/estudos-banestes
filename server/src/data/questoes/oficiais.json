@@ -1,0 +1,5390 @@
+[
+ {
+  "id": "FGV2023-TB-01",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 1",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Os livros didáticos ensinam que os textos dissertativos discutem um tema, defendem uma opinião, contrariam uma ideia oposta, fornecem informações etc.\nAssinale a frase que se estrutura pela oposição a um outro pensamento ou opinião.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Gastos públicos podem também significar investimentos e não desperdício.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Como diz a sabedoria popular, mais vale a quem Deus ajuda do que quem cedo madruga.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Economize para o futuro!",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Uma única vela pode acender outras mil sem perder a sua força.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Amar profundamente em uma direção nos torna mais amorosos em todas as outras.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-02",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 2",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "pronomes"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "pronomes"
+   ]
+  },
+  "statement": "Em todas as frases abaixo há exemplos de coesão textual. Assinale a frase em que a coesão é realizada por meio de uma forma pronominal.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Maria e Augusta estiveram na festa, mas nenhuma comentou os acontecimentos.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "O menino falou alto, mas a menina não fez o mesmo.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "O professor viajou muitas vezes, mas o diretor, nunca.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Comprou o livro, mas o livro não o atraiu tanto.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "José estava atraído pela carreira médica, mas os amigos o fizeram mudar de ideia.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-03",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 3",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Assinale o segmento textual abaixo que deve ser incluído entre os textos normativos.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Gastos públicos podem também significar investimentos e não desperdício.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Todos os militares estão obrigados a respeitar os superiores.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Os caminhões foram amontoando-se na estrada até fecharem completamente o trânsito.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Todos estavam preocupados diante da ação policial, que costumava ser forte e rápida.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "As ordens judiciais devem ser obedecidas.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-04",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 4",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Na descrição de uma paisagem, o autor do texto empregou os seguintes pares de palavras: céu azul, mar agitado, aves ruidosas, ruído agradável, águas cálidas, atmosfera barroca, nuvens densas...\nEntre todos os adjetivos empregados, os dois que pertencem a um grupo diferente dos demais, são",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "céu azul / mar agitado.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "aves ruidosas / ruído agradável.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "atmosfera barroca / nuvens densas.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "ruído agradável / atmosfera barroca.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "águas cálidas / aves ruidosas.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-05",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 5",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "coordenacao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "coordenacao"
+   ]
+  },
+  "statement": "Assinale a opção com duas ações em sequência que mostram uma relação de causa e consequência.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "João olhou o cartaz e teve vontade de ir ao cinema.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Choveu durante a noite e as ruas ficaram alagadas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Cada vez que via as fotos, começava a chorar.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Viu a paisagem e lembrou-se da cidade onde nascera.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Jogou na loteria e imaginou o que faria com aquela fortuna.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-06",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 6",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Analise o texto a seguir:\n“A rua estava cheia de gente, pois havia um festival de cinema na pequena cidade. Via-se logo que se tratava de pessoas que não conheciam o local. Entre esses visitantes, um estacionou o seu carro diante da porta da minha garagem. Tentei chamá-lo, mas o perdi no meio da aglomeração. Telefonei para a polícia local, mas não havia viatura disponível. Perdoei o transgressor mentalmente e fui dormir”.\nO segmento que serve de marco inicial da narrativa é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "A rua estava cheia de gente.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "havia um festival de cinema na pequena cidade.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "se tratava de pessoas que não conheciam o local.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "um estacionou o seu carro diante da porta da minha garagem.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Tentei chamá-lo.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-07",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 7",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "sinonimia"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "sinonimia"
+   ]
+  },
+  "statement": "Um aluno do ensino fundamental decidiu dar voz aos animais que estavam presentes em sua redação. Assinale a opção em que o verbo utilizado está adequado ao nome do animal.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "a galinha balia.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "o peru bramia.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "o lobo uivava.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "a vaca rosnava.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "o cavalo silvava.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-08",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 8",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Veja a seguinte descrição: “Fábio é um rapaz bonito: cabelo louro esvoaçante, esteticamente desgrenhado, olhos claros sobre um nariz afilado, lábios finos, tórax largo, cintura estreita e pernas alongadas, numa figura que em nada faz adivinhar sua bondade interior”.\nSobre a estratégia descritiva desse texto, assinale a afirmativa correta.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "As características fornecidas são todas do aspecto físico.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "A descrição segue o plano do todo para as partes.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "A estrutura descritiva vai de longe para perto.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "A descrição mostra traços positivos e negativos de Fábio.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "O personagem é descrito no tempo passado.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-09",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 9",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "morfossintaxe"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "morfossintaxe"
+   ]
+  },
+  "statement": "Assinale a frase abaixo em que o vocábulo menos mostra uma classe gramatical diferente das demais.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "O candidato estava com menos disposição para o estudo.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Os operários trabalham menos a cada ano.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Os atletas treinaram menos para essa prova.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Meus filhos sempre leram menos que os primos.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Os estrangeiros sempre se mostraram menos animados.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-10",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 10",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Observe a frase seguinte: “É natural que os franceses considerem suas trufas as melhores, com uma teimosia própria dos compatriotas de Charles de Gaulle. Todo aquele versado na matéria sabe que o tartufo branco italiano, natural do país, é muito superior àquelas”.\nNessa frase, dois termos que mantêm relações de coesão, são",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "teimosia / matéria.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "àquelas / compatriotas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "franceses / compatriotas de Charles de Gaulle.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "país / franceses.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "natural / aquele.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-11",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 11",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "De todas as notícias de jornais abaixo transcritas, assinale aquela que mostra uma inferência adequada.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Houve um pequeno tremor de terra no Chile / os vinhos chilenos vão ter o preço reduzido.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Haverá eleição no próximo domingo / o candidato eleito vai ter o apoio do Congresso.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "O combustível vai subir de preço / o preço dos veículos vai despencar.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "O passageiro transportava seu computador / o passageiro estava com seu trabalho atrasado.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "O motorista comprou novos óculos / óculos velhos trazem problemas de vários tipos.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-12",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 12",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "As frases abaixo foram retiradas de para-choques de caminhões.\nAssinale a frase que é acompanhada da causa adequada dessa frase, que dá coerência a ela.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Sou filho do dono do mundo / é filho de alguém muito rico.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Graças a Deus que só um dos candidatos pode ganhar! / caso contrário, após as eleições, continuariam brigando.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Os direitos do homem são três: ver, ouvir e calar / o homem tem autoridade fora de sua casa.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Seja realista, exija o impossível / declaração de apoio à monarquia.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Quem sabe sobe / o estudo e a cultura são fontes de progresso.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-13",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 13",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "compreensao do processo logico"
+   ],
+   "analista": [
+    "RL",
+    "compreensao do processo logico"
+   ]
+  },
+  "statement": "Sejam p, q e r proposições simples e ∼p, ∼q e ∼r, respectivamente, as suas negações.\nAs seguintes proposições compostas têm valor lógico verdadeiro:\n\np ∨ q\nq ∨ ∼r\nr ∨ ∼p\n\nPode-se concluir que o conjunto de proposições simples logicamente verdadeiras é dado por",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "{p}.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "{q}.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "{r}.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "{p, q}.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "{q, r}.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-14",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 14",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "problemas"
+   ],
+   "analista": [
+    "RL",
+    "problemas"
+   ]
+  },
+  "statement": "Sílvio foi de carro de Cachoeiro de Itapemirim até Vitória passando por Guarapari. Ele deu início a sua viagem às 6h13min e chegou ao seu destino às 8h48min.\nSe o tempo gasto no trajeto de Guarapari até Vitória é 2/3 do tempo consumido de Cachoeiro de Itapemirim até Guarapari, conclui-se que Sílvio chegou a Guarapari às",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "6h44min.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "7h15min.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "7h31min.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "7h46min.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "7h50min.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-15",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 15",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "porcentagem"
+   ],
+   "analista": [
+    "RL",
+    "porcentagem"
+   ]
+  },
+  "statement": "Uma caixa continha apenas bolas pretas e brancas. 80% das bolas eram pretas. Foram então retiradas da caixa 5 bolas de cada cor, o que fez com que a porcentagem de bolas pretas remanescentes em seu interior subisse para 87,5%.\nCom base nessas informações, pode-se afirmar que, antes da retirada, o número de bolas brancas na caixa estava entre",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "4 e 14.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "14 e 24.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "24 e 34.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "34 e 44.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "44 e 54.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-16",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 16",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "compreensao e elaboracao"
+   ],
+   "analista": [
+    "RL",
+    "compreensao e elaboracao"
+   ]
+  },
+  "statement": "Sejam A e B dois conjuntos finitos tais que A∪B = {1, 2, 3, 4, 5, 6, 7} e {1, 2, 5} é o conjunto de elementos que estão em A e não estão em B.\nO conjunto dos elementos que não estão em A ou estão em B é",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "{3, 4}.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "{3, 6}.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "{3, 4, 6}.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "{4, 6, 7}.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "{3, 4, 6, 7}.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-17",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 17",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "porcentagem"
+   ],
+   "analista": [
+    "RL",
+    "porcentagem"
+   ]
+  },
+  "statement": "Em um grupo de pessoas, há 16 homens. Ao todo, são 28 cidadãos brasileiros nesse grupo, entre os quais, 15 são mulheres. Sabe-se que 30% dos indivíduos do grupo não têm cidadania brasileira.\nCom relação ao total de pessoas no grupo, pode-se afirmar que a porcentagem de indivíduos que são estrangeiros ou são mulheres é",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "22,5%.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "45,0%.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "67,5%.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "75,0%.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "90,0%.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-21",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 21",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "regra de tres"
+   ],
+   "analista": [
+    "RL",
+    "regra de tres"
+   ]
+  },
+  "statement": "Um trem que se desloca com velocidade constante é capaz de percorrer 210 quilômetros em 3 horas e meia.\nSe essa velocidade fosse aumentada em 10%, o trem seria capaz de percorrer, em 4 horas e 15 minutos, a distância máxima de",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "279,5km.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "280,5km.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "281,0km.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "281,5km.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "282,0km.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-23",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 23",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "contagem"
+   ],
+   "analista": [
+    "RL",
+    "contagem"
+   ]
+  },
+  "statement": "A quantidade de números inteiros e positivos formados por 2 algarismos cuja diferença vale 4 é igual a",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "5.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "6.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "10.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "11.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "15.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-25",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 25",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "fracoes"
+   ],
+   "analista": [
+    "RL",
+    "fracoes"
+   ]
+  },
+  "statement": "Alguns dos números que podem ser escritos na forma de fração apresentam periodicidade quando representados na forma decimal. Isto é, a partir de uma certa casa decimal, um dígito (ou uma sequência de dígitos) passa a se repetir infinitamente. Como exemplo, temos:\n1 = 0,076923076923076923076 … 13 Nessa representação decimal, o 1232º dígito após a vírgula é",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "7.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "6.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "3.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "2.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "0.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-26",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 26",
+  "discs": {
+   "tecnico": [
+    "Noções de Informática e Comportamentos Digitais",
+    "nocoes de informatica"
+   ]
+  },
+  "statement": "João conectou um pen drive no seu notebook com Windows, e precisa descobrir o espaço utilizado e a capacidade total desse dispositivo.\nNo Explorador de Arquivos, depois de clicar com o botão direito do mouse na identificação do pen drive, João deve escolher a opção",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Gerenciamento.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Propriedades.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Resumo.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Segurança.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Utilização.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-27",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 27",
+  "discs": {
+   "tecnico": [
+    "Noções de Informática e Comportamentos Digitais",
+    "nocoes de informatica"
+   ]
+  },
+  "statement": "Considere uma planilha (aba) Calc que exibe, nas células A1, B1, C1, A2, B2, C2, A3, B3, C3, respectivamente, os valores 60, 20, 65, 30, 45, 10, 25, 5, 30. Para todas as demais células da planilha, o valor é 0.\nDado que a célula C3 foi copiada da célula A1 por meio de Ctrl+C/Ctrl+V, assinale a fórmula originalmente contida na célula A1.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "=A2+B1+$C2",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "=A$2+B1+C$2",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "=$A2+A3-B3+$C2",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "=$A$2+B1+$C2",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "=$A$2+$B$1+$C2",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-28",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 28",
+  "discs": {
+   "tecnico": [
+    "Noções de Informática e Comportamentos Digitais",
+    "nocoes de informatica"
+   ]
+  },
+  "statement": "No contexto do Windows, assinale a opção que permite examinar as janelas (e/ou programas) abertas e, a partir daí, escolher a janela que você deseja visualizar.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Alt + T",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Alt + Tab",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Ctlr + Alt + Delete",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Ctrl + J",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "F1",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-30",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 30",
+  "discs": {
+   "tecnico": [
+    "Noções de Informática e Comportamentos Digitais",
+    "nocoes de informatica"
+   ]
+  },
+  "statement": "Considere as seguintes afirmativas sobre o uso de colunas num documento MS Word 2016.\nI. Na guia Layout de Página, é permitido usar o recurso Colunas para inserir numa forma retangular (caixa) um texto explicativo dividido em duas ou mais colunas.\nII. Nove é o número máximo de colunas permitido num trecho.\nIII. É possível estabelecer larguras diferentes para cada coluna.\nEstá correto o que se afirma somente em",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "I.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "II.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "III.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "I e II.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "II e III.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-31",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 31",
+  "discs": {
+   "tecnico": [
+    "Noções de Informática e Comportamentos Digitais",
+    "nocoes de informatica"
+   ]
+  },
+  "statement": "Considere as afirmativas a seguir a respeito de arquivos e pastas no contexto do Windows.\nI. Um arquivo não pode ter tamanho zero.\nII. Todo arquivo deve ter uma extensão como, por exemplo, “teste.docx”.\nIII. O nome completo de um arquivo contém o caminho (path) das pastas que o contêm.\nEstá correto apenas o que se afirma em",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "I.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "II.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "III.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "I e II.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "II e III.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-32",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 32",
+  "discs": {
+   "tecnico": [
+    "Noções de Informática e Comportamentos Digitais",
+    "nocoes de informatica"
+   ]
+  },
+  "statement": "Os termos Animação e Transição são usados frequentemente em aplicativos dedicados à apresentação de slides.\nAssinale a afirmativa correta a respeito das funções associadas a esses termos em alguns desses aplicativos.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Quando utilizados no PowerPoint e no Impress, são termos sinônimos, pois não há diferenças significativas entre as funções a eles associadas.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "O PowerPoint não usa o termo Transição em sua interface.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "O Impress não usa o termo Transição em sua interface.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "A Transição estabelece a ordem dos slides durante uma apresentação.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "A Animação aplica-se a elementos específicos de um slide.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-33",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 33",
+  "discs": {
+   "tecnico": [
+    "Noções de Informática e Comportamentos Digitais",
+    "nocoes de informatica"
+   ]
+  },
+  "statement": "João cuida de uma planilha MS Excel que contém dados de um relatório a ser impresso. Esses dados estão localizados em cinco regiões da planilha, preestabelecidas e distintas entre si. Porém, há outras regiões que estão preenchidas com dados auxiliares, que não devem aparecer no relatório impresso.\nO trabalho de João é criar uma variedade de cenários manipulando os valores dos dados auxiliares e imprimir o relatório repetidamente de acordo com cada uma dessas variações introduzidas. Nesse processo, João usa comandos de selecionar/copiar/colar intensamente na manipulação dos dados auxiliares.\nPara acelerar a impressão, de modo a não ter que selecionar os trechos visíveis a cada impressão, uma boa dica para João, nesse caso, é utilizar",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "o recurso Área de Impressão na guia Layout da Página.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "o recurso Mala Direta na guia Inserir.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "o recurso Segmentação de Dados na guia Inserir.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "o recurso Tabela Dinâmica na guia Inserir.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "uma nova planilha para cada versão do relatório.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-34",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 34",
+  "discs": {
+   "tecnico": [
+    "Noções de Informática e Comportamentos Digitais",
+    "nocoes de informatica"
+   ]
+  },
+  "statement": "No contexto dos navegadores de Internet, assinale a definição mais adequada para o termo cookie.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Um arquivo armazenado no seu computador por um website, usado para registrar dados sobre a sua utilização.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Um arquivo que adiciona novas funcionalidades ao browser instalado na sua máquina.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Um histórico de navegação na web gravado pelo browser.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Um item de segurança que torna sua navegação mais segura por meio de criptografia.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Uma funcionalidade adicional instalada pelo browser, usualmente utilizada por websites comerciais.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-36",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 36",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "sistema financeiro nacional"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "sistema financeiro nacional"
+   ]
+  },
+  "statement": "Em relação ao Banco Central do Brasil (BCB), assinale (V) para a afirmativa verdadeira e (F) para a falsa.\n( ) A partir da Lei Complementar nº 179/2021, o BCB passou a ter autonomia para contratar servidores e definir salários.\n( ) O BCB tem a missão institucional de garantir a estabilidade do poder de compra da moeda, zelar por um sistema financeiro sólido, eficiente e competitivo, e fomentar o bem-estar econômico da sociedade.\n( ) O BCB se submete a auditoria independente.\nAs afirmativas são, respectivamente,",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "F, F e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "F, V e V.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "F, F e V.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "V, F e V.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "V, V e V.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-37",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 37",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "lavagem"
+   ],
+   "analista": [
+    "Ética, Compliance e ESG",
+    "lavagem"
+   ]
+  },
+  "statement": "Quanto a noções básicas sobre os crimes de lavagem ou ocultação de bens, direitos e valores, assinale (V) para a afirmativa verdadeira e (F) para a falsa.\n( ) O fato de um cliente do Banestes tentar fechar um câmbio de exportação no qual o preço do produto exportado está por um valor de 40% do preço internacional do produto constitui situação que precisa ser tratada para a prevenção à lavagem de dinheiro e ao financiamento do terrorismo (PLD/FT).\n( ) O fato de ocorrerem saques em espécie da conta de um cliente do Banestes que recebeu diversos depósitos por transferência eletrônica de várias origens em curto período de tempo constitui situação que precisa ser tratada para a prevenção à lavagem de dinheiro e ao financiamento do terrorismo (PLD/FT).\n( ) Um cliente brasileiro do Banestes que é diretor presidente de uma grande empresa privada precisa ser tratado como pessoa exposta politicamente (PEP) constante nas normas de prevenção à lavagem de dinheiro e ao financiamento do terrorismo (PLD/FT) editadas pelos órgãos reguladores e fiscalizadores.\nAs afirmativas são, respectivamente,",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "F, F e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "F, F e V.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "V, F e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "V, V e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "V, V e V.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-39",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 39",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "instituicoes financeiras"
+   ]
+  },
+  "statement": "Entre as seguintes carteiras distribuídas entre as instituições do grupo Banestes, assinale a que é obrigatória para o Banestes ser classificado como um banco múltiplo.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Investimento.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Distribuidora de Títulos e Valores Mobiliários.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Crédito, financiamento e investimento.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Crédito imobiliário.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Arrendamento mercantil.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-41",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 41",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "sistema financeiro nacional"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "politica monetaria"
+   ]
+  },
+  "statement": "Sobre o Conselho Monetário Nacional (CMN) e o Comitê de Política Monetária (Copom), analise as afirmativas a seguir.\nI. São objetivos do CMN a estabilidade da moeda e o desenvolvimento econômico e social do país.\nII. São órgãos supervisores sob a esfera de competência do CMN:\no Banco Central do Brasil (BCB), a Comissão de Valores Mobiliários (CVM) e a Superintendência de Seguros Privados (Susep).\nIII. A principal decisão de cada reunião do Copom é a definição da taxa de juros Selic pelo Banco Central do Brasil (BCB).\nEstá correto o que se afirma em",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "I, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "I e II, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "I e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "II e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "I, II e III.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-42",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 42",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "open finance, pix"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "open finance"
+   ]
+  },
+  "statement": "Em relação à ruptura digital no SFN (Sistema Financeiro Nacional) promovida pelas Fintechs de crédito; pelas IPs (Instituições de Pagamento); pelo “Open Finance” (sistema financeiro aberto); e pelo PIX, assinale a afirmativa correta.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "As Fintechs de crédito não necessitam de autorização do Banco Central do Brasil (BCB) para operarem.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Em relação às Fintechs de crédito, a Sociedade de Empréstimo entre Pessoas (SEP) pode fazer captação de recursos do público, desde que eles estejam inteira e exclusivamente vinculados à operação de empréstimo.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "As IPs podem conceder empréstimos e financiamentos a seus clientes.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "No “Open Finance”, é obrigatória a participação de todas as instituições autorizadas a funcionar pelo Banco Central do Brasil (BCB).",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Empresas podem ser tarifadas no envio de pagamentos ou transferências via PIX, mas não podem ser tarifadas no recebimento de pagamentos ou transferências via PIX.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-43",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 43",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "atendimento, comercializacao"
+   ]
+  },
+  "statement": "Em relação ao que a Resolução CMN nº 4.949, de 30/09/2021, estabelece para o Banestes, assinale (V) para a afirmativa verdadeira e (F) para a falsa.\n( ) O Banestes deve adotar o previsto na Resolução nas fases de contratação e de pós-contratação de produtos e de serviços, estando desobrigado na fase de pré-contratação.\n( ) A necessidade de o Banestes assegurar a identificação dos usuários finais beneficiários de pagamento ou transferência em demonstrativos e extratos de contas de depósitos não se aplica para contas de pagamento pré-pagas.\n( ) O Banestes não pode recusar o recebimento de documentos mediante pagamento por meio de cheque.\nAs afirmativas são, respectivamente,",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "F, F e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "V, V e F",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "V, F e V",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "F, V e V",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "V, V e V.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-44",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 44",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "mercado financeiro e de capitais"
+   ]
+  },
+  "statement": "Quanto a noções do mercado de câmbio, analise os itens a seguir.\nI. O mercado de câmbio é regulamentado e fiscalizado pelo Banco Central do Brasil (BCB) em conjunto com a Comissão de Valores Mobiliários (CVM).\nII. As taxas de compra e venda de moeda estrangeira no mercado de câmbio brasileiro são livremente pactuadas entre as partes.\nIII. As pessoas físicas e as pessoas jurídicas podem comprar e vender moeda estrangeira, sem limitação de valor, desde que observada a legislação, as diretrizes estabelecidas pelo Conselho Monetário Nacional (CMN) e a regulamentação editada pelo Banco Central do Brasil (BCB).\nEstá correto o que se afirma em",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "I e II, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "I e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "II e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "I, II e III.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-45",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 45",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "open finance, pix"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "open finance"
+   ]
+  },
+  "statement": "Em relação à ruptura digital no SFN (Sistema Financeiro Nacional) promovida pelas Fintechs de crédito; pelas IPs (Instituições de Pagamento); pelo “Open Finance” (sistema financeiro aberto); e pelo PIX, assinale a afirmativa correta.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Em relação às Fintechs de crédito, a Sociedade de Crédito Direto (SCD) pode prestar os serviços de análise de crédito para terceiros, cobrança de crédito de terceiros, mas não pode realizar operações de crédito com recursos próprios.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "As IPs não podem gerir conta de pagamento.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "No “Open Finance”, os clientes de produtos e serviços financeiros podem compartilhar suas informações entre diferentes instituições autorizadas pelo Banco Central do Brasil (BCB).",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "No “Open Finance”, a movimentação de contas bancárias de uma instituição só pode ser realizada a partir do aplicativo ou site dessa instituição.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "É indispensável cadastrar uma chave para fazer ou receber um PIX.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-46",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 46",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "produtos e servicos bancarios"
+   ]
+  },
+  "statement": "Um cliente do Banestes quer fazer uma aplicação financeira, mas exige que a aplicação conte com proteção do Fundo Garantidor de Crédito (FGC).\nAs opções a seguir apresentam aplicações que podem ser oferecidas a esse cliente, à exceção de uma. Assinale-a.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Depósito de poupança.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Recibo de Depósito Bancário (RDB).",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Certificado de Depósito Bancário (CDB).",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Fundos de Investimento.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Letras de câmbio.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-47",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 47",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "nocoes de seguros"
+   ]
+  },
+  "statement": "Em relação a seguros e previdência, assinale a afirmativa correta.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "No seguro de acidentes pessoais, o suicídio, ou sua tentativa, não é equiparado a acidente pessoal, para fins de pagamento de indenização.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "No seguro prestamista que estabelece indenização para quitação, amortização ou pagamento de um determinado número de parcelas de uma dívida, podem estar incluídas coberturas de desemprego involuntário ou voluntário.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "O seguro de automóvel na modalidade de valor de mercado referenciado estabelece o pagamento de quantia fixa estipulada pelas partes no ato da contratação do seguro.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Em seguro de automóveis, a seguradora não pode estabelecer um prazo máximo para o segurado comunicar o sinistro.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "O “seguro popular” é igual ao “microsseguro”, ambos são direcionados para as necessidades específicas das famílias de baixa renda.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-48",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 48",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "instituicoes financeiras"
+   ]
+  },
+  "statement": "Sobre o sistema financeiro nacional e o mercado bancário, assinale a instituição listada a seguir que é considerada uma instituição bancária.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Caixa Econômica Federal.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Associação de poupança e empréstimo.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Sociedade de crédito, financiamento e investimento.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Sociedade de crédito imobiliário.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Sociedade de arrendamento mercantil.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-49",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 49",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "regulacao e supervisao"
+   ]
+  },
+  "statement": "No mercado de capitais, as seguintes instituições são reguladas pela Comissão de Valores Mobiliários (CVM), à exceção de uma.\nAssinale-a.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Bolsa de Valores.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Fundos de Investimento.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Sociedades de Capitalização.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Auditores Independentes.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Agências Classificadoras de Risco (Rating).",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-50",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 50",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "previdencia complementar"
+   ]
+  },
+  "statement": "Em relação à previdência e aos seguros, assinale a afirmativa correta.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Todos os planos de previdência complementar aberta dão direito ao resgate antecipado.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Os planos de previdência complementar aberta não são passíveis de portabilidade.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "No Vida Gerador de Benefício Livres (VGBL), o imposto de renda incide sobre o valor total a ser resgatado ou recebido sob a forma de renda; já no Plano Gerador de Benefício Livres (PGBL), o imposto de renda incide apenas sobre os rendimentos.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Nos planos de fundos de pensão organizados por associações ou entidades de classe, estas associações ou entidades de classe têm de fazer contribuições conjuntamente às feitas pelos associados.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Nos planos de benefícios de contribuição definida (CD) dos fundos de pensão, não se tem assegurado o valor do benefício que o participante vai receber no futuro.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-51",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 51",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "lavagem"
+   ],
+   "analista": [
+    "Ética, Compliance e ESG",
+    "lavagem"
+   ]
+  },
+  "statement": "Em relação à prevenção da utilização do sistema financeiro para os atos ilícitos, em conformidade com a Lei nº 9.613/1998, analise as afirmativas a seguir.\nI. O Banestes, por ser considerado um banco de menor porte (segmento S3 da definição do Banco Central do Brasil), pode adotar políticas, procedimentos e controles internos para o cumprimento da obrigação de comunicação de atividades suspeitas proporcionalmente menores que os bancos maiores (S1 e S2).\nII. As operações com indícios de ilicitudes devem ser comunicadas pelo Banestes ao Conselho de Controle de Atividades Financeiras (Coaf), atual Unidade de Inteligência Financeira (UIF), e ao cliente do Banestes a que se refira a operação.\nIII. Se o Banestes não cumprir com as obrigações relacionadas à lavagem ou à ocultação de bens, direitos e valores, poderá ter cassada ou suspensa sua autorização para funcionamento.\nEstá correto o que se afirma em",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "II, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "I e II, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "I e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "II e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "I, II e III.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-52",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 52",
+  "discs": {
+   "tecnico": [
+    "Ética, Compliance e ESG",
+    "guia de conduta"
+   ],
+   "analista": [
+    "Ética, Compliance e ESG",
+    "guia de conduta"
+   ]
+  },
+  "statement": "Tendo por base as previsões do Guia de Conduta Ética do Banestes para o relacionamento com o cliente e os usuários, assinale (V) para afirmativa verdadeira e (F) para a falsa.\n( ) É vedado induzir os clientes ou usuários a erro, assegurar ou sugerir a existência de garantia de resultados futuros ou a isenção de risco.\n( ) Deve-se evitar a transferência de contas de clientes por motivo de movimentação no quadro de gerentes entre agências.\n( ) Caso o cliente do Banestes seja cidadão dos Estados Unidos da América, o Banestes terá de fornecer dados da conta desse cliente ao Fisco norte americano (IRS) em cumprimento às regras do FATCA (Foreign Account Tax Compliance Act).\nAs afirmativas, são, respectivamente,",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "F, F e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "F, F e V.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "V, F e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "V, V e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "V, V e V.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-53",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 53",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "regulacao e supervisao"
+   ]
+  },
+  "statement": "Quanto à autorregulação bancária, analise os itens a seguir.\nI. A autorregulação bancária vigente no Brasil constitui-se de um conjunto de compromissos básicos de adesão obrigatória, podendo ser complementado por outro conjunto de compromissos adicionais de adesão voluntária.\nII. As sistemáticas de autorregulação bancária vigentes no Brasil têm eixos normativos de: relacionamento com o consumidor, prevenção a ilícitos e responsabilidade socioambiental.\nIII. As regras de autorregulação bancária são supervisionadas pelo Banco Central do Brasil (BCB).\nEstá correto o que se afirma em",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "I, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "I e II, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "I e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "II e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "I, II e III.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-54",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 54",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "mercado financeiro e de capitais"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "mercado financeiro e de capitais"
+   ]
+  },
+  "statement": "Quanto a noções do mercado de capitais (“mercado de valores mobiliários”), assinale (V) para afirmativa verdadeira e (F) para a falsa.\n( ) No mercado de capitais, os títulos (valores mobiliários) resultantes do investimento que estabelecem uma relação de crédito e débito entre as partes tomadora e poupadora, constituem-se em títulos patrimoniais ou de capital.\n( ) No mercado de capitais, o investidor que adquiriu uma ação pode, passado um prazo pré-estabelecido, solicitar o resgate do valor da ação diretamente à empresa.\n( ) No mercado de capitais, os investidores não podem adquirir os títulos (valores mobiliários) indiretamente.\nAs afirmativas são, respectivamente,",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "F, F e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "F, V e V.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "F, F e V.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "V, F e F.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "V, V e V.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-55",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 55",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "open finance, pix"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "open finance"
+   ]
+  },
+  "statement": "Em relação à ruptura digital no SFN (Sistema Financeiro Nacional) promovida pelo “Open Finance” (sistema financeiro aberto); e pelo PIX, assinale a afirmativa correta.",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "No “Open Finance”, o compartilhamento de informações depende da concordância da instituição detentora dessas informações.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "No “Open Finance”, o compartilhamento de informações só pode ser interrompido ao final do prazo estabelecido para o compartilhamento.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "O PIX funciona 24 horas por dia, sete dias por semana, exceto feriados.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "O PIX é o pagamento instantâneo brasileiro criado pelo Banco Central do Brasil (BCB) em que os recursos são transferidos entre contas em poucos segundos.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "No âmbito do PIX, aplicam-se aos microempreendedores individuais (MEI) e empresários individuais (EI) as mesmas regras de pessoa jurídica.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2023-TB-56",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 56",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "atendimento ao cliente"
+   ]
+  },
+  "statement": "Instituições financeiras têm estratégias distintas para atrair e manter os seus clientes. Em comum, todas desenvolvem ações para satisfazer os seus clientes nos chamados Momentos da Verdade, que são todas as oportunidades de contato e interação da empresa com os clientes, inclusive quando há ações comerciais, dúvidas, reclamações etc.\nNestes momentos, os clientes",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "apresentam sugestões de melhorias e registram suas queixas.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "julgam a qualidade dos produtos e serviços da empresa.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "verificam os preços cobrados e os comparam com os da concorrência.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "respondem a pesquisas de satisfação e a inquéritos estatísticos.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "buscam novas oportunidades de relacionamento.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-57",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 57",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "produtos e servicos bancarios"
+   ]
+  },
+  "statement": "Produto é, no entendimento contemporâneo, a composição de um bem mais um serviço. Bem é uma coisa material e tangível, ou seja, algo que podemos ter, tocar e vender; já os serviços são imateriais e intangíveis, ou seja, não conseguimos pegar ou ter, mas podemos medi-los, atribuir valor. Por esse motivo, serviços também podem ser vendidos, o que comumente faz com que sejam chamados popularmente de produtos.\nUm exemplo de um serviço (coisa intangível e imaterial) que pode ser medido e vendido é",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "uma nota de dinheiro.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "um talão de cheques.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "um equipamento.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "um produto financeiro.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "uma nota fiscal.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-58",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 58",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "marketing de relacionamento"
+   ]
+  },
+  "statement": "O mix de marketing, também chamado de 4 P’s do marketing, é um conceito explorado desde a década de 1960, definindo estratégias comerciais das empresas. Ao longo do tempo, o P que representava a “praça” (ou o “ponto de venda”) evoluiu para um conceito mais amplo que engloba o local onde as vendas ocorrem e a logística. O P que representa o Preço continua muito importante, assim como o P do produto.\nO último P representa",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "a Promoção.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "o Perfil do Cliente.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "a Percepção.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "a Promessa.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "o Planejamento.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-59",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 59",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "prospeccao"
+   ]
+  },
+  "statement": "Uma preocupação das empresas é com a perda de clientes. Por isso, além de prospectar novos clientes para repor as eventuais perdas e fazer de tudo para manter os clientes ativos, as empresas também fazem esforços para reativar clientes perdidos ao longo do tempo, o que significa não os deixar sem contato frequente.\nEntretanto, para que isso ocorra a contento, as empresas devem",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "fazer ações de marketing na mídia.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "enviar felicitações em datas comemorativas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "manter atualizados os cadastros de clientes.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "contratar empresas de ativação de clientes.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "fazer promoções.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-60",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 60",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "tecnicas de vendas"
+   ]
+  },
+  "statement": "Equipes comerciais são formadas por pessoas. Um dos grandes desafios é motivá-las. Com tal objetivo, a despeito das individualidades, é fundamental que os gestores criem o ambiente e o clima necessários à motivação, permitindo, por exemplo, que se estabeleçam",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "competições, menos com os concorrentes.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "as bases para melhorar as remunerações.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "metas comerciais mais fáceis de atingir.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "relatórios de vendas mais compreensíveis.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "alianças sinceras e produtivas entre colaboradores e seus líderes.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-61",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 61",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "etica, transparencia"
+   ]
+  },
+  "statement": "As empresas modernas tratam com muito cuidado de suas normas éticas e das normas de conduta de seus funcionários nos ambientes interno e externo, com especial atenção ao relacionamento com os pares e a sociedade e ao trato comercial, o que invariavelmente é registrado em códigos específicos, como os Códigos de Ética e de Conduta.\nEssas regras compõem o que chamamos de",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "atributos morais.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "liberdade de expressão.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "visão empresarial.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "designação comercial.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "etiqueta empresarial.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-62",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 62",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "crm"
+   ]
+  },
+  "statement": "A gestão de carteiras de clientes exige análise, coerência e competência profissional, para que se perceba o que fazer com cada grupo de clientes, já que as demandas, as estratégias e as oportunidades de negócios podem ser bem diferentes.\nUma ação que os gestores comerciais de sucesso fazem para ampliar os resultados das suas carteiras é",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "enviar aos clientes, várias vezes por ano, ofertas de descontos.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "entender quem pode ser um cliente fiel ou infiel para dosar os esforços comerciais com cada um.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "mostrar que os produtos têm valor agregado e preços competitivos.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "segmentar a base de clientes, entendendo características comuns ou aproximadas (econômicas, sociais etc.)",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "estabelecer metas desafiadoras.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-63",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 63",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "canais de atendimento"
+   ]
+  },
+  "statement": "Um conhecido provérbio diz que tudo o que se faz bem é objeto de trabalho prévio e de agir de forma metodológica, com foco nos resultados.\nUm bom exemplo em vendas é entender como a interação com os clientes mudou ao longo do tempo, passando do contato presencial a outras opções, inclusive digitais, usadas atualmente.\nEm relação ao tema, avalie se, tanto no passado quanto hoje em dia, as boas práticas incluem:\nI. concentrar a atenção em clientes indecisos.\nII. dar mais atenção aos clientes com maior potencial de compra.\nIII. ter um projeto bem estruturado de atendimento aos clientes.\nEstá correto o que se afirma em",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "I, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "II, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "I e II, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "II e III, apenas.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-64",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 64",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "crm"
+   ]
+  },
+  "statement": "Nas empresas de referência do mercado, as ações comerciais são planejadas, coordenadas e controladas. Por exemplo, os bancos de dados de clientes têm registros dos contatos realizados, dos assuntos tratados, do histórico de transações etc. Estes dados são convertidos em informações que permitem um planejamento comercial voltado a cada cliente, o que facilita, sobretudo, a estruturação das estratégias de",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "oferta de benefícios.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "contatos do call-center.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "seleção de pessoas na área comercial.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "produção de brindes.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "marketing de relacionamento.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-65",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 65",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "tecnicas de vendas"
+   ]
+  },
+  "statement": "As técnicas de vendas de produtos financeiros podem ser definidas como um conjunto de metodologias e práticas aplicadas em todas as etapas do processo de vendas.\nElas têm como objetivos potencializar as chances de vendas e aumentar o número de fechamentos; nesse processo, há também etapas posteriores, como as que visam a",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "reter e fidelizar os clientes.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "converter clientes.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "prospectar vendas.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "nutrir vendas.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "captar novos clientes.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-66",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 66",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "marketing de relacionamento"
+   ]
+  },
+  "statement": "Os clientes compram produtos e serviços que tenham valor.\nValor é um conceito que pode variar de pessoa para pessoa, mas quando as empresas compreendem o que ele significa para os clientes e passam a direcionar suas estratégias para cada vez mais criar valor, estabelecem os diferenciais que a fazem ser por eles preferidas. Esses diferenciais são chamados de",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "vantagem competitiva.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "independência comercial.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "excelência em serviços.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "foco no processo.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "marketing de oportunidades.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-67",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 67",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "tecnicas de vendas"
+   ]
+  },
+  "statement": "O correto entendimento das necessidades dos clientes e de como fazer para criar produtos e serviços de valor é tarefa fundamental dos gestores de vendas. Para alcançar esse objetivo, uma etapa importante do planejamento comercial é realizada por meio da análise da concorrência e das influências externas (oportunidades e ameaças), permitindo que a empresa possa compreender melhor os seus pontos fortes e fracos.\nChamamos essa etapa de estudo do mercado de",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "definição da visão comercial.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "orçamentação comercial.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "planejamento de metas comerciais.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "análise ambiental.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "definição de objetivos comerciais.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-68",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 68",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "resolucao de conflitos"
+   ]
+  },
+  "statement": "Há um consenso segundo o qual clientes que reclamam da qualidade dos serviços prestados também são importantes para as empresas.\nEsse entendimento se explica pelo fato de que tais reclamações",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "permitem que se evitem processos judiciais.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "podem provir de clientes que também são clientes de concorrentes.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "acabam contaminando a impressão de outros clientes.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "identificam clientes que devem ser evitados.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "podem, se usadas corretamente, ser oportunidade de melhoria dos processos comerciais.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-69",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 69",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "tecnicas de vendas"
+   ]
+  },
+  "statement": "Os orçamentos de vendas são realizados com base em técnicas de orçamentação que procuram estabelecer metas comerciais realistas, mas desafiadoras, para as equipes comerciais.\nMetas são",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "indicadores de gestão.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "objetivos abstratos do que se quer atingir.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "planos de ação comercial.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "valores a atingir em um espaço de tempo definido.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "objetivos qualitativos do que se quer atingir.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2023-TB-70",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Técnico Bancário",
+  "ano": 2023,
+  "ref": "FGV – BANESTES – Edital 01/2022 – Técnico Bancário – prova de 05/03/2023 (caderno tipo 3), questão 70",
+  "discs": {
+   "tecnico": [
+    "Vendas, Negociação e Atendimento",
+    "tecnicas de vendas"
+   ]
+  },
+  "statement": "A gestão comercial de vendas de serviços financeiros exige que os gestores acompanhem a performance do cumprimento das metas individuais e coletivas.\nHá inúmeras formas de incentivar as vendas, como, por exemplo, com ações direcionadas ao relacionamento com os clientes.\nEntretanto, ações motivacionais estruturadas com as equipes internas são igualmente importantes. Avalie se as afirmativas a seguir, acerca de tais ações internas, estão corretas.\nI. Propiciam o reconhecimento dos melhores, aqueles que batem as metas.\nII. Estimulam competições sadias que envolvam a equipe em disputas, desafios e premiações.\nIII. Permitem que os inevitáveis conflitos internos se potencializem, o que ajuda a equipe a superar as metas.\nEstá correto o que se afirma em",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "I, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "II, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "I e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "II e III, apenas.",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "I, II e III.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 05/03/2023, Técnico Bancário). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-01",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 1",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Um técnico de futebol, após um primeiro tempo difícil, declarou que seu time “ia continuar marcando sob pressão”. Nesse caso, pode-se entender que o time está marcando com pressão sobre si mesmo, em lugar de pressionando o adversário.\nA frase abaixo, também ligada ao mundo do futebol, que está perfeitamente lógica e coerente é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "O beque só jogou porque foi regularizado na Federação;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "A equipe voltou, após o intervalo, com nova disposição;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "O atacante perdeu o mesmo gol da última partida;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "O técnico falou com o jogador sobre sua tática;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Os jogadores receberão os atrasados numa única parcela.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-02",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 2",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Observe a seguinte descrição de um museu: “Do lado de fora e diante da porta central, pude observar a enorme porta, de estilo antigo, de madeira sólida, cercada de um pequeno friso de pedra, talvez por exigência do estilo da época; ao lado, uma série de janelas do mesmo material, que, em função do horário, ainda estavam fechadas.”\nNessa descrição, nem todos os elementos do museu estão presentes; isso ocorre em muitas descrições por diferentes limitações de quem descreve.\nNo caso desse segmento, a limitação descritiva provém:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "de problemas psicológicos de quem observa;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "de falta de conhecimento mais profundo sobre o tema;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "do posicionamento físico do observador;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "do pouco tempo disponível para uma ampla descrição;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "do desinteresse em mostrar outros aspectos do museu.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-03",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 3",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Um teólogo francês afirmou: “Vivemos em uma época perigosa.\nO homem domina a natureza, antes que tenha aprendido a dominar a si mesmo.”\nSobre esse texto, é correto afirmar que:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "apresenta uma tese, apoiada em argumentos fundamentados em testemunhos de autoridade;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "mostra elementos de caráter científico, selecionados segundo uma opinião pessoal;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "alerta para o perigo da extinção da raça humana, causada pela irresponsabilidade de muitos;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "se apoia numa estratégia de intimidação pelo medo;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "se estrutura a partir de uma afirmação, seguida de uma oposição.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-04",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 4",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Observe a frase de um grande romancista inglês, Chesterton:\n“Não foi o mundo que piorou. As coberturas jornalísticas é que melhoraram muito.”\nDessa frase, deduz-se que, segundo o pensamento do autor:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "as coberturas jornalísticas passaram a explorar temas escabrosos;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "o número de ocorrências criminosas aumentou consideravelmente nos últimos tempos;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "o mundo piorou menos do que se propaga;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "os atos criminosos tornaram-se temas da grande imprensa;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "os jornais atuais fazem, com mais amplitude, reportagens mais objetivas e precisas.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-05",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 5",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Todas as frases abaixo são pensamentos sobre a modernidade; o pensamento que revela uma visão positiva sobre esse tema é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "“Nós vivemos em um arco-íris de caos” (Cézanne);",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "“Eu vejo um museu de grandes novidades” (Cazuza);",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "“Meios poderosos, mas objetivos confusos: essa é a nossa época” (Einstein);",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "“O mundo está se tornando um asilo de lunáticos” (David Lloyd);",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "“Hoje em dia, se alguém não está confuso, é porque não pensa com clareza” (Irene Peter).",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-06",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 6",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "De cada uma das manchetes abaixo, sugerimos uma inferência.\nA inferência é adequada em:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "O governo pretende arrecadar mais em impostos / o governo pretende combater a sonegação;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "As chuvas deste verão serão intensas / os turistas vão aumentar a procura pelo inverno europeu;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Houve mais um assalto a banco em São Paulo / os bancos vão abrir mais agências no interior do estado;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Os viadutos da cidade estão sofrendo corrosão / é urgente a construção de novos viadutos;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "As aulas vão chegar ao fim em dezembro / a educação no país vai de ruim a péssima.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-08",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 8",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "redacao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "redacao"
+   ]
+  },
+  "statement": "Para os jornais, os títulos das matérias devem seguir regras na sua formulação; nas opções abaixo aparecem as regras e, em seguida, o título de uma reportagem ou notícia.\nA opção em que a regra inicial foi seguida corretamente pelo título é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "não é recomendável o uso da voz passiva em títulos: Os bens da faculdade serão vendidos;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "não se deve confundir integrantes da corporação com a instituição: Polícia é acusada do crime;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "não se deve usar o presente em referência a uma ação distante: O presidente inaugura hospital daqui a dois anos;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "a informação do título não deve ter imprecisão: Um morador de rua foi acusado de furto;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "não se deve pôr o verbo no presente quando o tema do título pertence a passado distante: Índice subiu 20% há cinco anos.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-09",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 9",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "sinonimia"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "sinonimia"
+   ]
+  },
+  "statement": "Em todos os textos abaixo aparecem estrangeirismos, com sua tradução indispensável entre parênteses; aquela frase cuja tradução está correta é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "O airbag do automóvel funcionou a contento (freios manuais);",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "O backup foi muito bem-feito (cópia de arquivo);",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "O cartoon exibido agradou aos espectadores (cartaz publicitário);",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Os dois amigos estavam on-line (correspondendo-se por mensagens secretas);",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "O playback do restaurante não era adequado (a decoração das paredes).",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-10",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 10",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "coordenacao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "coordenacao"
+   ]
+  },
+  "statement": "Observe as duas frases a seguir.\nA – Os professores decidiram entrar em greve a partir de hoje.\nB – A Prefeitura concedeu aumento aos professores anteontem.\nSe juntássemos de forma coerente as duas frases em um só período, a melhor forma seria:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "A Prefeitura concedeu aumento aos professores anteontem, logo os professores decidiram entrar em greve a partir de hoje;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Os professores decidiram entrar em greve a partir de hoje, uma vez que a Prefeitura lhes concedeu aumento anteontem;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Embora a Prefeitura tenha concedido aumento aos professores anteontem, os professores decidiram entrar em greve a partir de hoje;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Apesar de os professores decidirem entrar em greve a partir de hoje, a Prefeitura lhes concedeu aumento anteontem;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "A Prefeitura concedeu aumento aos professores anteontem, de modo que eles decidiram entrar em greve a partir de hoje.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-11",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 11",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "conectivos"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "conectivos"
+   ]
+  },
+  "statement": "Todas as frases abaixo mostram a presença da conjunção OU;\naquela frase em que ela tem valor de adição é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Aquele senhor falava inglês ou francês com facilidade;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Comprarei um carro novo: um Fusca ou um BMW;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Ou você se conserta ou desaparece daqui!;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Rui Barbosa, ou a Águia de Haia, foi famoso jurista;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Vamos estudar ou seremos reprovados.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-12",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 12",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Todas as frases abaixo têm por tema a economia; a frase que mostra simultaneamente uma visão negativa da economia e a utilização de vocábulos do campo lexical da economia é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Em economia, é fácil explicar o passado. Mais fácil ainda é predizer o futuro. Difícil é entender o presente;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Nesse mundo nada é inevitável, exceto a morte e os impostos;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Só um economista imagina que um problema de economia é estritamente econômico;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "O comércio do mundo é conduzido pelos fortes e usualmente opera contra os fracos;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Economia é muito útil como uma forma de dar emprego aos economistas.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-13",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 13",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "Quando um ato comunicativo não se realiza de forma adequada, isso pode ser explicado por problemas de um dos fatores presentes nesse ato. Observe o caso a seguir.\nRoberto chegou atrasado ao cinema e não pôde compreender por que a heroína do filme recusou a casar-se com o campeão mundial de skate.\nAponte a razão da falha na comunicação:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "o código empregado é diferente para o emissor e o receptor;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "a presença de ambiguidade na comunicação;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "os conhecimentos do receptor são insuficientes;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "a mensagem é bastante densa e difícil;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "a pouca colaboração do receptor na compreensão da mensagem.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-14",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 14",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "compreensao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "compreensao"
+   ]
+  },
+  "statement": "“Certos gêneros de filmes (os filmes de terror ou de ficção científica, por exemplo) criam um grande estresse no espectador.”\nNa frase acima, a preocupação com a objetividade e a clareza da mensagem faz com que o enunciador apele para a seguinte estratégia:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "enumerar diversos aspectos ou componentes da realidade;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "utilizar quantificações precisas;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "empregar vocábulos adequados;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "exemplificar para ilustrar ou esclarecer uma noção;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "explicar um conceito essencial para a frase.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-15",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 15",
+  "discs": {
+   "tecnico": [
+    "Língua Portuguesa",
+    "redacao"
+   ],
+   "analista": [
+    "Língua Portuguesa",
+    "redacao"
+   ]
+  },
+  "statement": "A frase abaixo que mostra conteúdo informativo mais completo e claro é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "O deputado apresentou novo projeto de lei;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "O encontro será realizado nos dias 26 e 27 de maio;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "A lagoa Rodrigo de Freitas está situada no Rio de Janeiro;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "O pianista vai interpretar uma sonata e certamente, por sua competência, agradará ao público;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Por causa das chuvas, o rio Gavião (RS) transbordou na tarde de ontem (28).",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-16",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 16",
+  "discs": {
+   "tecnico": [
+    "Ética, Compliance e ESG",
+    "guia de conduta"
+   ],
+   "analista": [
+    "Ética, Compliance e ESG",
+    "guia de conduta"
+   ]
+  },
+  "statement": "O Banestes possui um Guia de Conduta Ética, aplicável a todos os administradores, membros de conselhos e comitês, empregados, estagiários e prestadores de serviços do SFB (Sistema Financeiro Banestes).\nDe acordo com o guia, o princípio da prudência delimita que o profissional deve:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "zelar pela defesa da concorrência nas emissões de títulos;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "ter atenção e cuidado com assuntos de seu trabalho;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "garantir a regulação prudencial do sistema financeiro;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "atender as normas do Banco Central do Brasil;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "estabelecer regras para o mercado segurador.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2021-ATI-17",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 17",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "sistema financeiro nacional"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "sistema financeiro nacional"
+   ]
+  },
+  "statement": "O Sistema Financeiro Nacional (SFN) é o conjunto de instituições e instrumentos que possibilitam a transferência de recursos entre os agentes econômicos superavitários e os deficitários.\nEssa transferência é possível por conta:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "dos mercados monetário, de crédito, de capitais e cambial;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "da atuação dos bancos comerciais;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "da atuação dos bancos centrais;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "das bolsas de valores;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "da atuação da CVM.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2021-ATI-18",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 18",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "sistema financeiro nacional"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "sistema financeiro nacional"
+   ]
+  },
+  "statement": "Amparado pelo Conselho Monetário Nacional (CMN), o Banco Central do Brasil (BCB) tem por uma de suas atribuições:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "a execução da política fiscal;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "o regramento das bolsas de valores;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "a execução da política monetária;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "a determinação do superávit primário;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "o regramento de ofertas públicas iniciais.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2021-ATI-19",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 19",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "lavagem"
+   ],
+   "analista": [
+    "Ética, Compliance e ESG",
+    "lavagem"
+   ]
+  },
+  "statement": "Por meio da Lei nº 9.613/1998, o Brasil regulamentou pela primeira vez a prática de lavagem de dinheiro ou ocultação de bens.\nDentre os delitos que configuram esse crime, encontra(m)-se:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "o uso de informação privilegiada;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "fraudes em demonstrativos contábeis;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "o não recolhimento de IOF;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "ocultar ou dissimular a natureza de bens e direitos;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "a remessa de recursos para contas no exterior.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2021-ATI-20",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 20",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "politica monetaria"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "politica monetaria"
+   ]
+  },
+  "statement": "O Comitê de Política Monetária (Copom) do Banco Central do Brasil tem por principais objetivos: i) estabelecer as diretrizes da política monetária; e ii) definir a meta da taxa de juros básica no Brasil e seu eventual viés.\nPara a consecução do objetivo ii), dada a decisão do Copom, o Banco Central do Brasil:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "emite títulos públicos;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "emite títulos do próprio Banco Central;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "realiza operações de mercado aberto;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "realiza o controle da dívida pública;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "controla as reservas internacionais do país.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2021-ATI-23",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 23",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "politica monetaria"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "politica monetaria"
+   ]
+  },
+  "statement": "Em 22 de setembro de 2021, o Copom aumentou a meta da taxa Selic para 6,25% ao ano. Em termos práticos, isso significa que a mesa de operações de mercado aberto do Banco Central deve atuar para que a Selic diária fique próxima dessa meta.\nSe a Selic diária estiver em 8% num certo dia, a mesa de operações do Banco Central deve:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "comprar títulos públicos no mercado e mantê-los em sua carteira, até que a taxa diária atinja a meta de 6,25%;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "vender títulos públicos de sua carteira no mercado, até que a taxa diária atinja a meta de 6,25%;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "diminuir a oferta de moeda disponível na economia;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "imprimir mais papel-moeda;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "pleitear uma mudança no superávit primário.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2021-ATI-24",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 24",
+  "discs": {
+   "tecnico": [
+    "Conhecimentos Bancários/Securitários",
+    "sistema financeiro nacional"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "sistema financeiro nacional"
+   ]
+  },
+  "statement": "O Sistema Financeiro Nacional possui órgãos normativos, entidades supervisoras e operadores.\nOs órgãos normativos, além do Conselho Nacional de Seguros Privados (CNSP), incluem:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "a Casa da Moeda e o Banco Central;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "o Conselho Monetário Nacional (CMN) e o Conselho Nacional de Previdência Complementar (CNPC);",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "a Susep e o Banco Central;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "o Banco Central e a CVM;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "as caixas econômicas e as bolsas de valores.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2021-ATI-25",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 25",
+  "discs": {
+   "tecnico": [
+    "Atualidades do Mercado Financeiro",
+    "moedas digitais"
+   ],
+   "analista": [
+    "Atualidades do Mercado Financeiro",
+    "moedas digitais"
+   ]
+  },
+  "statement": "O Banco Central do Brasil, em comunicado de novembro de 2017, alertou para questões relacionadas à conversibilidade e lastro das chamadas criptomoedas ou moedas virtuais, destacando que não é responsável por regular, autorizar ou supervisionar o seu uso.\nAssim, é correto afirmar que seu valor:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "decorre da garantia de conversão em moedas soberanas;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "decorre da emissão e garantia por conta de autoridades monetárias;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "decorre de um lastro em ativos reais;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "é associado ao tamanho da base monetária;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "decorre exclusivamente da confiança conferida pelos indivíduos ao seu emissor.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca. Atenção: normas e regulamentos podem ter mudado desde a aplicação da prova."
+ },
+ {
+  "id": "FGV2021-ATI-26",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 26",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "problemas"
+   ],
+   "analista": [
+    "RL",
+    "problemas"
+   ]
+  },
+  "statement": "Em nosso país, as áreas de terrenos são medidas com unidades diversas, como, por exemplo, o hectare que corresponde a 10.000 m²; o alqueire paulista, a 24.000 m²; e o alqueire do Norte, a 27.000 m².\nUm terreno de 17 alqueires do Norte excede um de 18 alqueires paulistas em:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "1,8 hectare;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "2,2 hectares;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "2,5 hectares;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "2,7 hectares;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "3,1 hectares.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-27",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 27",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "compreensao do processo logico"
+   ],
+   "analista": [
+    "RL",
+    "compreensao do processo logico"
+   ]
+  },
+  "statement": "A frase a seguir é um conhecido ditado popular:\n“Se não tem cão então caça com gato\".\nUma frase logicamente equivalente é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Se tem cão então não caça com gato;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Se caça com gato então não tem cão;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Tem cão ou caça com gato;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Tem cão e caça com gato;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Tem cão ou não caça com gato.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-28",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 28",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "problemas"
+   ],
+   "analista": [
+    "RL",
+    "problemas"
+   ]
+  },
+  "statement": "Um escritório de investimentos possui 86 clientes que são atendidos por 6 consultores. Cada consultor deve atender a no mínimo 9 e no máximo 20 clientes.\nÉ correto concluir que:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "pelo menos 1 consultor atende a mais de 14 clientes;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "um consultor atende a 16 clientes;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "é possível que todos os consultores atendam a um mesmo número de clientes;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "é possível que 3 dos consultores atendam o número máximo de clientes por consultor;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "não é possível que 3 dos consultores atendam o número mínimo de clientes por consultor.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-29",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 29",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "estrutura logica de relacoes"
+   ],
+   "analista": [
+    "RL",
+    "estrutura logica de relacoes"
+   ]
+  },
+  "statement": "Hugo, Lauro e Mário são funcionários de um escritório de investimentos e trabalham com áreas diferentes: um trabalha com mercado de ações, outro com previdência e outro com multimercado.\nDentre as afirmativas abaixo, somente uma é verdadeira:\nHugo trabalha com previdência.\nLauro não trabalha com previdência.\nMário não trabalha com multimercado.\nAssim, é correto afirmar que:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Hugo trabalha com multimercado;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Hugo trabalha com previdência;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Lauro trabalha com ações;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Lauro trabalha com multimercado;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Mário trabalha com previdência.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-30",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 30",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "porcentagem"
+   ],
+   "analista": [
+    "RL",
+    "porcentagem"
+   ]
+  },
+  "statement": "Em uma empresa há funcionários homens e mulheres, alguns com curso superior, outros não. Sabe-se que:\n• 65% dos funcionários são homens;\n• entre os funcionários sem curso superior, dois terços são homens;\n• um quinto das mulheres têm curso superior.\nNessa empresa, a porcentagem de homens com curso superior é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "7%;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "8%;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "9%;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "10%;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "11%.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-31",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 31",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "compreensao do processo logico"
+   ],
+   "analista": [
+    "RL",
+    "compreensao do processo logico"
+   ]
+  },
+  "statement": "Considere como verdadeiras as sentenças a seguir.\n. Se Priscila é paulista, então Joel é capixaba.\n\n. Se Gabriela não é carioca, então Joel não é capixaba.\n. Se Gabriela é carioca, então Priscila não é paulista.\nÉ correto deduzir que:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Gabriela é carioca;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Gabriela não é carioca;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Priscila não é paulista;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Priscila é paulista;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Joel não é capixaba.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-32",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 32",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "problemas"
+   ],
+   "analista": [
+    "RL",
+    "problemas"
+   ]
+  },
+  "statement": "Alda tem 222 bolinhas numeradas, cada uma com um número inteiro positivo diferente. Há 87 bolinhas com números pares e as demais têm números ímpares. Alda, então, forma 111 grupinhos com duas bolinhas cada um. Há exatamente 37 grupinhos em que as duas bolinhas têm números ímpares.\nO número de grupinhos que tem duas bolinhas com números pares é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "74;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "61;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "48;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "27;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "13.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-33",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 33",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "contagem"
+   ],
+   "analista": [
+    "RL",
+    "contagem"
+   ]
+  },
+  "statement": "Considere a sequência dos 120 anagramas da palavra BANCO escritos em ordem alfabética.\nO anagrama CANBO ocupa a posição de número:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "50;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "51;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "52;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "53;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "54.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-34",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 34",
+  "discs": {
+   "tecnico": [
+    "RL",
+    "tendencia central"
+   ],
+   "analista": [
+    "RL",
+    "tendencia central"
+   ]
+  },
+  "statement": "A média e a mediana de 5 números reais são, respectivamente, 17 e 23.\nA diferença entre o maior e o menor desses 5 números é, no mínimo, igual a:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "11;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "12;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "13;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "14;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "15.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-36",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 36",
+  "discs": {
+   "analista": [
+    "Programação",
+    "fundamentos de programacao"
+   ]
+  },
+  "statement": "Considere um processo de ordenação dos elementos do array [16,8,6,14,12,4] em ordem crescente. Supõe-se um algoritmo que percorra o array repetidamente até que esteja ordenado, sem utilização de memória auxiliar para os elementos do array (in place).\nA lista a seguir mostra a disposição dos elementos no array após cada ciclo de iteração.\n[8, 6, 14, 12, 4, 16] [6, 8, 12, 4, 14, 16] [6, 8, 4, 12, 14, 16] [6, 4, 8, 12, 14, 16] [4, 6, 8, 12, 14, 16] Nesse caso, é correto concluir que foi utilizado o algoritmo:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Bubble Sort;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Insertion Sort;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "QuickSort;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Selection Sort;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Shellsort.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-37",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 37",
+  "discs": {
+   "analista": [
+    "Banco de Dados",
+    "controle de transacoes"
+   ]
+  },
+  "statement": "Considere a propriedade de Isolamento das transações ACID nos sistemas gerenciadores de bancos de dados.\nUm mecanismo usualmente empregado para garantir a integridade dos dados em operações concorrentes atua por meio de operações de:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Cache;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Commit;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Lock;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Logging;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "SyncPoint.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-38",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 38",
+  "discs": {
+   "analista": [
+    "Programação",
+    "fundamentos de programacao"
+   ]
+  },
+  "statement": "João pretende armazenar uma coleção de dados referentes a cerca de um milhão de pessoas. Cada pessoa tem como chave de acesso um número inteiro sequencial, que não se repete.\nEmpregando uma estrutura de Tabela Hash, João conseguiria obter, praticamente, acesso com complexidade:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "O(1)",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "O(log N)",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "O(N)",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "O(N log N)",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "O(N²)",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-39",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 39",
+  "discs": {
+   "analista": [
+    "Desenvolvimento de Aplicações Web e Mobile",
+    "html5"
+   ]
+  },
+  "statement": "Considere o comando JavaScript a seguir.\ndocument.getElementById('demo').innerHTML = Date()\n\nNuma página web na qual esse código seja aplicado, o elemento que é compatível com a estrutura do comando para receber a data corrente é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "<p \"demo\">H</p>",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "<p class=\"demo\">H</p>",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "<p id=\"demo\">H</p>",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "<p js=\"demo\">H</p>",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "<p onclick=\"demo\">H</p>",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-40",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 40",
+  "discs": {
+   "analista": [
+    "Desenvolvimento de Aplicações Web e Mobile",
+    "html5"
+   ]
+  },
+  "statement": "No contexto das aplicações web, Ajax é uma tecnologia que destina-se primordialmente a:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "criptografar dados que são transmitidos pela rede;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "enviar e receber dados do servidor sem precisar recarregar a página inteira;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "evitar ataques por meio de aplicativo web;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "implementar mecanismos de login de duas etapas;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "controlar aplicativos web que operam em diferentes plataformas.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-41",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 41",
+  "discs": {
+   "analista": [
+    "Banco de Dados",
+    "normalizacao"
+   ]
+  },
+  "statement": "Considere um banco de dados que contém uma tabela com os atributos CPF, Nome, RG e Endereço, com milhões de registros.\nSabe-se que cada pessoa tem seus próprios CPF e RG e um único nome, embora possa haver homônimos.\nSendo assim, a dependência funcional que NÃO existe entre os atributos dessa tabela é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "CPF → Nome",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "CPF → RG",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Endereço → CPF",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "RG → Endereço",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "RG → Nome",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-42",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 42",
+  "discs": {
+   "analista": [
+    "Desenvolvimento de Aplicações Web e Mobile",
+    "web services rest"
+   ]
+  },
+  "statement": "No contexto dos métodos disponíveis pelo protocolo HTTP, a lista que contém apenas métodos válidos é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "GET, POST, PUT;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "GET, PUT, SEND;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "POST, READ, WRITE;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "PUT, SET, WRITE;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "SEND, INPUT, OUTPUT.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-43",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 43",
+  "discs": {
+   "analista": [
+    "Programação",
+    "tipos primitivos"
+   ]
+  },
+  "statement": "Considere a representação de números decimais inteiros na notação binária de complemento a dois.\nNuma palavra de 6 bits, o número -31 seria representado como:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "000001",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "011110",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "011111",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "100000",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "100001",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-44",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 44",
+  "discs": {
+   "analista": [
+    "Desenvolvimento de Aplicações Web e Mobile",
+    "html5"
+   ]
+  },
+  "statement": "Numa aplicação web, considere o caso em que um arquivo intitulado xpto.txt é obtido do servidor sem que a página inteira seja recarregada.\nA estrutura básica correta do código para o uso da tecnologia Ajax nesse caso é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "const xhttp = new XMLHttpRequest();\n    xhttp.open(\"GET\", \"xpto.txt\");\n    xhttp.send();",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "const xhttp = new HttpRequest();\n    xhttp.onload = function() { ... }\n    xhttp.open(\"GET\", \" xpto.txt \");\n    xhttp.send();",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "const xhttp = new XMLHttpRequest();\n    xhttp.open = function() { ... }\n    xhttp.send(\"GET\", \" xpto.txt \");\n    xhttp.onload();",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "const xhttp = new XMLHttpRequest();\n    xhttp.onload = function(){ ... }\n    xhttp.open(\"GET\", \" xpto.txt \");\n    xhttp.send();",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "const xhttp = new XMLRequest();\n    xhttp.onload(\"GET\", \" xpto.txt \");\n    xhttp.send();",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-45",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 45",
+  "discs": {
+   "analista": [
+    "Desenvolvimento de Aplicações Web e Mobile",
+    "html5"
+   ]
+  },
+  "statement": "No contexto do uso de CSS para aplicar estilos a elementos HTML numa página web, o seletor universal, que referencia todos os elementos, é identificado pelo símbolo:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "#",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "%",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "&",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "*",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "@",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-46",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 46",
+  "discs": {
+   "analista": [
+    "Desenvolvimento de Aplicações Web e Mobile",
+    "xml"
+   ]
+  },
+  "statement": "Com referência à sintaxe do formato XML, um elemento (XML element) pode conter:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "atributos, texto e formato;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "atributos, texto e outros elementos XML;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "atributos, texto, outros elementos XML e arrays;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "texto, formato e outros elementos XML;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "texto, outros elementos XML e arrays.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-47",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 47",
+  "discs": {
+   "analista": [
+    "Banco de Dados",
+    "comandos sql"
+   ]
+  },
+  "statement": "Considere as tabelas T1, T2 e T3, cujas estruturas e instâncias são exibidas a seguir. O valor NULL deve ser tratado como unknown (desconhecido).\n\nT1\nA | B\n1 | 3\n2 | 2\n4 | 2\n\nT2\nC | D\n100 | 42\n110 | 55\n120 | 33\n\nT3\nA | C | E\n1 | 100 | 20\n1 | 110 | 40\n2 | 120 | 10\n2 | 100 | NULL\n2 | 110 | 10\n\nTomando como referência as tabelas T1, T2 e T3, o comando SQL\n\n    select t1.A, t2.C, sum(t3.E) soma\n    from t1, t2, t3\n    where t1.B > 2 and t2.D < 55 and t3.E > 19\n    group by t1.A, t2.C\n\nproduz um resultado que, sem contar a linha de títulos, exibe:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "duas linhas;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "três linhas;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "quatro linhas;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "seis linhas;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "nove linhas.",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-48",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 48",
+  "discs": {
+   "analista": [
+    "Banco de Dados",
+    "comandos sql"
+   ]
+  },
+  "statement": "Considere as tabelas T1, T2 e T3, cujas estruturas e instâncias são exibidas a seguir. O valor NULL deve ser tratado como unknown (desconhecido).\n\nT1\nA | B\n1 | 3\n2 | 2\n4 | 2\n\nT2\nC | D\n100 | 42\n110 | 55\n120 | 33\n\nT3\nA | C | E\n1 | 100 | 20\n1 | 110 | 40\n2 | 120 | 10\n2 | 100 | NULL\n2 | 110 | 10\n\nTomando como referência as tabelas T1, T2 e T3, o comando SQL\n\n    select t1.*\n    from T1\n    where not exists\n      (select * from T2, T3\n       where t1.A = t3.A\n       and t2.C = t3.C\n       and t3.E is null)\n\nproduz como resultado somente a(s) linha(s):",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "1, 3",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "1, 3 / 4, 2",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "4, 2",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "1, 3 / 2, 2 / 4, 2",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "2, 2 / 4, 2",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-49",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 49",
+  "discs": {
+   "analista": [
+    "Banco de Dados",
+    "comandos sql"
+   ]
+  },
+  "statement": "Considere as tabelas T1, T2 e T3, cujas estruturas e instâncias são exibidas a seguir. O valor NULL deve ser tratado como unknown (desconhecido).\n\nT1\nA | B\n1 | 3\n2 | 2\n4 | 2\n\nT2\nC | D\n100 | 42\n110 | 55\n120 | 33\n\nT3\nA | C | E\n1 | 100 | 20\n1 | 110 | 40\n2 | 120 | 10\n2 | 100 | NULL\n2 | 110 | 10\n\nSuponha que as tabelas T1 e T2 tenham sido declaradas com as colunas A e C, respectivamente, definidas como chaves primárias.\nPara tanto, a definição de chaves estrangeiras na tabela T3 deveria ter como base o script:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "foreign key (A) references T1(A),\nforeign key (C) references T2(C)",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "foreign key (A, C) references T1(A), T2(C)",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "foreign key T1(A) for A,\nforeign key T2(C) for C",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "foreign key T1(A) for A, T2(C) for C",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "foreign key T1(A) references (A),\nforeign key T2(C) references (C)",
+    "explanation": ""
+   }
+  ],
+  "correct": "A",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-50",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 50",
+  "discs": {
+   "analista": [
+    "Banco de Dados",
+    "comandos sql"
+   ]
+  },
+  "statement": "Considere as tabelas T1, T2 e T3, cujas estruturas e instâncias são exibidas a seguir. O valor NULL deve ser tratado como unknown (desconhecido).\n\nT1\nA | B\n1 | 3\n2 | 2\n4 | 2\n\nT2\nC | D\n100 | 42\n110 | 55\n120 | 33\n\nT3\nA | C | E\n1 | 100 | 20\n1 | 110 | 40\n2 | 120 | 10\n2 | 100 | NULL\n2 | 110 | 10\n\nPara as tabelas T1 e T3, a execução do comando SQL\n\n    delete from T3\n    where E = (select min(E) from T3)\n    and (select count(*) from T3 t\n         where t3.A = t.A) > 1\n\ncausaria na instância da tabela T3 a:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "preservação de todas as linhas;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "remoção da linha 2, 110, 10;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "remoção da linha 2, 120, 10;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "remoção das linhas 2, 120, 10 / 2, 110, 10;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "remoção de todas as linhas.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-51",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 51",
+  "discs": {
+   "analista": [
+    "Banco de Dados",
+    "comandos sql"
+   ]
+  },
+  "statement": "Considere as tabelas T1, T2 e T3, cujas estruturas e instâncias são exibidas a seguir. O valor NULL deve ser tratado como unknown (desconhecido).\n\nT1\nA | B\n1 | 3\n2 | 2\n4 | 2\n\nT2\nC | D\n100 | 42\n110 | 55\n120 | 33\n\nT3\nA | C | E\n1 | 100 | 20\n1 | 110 | 40\n2 | 120 | 10\n2 | 100 | NULL\n2 | 110 | 10\n\nPara a tabela T3, considere os comandos SQL a seguir.\n\nI. select * from T3 where E <> NULL\nII. select * from T3 where not (E is NULL)\nIII. select * from T3 where not (E = NULL)\n\nSobre esses comandos, executados na instância de T3, é correto afirmar que:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "somente I e II produzem resultados equivalentes;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "somente I e III produzem resultados equivalentes;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "somente II e III produzem resultados equivalentes;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "todos produzem resultados diferentes entre si;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "todos produzem resultados equivalentes.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-52",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 52",
+  "discs": {
+   "analista": [
+    "Processo de Desenvolvimento de Software",
+    "metodos ageis"
+   ]
+  },
+  "statement": "Observe o quadro comparativo a seguir, publicado em sites ligados ao estudo e à investigação de diferentes estratégias/metodologias para implementar um sistema ágil de desenvolvimento ou gestão de projetos.\n\nAspectos | X | Y\nRitmo | Sprints | Fluxo contínuo\nFunções | Funções bem definidas | Sem funções necessárias\nEntregas | Final de cada sprint | Entrega contínua\nMudanças | Evitar durante sprint | A qualquer momento\n\nÉ correto identificar que X e Y representam, respectivamente:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "Crystal e Scrum;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "Extreme Programming e Crystal;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "Kanban e Lean;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "Lean e Extreme Programming;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "Scrum e Kanban.",
+    "explanation": ""
+   }
+  ],
+  "correct": "E",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-53",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 53",
+  "discs": {
+   "analista": [
+    "Programação",
+    "linguagens"
+   ]
+  },
+  "statement": "Considere o código Python 2.7 a seguir.\n\ndef ABC(L, n):\n    while True:\n        if len(L) >= n:\n            return L\n        else:\n            L.append(len(L) ** 2)\nprint ABC([20],10)\n\nO resultado da execução desse código é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "[1, 4, 9, 16, 25, 36, 49, 64]",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "[1, 4, 9, 16, 25, 36, 49, 64, 81]",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "[20, 1, 4, 9, 16, 25, 36, 49, 64]",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "[20, 1, 4, 9, 16, 25, 36, 49, 64, 81]",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "[20, 4, 9, 16, 25, 36, 49, 64, 81]",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-54",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 54",
+  "discs": {
+   "analista": [
+    "Programação",
+    "linguagens"
+   ]
+  },
+  "statement": "Analise o script JS a seguir.\n\n<script>\nfunction xpto() {\n  let n = 0;\n  return {next:\n    function()\n    {\n      if (n < 10) {\n        n += 2;\n        return {value:n/2, done:false}}\n      else {\n        return {value: -1, done: true}}\n    }\n  }\n}\nsaida = \"\"\nconst n = xpto();\nx = n.next();\nwhile (x.done == false) {\n  saida += x.value + \"/\";\n  x = n.next();\n}\nalert(saida);\n</script>\n\nO resultado da execução desse código é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "-1/-2/-3/-4/-5/",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "0/1/2/3/4/5/",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "1/2/3/4/5/",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "5/4/3/2/1/",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "5/4/3/2/1/0",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-55",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 55",
+  "discs": {
+   "analista": [
+    "Programação",
+    ".net"
+   ]
+  },
+  "statement": "Considere o código C# a seguir.\n\nusing System;\nnamespace MinhaProva\n{ class Exemplo\n  { static void Main(string[] args)\n    { Pessoa Ex = new Pessoa();\n      Ex.Nome = \"Joana\";\n      Console.WriteLine(Ex.Nome);\n} } }\n\nA implementação correta da classe referida no código acima é:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "namespace MinhaProva\n{ class Exemplo\n   { private string nome;\n     public string Nome\n     { get { return nome; }\n       set { nome = value; }\n} } }",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "namespace MinhaProva\n{ class Pessoa\n  { private string nome;\n    public string Nome\n    { get { return nome; }\n      set { nome = value; }\n} } }",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "namespace MinhaProva\n{ class Pessoa\n  { private string nome;\n        public string Nome\n    { get return nome;\n      set nome = value; }\n} } }",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "namespace MinhaProva\n{ class Pessoa\n  { private string nome;\n    public string Nome\n    { get() { return nome; }\n      set(string value) { nome = value; }\n} } }",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "namespace MinhaProva\n{ class Pessoa\n  { private string nome;\n    public string Nome\n    { public get string { return nome; }\n      public set string { nome = value; }\n} } }",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-56",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 56",
+  "discs": {
+   "analista": [
+    "Desenvolvimento de Aplicações Web e Mobile",
+    "frameworks javascript"
+   ]
+  },
+  "statement": "Analise o fragmento de código jQuery a seguir.\n\n$(\"#x1\").click(function(){\n  $(\"#x2\").html(\"<b>Hello world!</b>\");\n});\n\nNuma página web, esse trecho faz com que um clique:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "em qualquer elemento cuja tag é x1, cause uma alteração no conteúdo de todos os elementos com a tag x2;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "em qualquer elemento da classe x1, cause uma alteração no conteúdo do elemento cujo id é x2;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "no elemento cujo atributo id é x1, cause uma alteração no conteúdo de todos os elementos da classe x2;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "no elemento cujo atributo id é x1, cause uma alteração no conteúdo do elemento cujo id é x2;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "no elemento cujo atributo id é x1, cause uma alteração no conteúdo de todos os elementos com a tag x2.",
+    "explanation": ""
+   }
+  ],
+  "correct": "D",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-57",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 57",
+  "discs": {
+   "analista": [
+    "Processo de Desenvolvimento de Software",
+    "engenharia de requisitos"
+   ]
+  },
+  "statement": "Uma mudança no processo de abertura de contas de um banco gerou a necessidade de desenvolvimento de novas funcionalidades na aplicação web destinada aos novos clientes. Assim, foi definido que, para pedido de abertura de conta por meio da aplicação web, o novo cliente deve fazer o upload de um conjunto de documentos em formato digital. Marta é a responsável pela triagem de pedidos de novas contas e utiliza um sistema informatizado de uso interno do banco para conferir todos os documentos enviados digitalmente.\nNo contexto de engenharia de requisitos, a conferência de documentos realizada por Marta, por meio do sistema informatizado de uso interno do banco, representa um requisito:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "analítico;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "funcional;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "de proteção;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "de produto;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "de confiança.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-58",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 58",
+  "discs": {
+   "analista": [
+    "Processo de Desenvolvimento de Software",
+    "engenharia de requisitos"
+   ]
+  },
+  "statement": "Os clientes do banco EraDigital podem atualizar seus endereços eletrônicos (e-mail) por meio do aplicativo para dispositivos móveis EraDigApp. No EraDigApp, o cliente se autentica e preenche o campo \"Novo e-mail\" destinado ao cadastro de um novo endereço eletrônico que permite a entrada de quaisquer caracteres alfanuméricos e em qualquer ordem, ou seja, sem seguir uma regra de formação.\nNo contexto de engenharia de requisitos, a falta de controle do EraDigApp em relação à entrada de endereços eletrônicos caracteriza falhas na especificação de requisitos de:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "manutenibilidade;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "reparabilidade;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "usabilidade;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "confiabilidade;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "vulnerabilidade.",
+    "explanation": ""
+   }
+  ],
+  "correct": "C",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-59",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 59",
+  "discs": {
+   "analista": [
+    "Processo de Desenvolvimento de Software",
+    "uml"
+   ]
+  },
+  "statement": "Gabriela está trabalhando na especificação de Casos de Uso para um novo sistema e constatou que o comportamento de um dos Casos de Uso requer a execução sistemática de procedimentos para controle e fluxo de dados, definidos por normas organizacionais da empresa que utilizará o sistema.\nCom base na especificação da UML 2.5.1, para modelar o comportamento do Caso de Uso em questão, Gabriela deverá utilizar o diagrama de:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "sequência;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "atividades;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "temporização;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "causa e efeito;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "ocorrências.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ },
+ {
+  "id": "FGV2021-ATI-60",
+  "banca": "FGV",
+  "orgao": "BANESTES",
+  "cargo": "Analista em TI – Desenvolvimento de Sistemas",
+  "ano": 2021,
+  "ref": "FGV – BANESTES – Concurso 2021 – Analista em TI (Desenvolvimento de Sistemas) – prova de 19/12/2021 (caderno tipo 1), questão 60",
+  "discs": {
+   "analista": [
+    "Segurança da Informação",
+    "anonimizacao"
+   ]
+  },
+  "statement": "O banco de dados gerenciado por Paulo possui os dados a seguir.\n\nid_pessoa | nome | genero | dt_nasc | endereco\nea5d0c10 | João | Masculino | 15/08/25 | R. N. Silva 12 CEP 20320-190\n00fc771f | Luiza | Feminino | 06/08/16 | Av. Carlos 30 CEP 22040-320\ne2c5f2dd | Heitor | Masculino | 30/06/07 | R. Trind 22 CEP 72000-100\n\nPara atender a Lei Geral de Proteção de Dados Pessoais (LGPD), Paulo realizou um tratamento nos dados para perder a possibilidade de associação, direta ou indireta, a um indivíduo, e gerou a tabela abaixo.\n\nid_pessoa | nome | genero | dt_nasc | endereco\nd1b2d23f | REMOVIDO | M | 80 - | CEP 20320-190\nc9ee2d5b | REMOVIDO | F | 0 - 20 | CEP 22040-320\n7a16ca062 | REMOVIDO | M | 0 - 20 | CEP 72000-100\n\nÀ luz da LGPD, o tratamento realizado por Paulo foi:",
+  "alternatives": [
+   {
+    "letter": "A",
+    "text": "bloqueio;",
+    "explanation": ""
+   },
+   {
+    "letter": "B",
+    "text": "anonimização;",
+    "explanation": ""
+   },
+   {
+    "letter": "C",
+    "text": "difusão;",
+    "explanation": ""
+   },
+   {
+    "letter": "D",
+    "text": "classificação;",
+    "explanation": ""
+   },
+   {
+    "letter": "E",
+    "text": "extração.",
+    "explanation": ""
+   }
+  ],
+  "correct": "B",
+  "comment": "Questão oficial da FGV (BANESTES, prova de 19/12/2021, Analista em TI – Desenvolvimento de Sistemas). Gabarito definitivo divulgado pela banca."
+ }
+]

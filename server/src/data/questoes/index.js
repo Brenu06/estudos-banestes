@@ -10,6 +10,7 @@
  *   dif     1 fácil · 2 médio · 3 difícil
  *   enunciado, alternativas (5, de A a E), gabarito, comentário
  */
+import { readFileSync } from 'node:fs';
 import comum from './comum.js';
 import tecnico from './tecnico.js';
 import analista from './analista.js';
@@ -34,3 +35,19 @@ export function questoesDoConcurso(concursoId) {
 }
 
 export const SOURCE_PREFIX = 'Banco da plataforma #';
+
+/**
+ * Questões OFICIAIS de provas anteriores do BANESTES (FGV), com o gabarito
+ * definitivo da banca. Geradas a partir dos cadernos de prova publicados
+ * em conhecimento.fgv.br; anuladas e questões que dependem de figura ficaram de fora.
+ */
+const oficiais = JSON.parse(readFileSync(new URL('./oficiais.json', import.meta.url), 'utf8'));
+
+export function oficiaisDoConcurso(concursoId) {
+  return oficiais
+    .filter((x) => x.discs[concursoId])
+    .map((x) => {
+      const [disc, assunto] = x.discs[concursoId];
+      return { ...x, discipline: DISC[concursoId]?.[disc] || disc, assunto };
+    });
+}
