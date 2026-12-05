@@ -5,7 +5,7 @@
   "description": "Plataforma inteligente de estudos para os concursos BANESTES 2027 (Técnico Bancário e Analista de Desenvolvimento de Sistemas)",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install --include=dev",
-    "build": "npm --prefix client run build",
+    "build": "npm run install:all && npm --prefix client run build",
     "start": "npm --prefix server start",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",

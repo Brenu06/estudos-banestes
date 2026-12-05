@@ -16,10 +16,6 @@ Cada concurso tem seu próprio conteúdo programático, cronograma, banco de que
 Requisitos: **Node.js 22.13 ou superior**. Localmente o banco é um arquivo SQLite (via `@libsql/client`), sem instalar nada além do Node. Em produção, o mesmo código usa o Turso (SQLite na nuvem); veja [Deploy gratuito](#deploy-gratuito-render--turso).
 
 ```bash
-npm run install:all
-```
-
-```bash
 npm run build
 ```
 
@@ -175,7 +171,7 @@ As tabelas e o conteúdo oficial dos editais são criados sozinhos na primeira v
 4. Confirme. O primeiro build leva alguns minutos. No fim, o Render mostra o endereço do site (`https://banestes-preparatorio.onrender.com` ou parecido).
 5. Abra o endereço e **crie sua conta logo em seguida**: a primeira conta é a dona, e depois dela o cadastro é fechado.
 
-Se o Blueprint não aparecer, crie um **Web Service** comum com: build `npm run install:all && npm run build`, start `npm start`, plano *Free*, e as variáveis acima, mais `NODE_ENV=production` e `TZ=America/Sao_Paulo`.
+Se o Blueprint não aparecer, crie um **Web Service** comum com: build `npm run build` (ele já instala as dependências do servidor e do front-end), start `npm start`, plano *Free*, e as variáveis acima, mais `NODE_ENV=production` e `TZ=America/Sao_Paulo`.
 
 ### Limitações do plano gratuito
 
