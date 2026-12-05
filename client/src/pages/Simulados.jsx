@@ -62,7 +62,7 @@ export default function Simulados() {
                 <label className="field"><span>Tempo (minutos)</span><input type="number" min="0" value={cfg.minutes} onChange={(e) => setCfg({ ...cfg, minutes: e.target.value })} /></label>
                 <label className="field"><span>Dificuldade</span><select value={cfg.difficulty} onChange={(e) => setCfg({ ...cfg, difficulty: e.target.value })}><option value="">Todas</option><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select></label>
                 <label className="field"><span>Questões</span><select value={cfg.mode} onChange={(e) => setCfg({ ...cfg, mode: e.target.value })}><option value="todas">Todas</option><option value="ineditas">Apenas não resolvidas</option><option value="resolvidas">Apenas já resolvidas</option></select></label>
-                <label className="field"><span>Origem</span><select value={cfg.origin} onChange={(e) => setCfg({ ...cfg, origin: e.target.value })}><option value="">Todas</option><option value="oficial">Apenas oficiais</option><option value="autoral_ia">Apenas autorais (IA)</option></select></label>
+                <label className="field"><span>Origem</span><select value={cfg.origin} onChange={(e) => setCfg({ ...cfg, origin: e.target.value })}><option value="">Todas</option><option value="oficial">Apenas oficiais</option><option value="inedita_fcc">Apenas inéditas estilo FCC</option><option value="autoral_ia">Apenas autorais (IA)</option></select></label>
               </div>
               <div>
                 <strong style={{ fontSize: '0.85rem' }}>Disciplinas (nenhuma = todas)</strong>

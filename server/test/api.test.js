@@ -111,7 +111,7 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   r = await api('POST', '/c/tecnico/questions', { origin: 'autoral_usuario', topic_id: leaf.id, statement: 'Assinale a correta sobre crase.', alternatives: [{ text: 'certa' }, { text: 'errada' }], correct: 'A', comment: 'Explicação' });
   assert.equal(r.status, 200);
   const qid = r.data.id;
-  r = await api('GET', '/c/tecnico/questions');
+  r = await api('GET', '/c/tecnico/questions?origin=autoral_usuario');
   assert.equal(r.data.total, 1);
   assert.equal(r.data.items[0].correct, undefined, 'gabarito não vaza antes de responder');
   r = await api('POST', `/c/tecnico/questions/${qid}/answer`, { chosen: 'B', addToNotebook: true });
@@ -123,7 +123,16 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.equal(r.data.items[0].times_wrong, 1);
 
   // a questão não aparece no outro concurso
-  r = await api('GET', '/c/analista/questions');
+  r = await api('GET', '/c/analista/questions?origin=autoral_usuario');
+  assert.equal(r.data.total, 0);
+
+  // banco de questões inéditas (estilo FCC) carregado nos dois concursos, nunca como "oficial"
+  r = await api('GET', '/c/tecnico/questions?origin=inedita_fcc');
+  assert.equal(r.data.total, 106);
+  assert.ok(r.data.items.every((x) => x.topic_id), 'questões ligadas a um assunto do edital');
+  r = await api('GET', '/c/analista/questions?origin=inedita_fcc');
+  assert.equal(r.data.total, 161);
+  r = await api('GET', '/c/tecnico/questions?origin=oficial');
   assert.equal(r.data.total, 0);
 
   // revisões geradas pelo erro
@@ -133,16 +142,29 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   // simulado completo segue a estrutura oficial (avisa quando faltam questões no banco)
   r = await api('POST', '/c/tecnico/simulados', { kind: 'completo' });
   assert.equal(r.status, 200);
-  assert.ok(r.data.warnings.length > 0);
+  assert.deepEqual(r.data.warnings, [], 'o banco tem questões para montar a prova inteira');
   const scid = r.data.id;
-  r = await api('POST', `/c/tecnico/simulados/${scid}/finish`, { answers: { [qid]: 'A' }, timeUsedSec: 100 });
+  r = await api('GET', `/c/tecnico/simulados/${scid}`);
+  assert.equal(r.data.questions.length, 70);
+  // acerta todas as da prova de Conhecimentos Gerais (peso 1) e erra as Específicas (peso 2)
+  const cgDiscs = new Set(['Língua Portuguesa', 'Matemática/Raciocínio Lógico e Quantitativo', 'Atualidades do Mercado Financeiro', 'Ética, Compliance e ESG']);
+  const { questoesDoConcurso } = await import('../src/data/questoes/index.js');
+  const banco = new Map(questoesDoConcurso('tecnico').map((x) => [x.statement, x]));
+  const gab = {};
+  for (const sq of r.data.questions) {
+    const x = banco.get(sq.statement);
+    gab[sq.id] = cgDiscs.has(x.discipline) ? x.correct : (x.correct === 'A' ? 'B' : 'A');
+  }
+  r = await api('POST', `/c/tecnico/simulados/${scid}/finish`, { answers: gab, timeUsedSec: 100 });
   assert.equal(r.data.notaMax, 10);
   assert.equal(r.data.provas.length, 2);
   assert.equal(r.data.provas[0].nota, 10);
   assert.equal(r.data.nota, 3.33, 'média ponderada: (10×1 + 0×2) / 3');
   assert.equal(r.data.criterio.atingiu, false);
-  assert.equal(r.data.completoConformeEdital, false);
-  r = await api('POST', '/c/tecnico/simulados', { kind: 'personalizado', config: { count: 5 } });
+  assert.equal(r.data.completoConformeEdital, true);
+  r = await api('POST', '/c/analista/simulados', { kind: 'completo' });
+  assert.deepEqual(r.data.warnings, []);
+  r = await api('POST', '/c/tecnico/simulados', { kind: 'personalizado', config: { count: 5, origin: 'autoral_usuario' } });
   assert.equal(r.status, 200);
   const sid = r.data.id;
   r = await api('GET', `/c/tecnico/simulados/${sid}`);
@@ -165,7 +187,7 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   // dashboard, relatórios, calendário, exportação
   r = await api('GET', '/c/tecnico/dashboard');
   assert.equal(r.status, 200);
-  assert.equal(r.data.questoes.total, 3);
+  assert.ok(r.data.questoes.total >= 3);
   assert.ok(r.data.horasEstudadas > 0);
   r = await api('GET', '/c/tecnico/reports');
   assert.equal(r.status, 200);
@@ -204,7 +226,7 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   r = await api('DELETE', `/c/tecnico/questions/${qid}`);
   assert.equal(r.status, 200);
   r = await api('GET', '/c/tecnico/notebook');
-  assert.equal(r.data.items.length, 0, 'caderno de erros limpo junto com a questão');
+  assert.ok(!r.data.items.some((x) => x.question_id === qid), 'caderno de erros limpo junto com a questão');
 
   // cadastro fechado depois da primeira conta
   r = await api('GET', '/auth/status');

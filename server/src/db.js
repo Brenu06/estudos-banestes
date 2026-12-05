@@ -384,6 +384,32 @@ async function seedSyllabus() {
   }
 }
 
+const semAcento = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Carrega as questões inéditas da plataforma que ainda não estão no banco (idempotente). */
+async function seedQuestions() {
+  const { questoesDoConcurso, SOURCE_PREFIX } = await import('./data/questoes/index.js');
+  for (const c of Object.values(CONCURSOS)) {
+    const have = new Set((await all("SELECT source_ref FROM questions WHERE concurso_id = ? AND origin = 'inedita_fcc'", c.id)).map((r) => r.source_ref));
+    const lista = questoesDoConcurso(c.id).filter((x) => !have.has(SOURCE_PREFIX + x.id));
+    if (!lista.length) continue;
+    const discs = Object.fromEntries((await all('SELECT id, name FROM disciplines WHERE concurso_id = ?', c.id)).map((d) => [d.name, d.id]));
+    const leaves = await all('SELECT t.id, t.discipline_id, t.title FROM topics t WHERE t.concurso_id = ? AND NOT EXISTS (SELECT 1 FROM topics f WHERE f.parent_id = t.id) ORDER BY t.ordem', c.id);
+    const stmts = [];
+    for (const x of lista) {
+      const discId = discs[x.discipline];
+      if (!discId) throw new Error(`Questão ${x.id}: disciplina "${x.discipline}" não existe em ${c.id}`);
+      const topic = x.assunto ? leaves.find((t) => t.discipline_id === discId && semAcento(t.title).includes(semAcento(x.assunto))) : null;
+      stmts.push([
+        `INSERT INTO questions (concurso_id, discipline_id, topic_id, origin, banca, source_ref, difficulty, statement, alternatives, correct, comment, created_at)
+         VALUES (?, ?, ?, 'inedita_fcc', NULL, ?, ?, ?, ?, ?, ?, datetime('now'))`,
+        c.id, discId, topic?.id ?? null, SOURCE_PREFIX + x.id, x.difficulty, x.statement, JSON.stringify(x.alternatives), x.correct, x.comment,
+      ]);
+    }
+    for (let i = 0; i < stmts.length; i += 100) await batch(stmts.slice(i, i + 100));
+  }
+}
+
 let appSecret = null;
 /** Segredo usado para assinar as sessões, guardado no banco (sobrevive a reinícios em hospedagens sem disco). */
 async function loadAppSecret() {
@@ -404,6 +430,7 @@ export function initDb() {
     await loadAppSecret();
     await seedDisciplines();
     await seedSyllabus();
+    await seedQuestions();
   })();
   return readyPromise;
 }

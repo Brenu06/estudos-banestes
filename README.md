@@ -97,6 +97,16 @@ Sem a chave, a plataforma funciona normalmente. Só as funções de IA ficam des
 
 ---
 
+### Banco de questões inéditas (estilo FCC)
+
+A plataforma já vem com **106 questões para Técnico Bancário** e **161 para Analista de TI**, cobrindo todas as disciplinas, em `server/src/data/questoes/`. As provas anteriores do BANESTES foram aplicadas por outras bancas (FGV em 2021, Idecan em 2012, Instituto ACCESS em 2024), e não pela FCC. Por isso, essas questões são **inéditas, escritas no formato da FCC** (cinco alternativas, de A a E). Elas aparecem com o selo "Inédita – estilo FCC" e **nunca são apresentadas como oficiais**. Cada uma está ligada a um subtópico do edital e traz comentário com a resolução. Elas são carregadas sozinhas no banco de dados e bastam para montar o simulado completo dos dois cargos.
+
+Para cadastrar questões oficiais de provas anteriores, use *Banco de questões → Importar* (JSON) informando banca, ano e fonte.
+
+### Assistente com a sua assinatura do Claude (sem chave de API)
+
+Nas questões, no caderno de erros e nas páginas de conteúdo, o botão **Copiar para o Claude** copia um texto pronto, com enunciado, alternativas, sua resposta, gabarito e assunto do edital, para colar em `claude.ai`. Antes de responder, o texto pede ajuda sem entregar a resposta.
+
 ## Funcionalidades
 
 | Módulo | O que faz |

@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { useConcurso } from '../context.jsx';
 import { useToast } from './ui.jsx';
 import Markdown from './Markdown.jsx';
+import CopyToClaude, { promptQuestao } from './CopyToClaude.jsx';
 import { DIFF_LABEL, ORIGIN_LABEL } from '../util.js';
 
 export function OriginBadge({ q }) {
   if (q.origin === 'oficial') return <span className="badge green" title="Questão real de concurso anterior">Oficial · {q.banca} {q.ano}{q.orgao ? ` · ${q.orgao}` : ''}</span>;
-  return <span className="badge violet" title="Questão inédita, não oficial">{ORIGIN_LABEL[q.origin]}</span>;
+  return <span className="badge violet" title="Questão inédita, não oficial: nunca foi aplicada em prova">{ORIGIN_LABEL[q.origin]}</span>;
 }
 
 /**
@@ -14,7 +15,7 @@ export function OriginBadge({ q }) {
  * gabarito, comentário e explicação de cada alternativa.
  */
 export default function QuestionCard({ q, index, onAnswered, onFavorite }) {
-  const { api } = useConcurso();
+  const { api, info } = useConcurso();
   const toast = useToast();
   const [chosen, setChosen] = useState(null);
   const [result, setResult] = useState(null);
@@ -93,6 +94,7 @@ export default function QuestionCard({ q, index, onAnswered, onFavorite }) {
         <div className="row">
           <button className="primary" disabled={!chosen || busy} onClick={confirmAnswer}>Confirmar resposta</button>
           <label className="check"><input type="checkbox" checked={addNb} onChange={(e) => setAddNb(e.target.checked)} /> Se errar, adicionar ao caderno de erros</label>
+          <CopyToClaude label="Pedir ajuda ao Claude" className="small ghost" text={() => promptQuestao(info, q)} />
         </div>
       ) : (
         <div className="stack" style={{ gap: 10 }}>
@@ -106,6 +108,7 @@ export default function QuestionCard({ q, index, onAnswered, onFavorite }) {
           <div className="row">
             {!result.correct && !result.inNotebook && <button className="small" onClick={addToNotebook}>Adicionar ao caderno de erros</button>}
             {result.inNotebook && <span className="badge red">No caderno de erros</span>}
+            <CopyToClaude text={() => promptQuestao(info, { ...q, alternatives: result.alternatives }, { chosen: result.chosen, answer: result.answer })} />
             <button className="small" onClick={explain}>✦ Explicar com IA</button>
             <button className="small ghost" onClick={() => { setResult(null); setChosen(null); setAiText(null); }}>Refazer</button>
           </div>

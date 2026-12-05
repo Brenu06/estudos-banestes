@@ -57,7 +57,7 @@ export default function Questoes() {
               <select value={f.difficulty} onChange={set('difficulty')}><option value="">Todas</option><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select>
             </label>
             <label className="field"><span>Origem</span>
-              <select value={f.origin} onChange={set('origin')}><option value="">Todas</option><option value="oficial">Oficiais</option><option value="autoral_ia">Autorais (IA)</option><option value="autoral_usuario">Autorais (minhas)</option></select>
+              <select value={f.origin} onChange={set('origin')}><option value="">Todas</option><option value="oficial">Oficiais</option><option value="inedita_fcc">Inéditas estilo FCC</option><option value="autoral_ia">Autorais (IA)</option><option value="autoral_usuario">Autorais (minhas)</option></select>
             </label>
           </div>
           <ErrorBox error={error} />

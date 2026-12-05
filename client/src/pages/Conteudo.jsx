@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useConcurso } from '../context.jsx';
+import CopyToClaude, { promptConteudo } from '../components/CopyToClaude.jsx';
 import { Card, Spinner, ErrorBox, Empty, Tabs, Modal, DomainBadge, useLoad, useToast } from '../components/ui.jsx';
 import Markdown from '../components/Markdown.jsx';
 import QuestionCard from '../components/QuestionCard.jsx';
@@ -77,6 +78,7 @@ export default function Conteudo() {
         <select value={user.status} onChange={(e) => save({ status: e.target.value })} style={{ width: 170 }} aria-label="Status">
           {Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
+        <CopyToClaude className="" label="Estudar com o Claude" text={() => promptConteudo(info, { discipline: discipline.name, path, title: topic.title })} />
         <button disabled={aiBusy} onClick={() => genAI('mapa_mental')}>✦ Mapa mental</button>
       </div>
 

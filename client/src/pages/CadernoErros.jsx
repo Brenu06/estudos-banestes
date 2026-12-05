@@ -6,6 +6,7 @@ import Markdown from '../components/Markdown.jsx';
 import { OriginBadge } from '../components/QuestionCard.jsx';
 import { RedoModal } from './Questoes.jsx';
 import { fmtDate } from '../util.js';
+import CopyToClaude, { promptQuestao } from '../components/CopyToClaude.jsx';
 
 export default function CadernoErros() {
   const { cid, api, info } = useConcurso();
@@ -63,6 +64,7 @@ export default function CadernoErros() {
               <small className="muted">Último erro: {fmtDate(q.last_wrong_at || q.added_at)}</small>
             </div>
             <div className="row" style={{ gap: 4 }}>
+              <CopyToClaude text={() => promptQuestao(info, q, { chosen: q.last_wrong_choice, answer: q.correct })} />
               <button className="small" onClick={() => setRedo(q.question_id)}>Refazer</button>
               <button className="small ghost danger" onClick={async () => { await api.del(`/notebook/${q.question_id}`); reload(); }}>Remover</button>
             </div>

@@ -34,7 +34,7 @@ export const fmtSec = (s) => {
 };
 export const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 export const STATUS_LABEL = { nao_iniciado: 'Não iniciado', em_andamento: 'Em andamento', concluido: 'Concluído' };
-export const ORIGIN_LABEL = { oficial: 'Questão oficial', autoral_ia: 'Autoral – gerada por IA', autoral_usuario: 'Autoral – criada por você' };
+export const ORIGIN_LABEL = { oficial: 'Questão oficial', inedita_fcc: 'Inédita – estilo FCC', autoral_ia: 'Autoral – gerada por IA', autoral_usuario: 'Autoral – criada por você' };
 export const DIFF_LABEL = { 1: 'Fácil', 2: 'Médio', 3: 'Difícil' };
 export const KIND = {
   estudo: { label: 'Estudo', color: 'var(--series-1)' },
