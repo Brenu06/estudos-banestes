@@ -1,14 +1,15 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useConcurso } from '../context.jsx';
 import { Card, Spinner, ErrorBox, Empty, Tabs, useLoad, useToast } from '../components/ui.jsx';
 import { LineChart } from '../components/Charts.jsx';
 import { fmtDate, fmtMin, fmtSec } from '../util.js';
 import { useTopics } from './Questoes.jsx';
 import { ProvaEstrutura } from '../components/Edital.jsx';
+import { DiagnosticoResumo } from '../components/Nivelamento.jsx';
 
 const MEDAL = { ouro: '🥇 Ouro', prata: '🥈 Prata', bronze: '🥉 Bronze' };
-const KIND_LABEL = { completo: 'Completo', personalizado: 'Personalizado', caderno_erros: 'Caderno de erros', periodico: 'Periódico' };
+const KIND_LABEL = { nivelamento: 'Nivelamento', completo: 'Completo', personalizado: 'Personalizado', caderno_erros: 'Caderno de erros', periodico: 'Periódico' };
 
 export default function Simulados() {
   const { cid, api } = useConcurso();
@@ -16,7 +17,10 @@ export default function Simulados() {
   const toast = useToast();
   const { data, loading, error, reload } = useLoad(() => api.get('/simulados'), [cid]);
   const syl = useTopics();
-  const [tab, setTab] = useState('personalizado');
+  const niv = useLoad(() => api.get('/nivelamento'), [cid]);
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(params.get('tab') || 'personalizado');
+  const [tamanho, setTamanho] = useState('padrao');
   const [cfg, setCfg] = useState({ count: 20, minutes: 60, disciplineIds: [], topicIds: [], difficulty: '', mode: 'todas', origin: '' });
   const [busy, setBusy] = useState(false);
 
@@ -47,7 +51,38 @@ export default function Simulados() {
 
       <div className="grid g2">
         <Card title="Novo simulado">
-          <Tabs tabs={[['personalizado', 'Personalizado'], ['completo', 'Completo (edital)'], ['caderno_erros', 'Caderno de erros']]} value={tab} onChange={setTab} />
+          <Tabs tabs={[['personalizado', 'Personalizado'], ['completo', 'Completo (edital)'], ['nivelamento', 'Nivelamento'], ['caderno_erros', 'Caderno de erros']]} value={tab} onChange={setTab} />
+          {tab === 'nivelamento' && (
+            <div className="stack">
+              <p style={{ margin: 0 }}>
+                Simulado curto, com questões de todas as disciplinas, espalhadas pelos assuntos do edital. Ele mede o que você já domina e
+                pode servir de base para o <strong>cronograma personalizado</strong>: o conteúdo que você dominar vira só revisão rápida, e o tempo
+                economizado vai para as matérias em que você foi pior.
+              </p>
+              <div className="alert">
+                <strong>Dica:</strong> se não souber uma questão, deixe em branco em vez de chutar. Um chute certo faz o conteúdo parecer dominado e
+                ele recebe menos tempo no cronograma.
+              </div>
+              {niv.data?.ultimo && <div><DiagnosticoResumo ultimo={niv.data.ultimo} /> · <Link to={`/c/${cid}/simulados/${niv.data.ultimo.id}`}>ver resultado</Link></div>}
+              {niv.data?.emAndamento ? (
+                <Link className="btn primary" to={`/c/${cid}/simulados/${niv.data.emAndamento}`}>Continuar nivelamento em andamento</Link>
+              ) : (
+                <>
+                  <label className="field"><span>Tamanho</span>
+                    <select value={tamanho} onChange={(e) => setTamanho(e.target.value)}>
+                      {(niv.data?.tamanhos || []).map((t) => (
+                        <option key={t.key} value={t.key}>
+                          {{ rapido: 'Rápido', padrao: 'Padrão', detalhado: 'Detalhado' }[t.key]}: {t.questoes} questões ({t.porDisciplina} por disciplina) · cerca de {t.minutos} min
+                          {t.porDisciplina === 1 ? ' · menos preciso' : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button className="primary" disabled={busy} onClick={() => start('nivelamento', { tamanho })}>{niv.data?.ultimo ? 'Refazer nivelamento' : 'Iniciar nivelamento'}</button>
+                </>
+              )}
+            </div>
+          )}
           {tab === 'completo' && (
             <div className="stack">
               <p style={{ margin: 0 }}>Reproduz a prova oficial: mesmo número de questões por prova e disciplina, mesma duração e cálculo da nota conforme o edital.</p>

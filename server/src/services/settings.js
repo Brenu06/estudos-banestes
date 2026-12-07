@@ -27,6 +27,8 @@ export function defaultSettings(concursoId) {
     metaHorasSemana: 14,
     minQuestoesDominio: 10, // mínimo de respostas para classificar o domínio
     notificacoes: { revisoes: true, atrasos: true, simulados: true },
+    // 'padrao': todo o edital com o mesmo tratamento; 'nivelamento': personalizado pelo simulado de nivelamento
+    modoCronograma: 'padrao',
   };
 }
 
@@ -43,7 +45,7 @@ export async function getSettings(userId, concursoId) {
 }
 
 export async function saveSettings(userId, concursoId, patch) {
-  const merged = { ...getSettings(userId, concursoId), ...patch };
+  const merged = { ...(await getSettings(userId, concursoId)), ...patch };
   await run(
     `INSERT INTO settings (user_id, concurso_id, data) VALUES (?, ?, ?)
      ON CONFLICT(user_id, concurso_id) DO UPDATE SET data = excluded.data`,

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { DiagnosticoTabela } from '../components/Nivelamento.jsx';
 import { useConcurso } from '../context.jsx';
 import { Card, Spinner, ErrorBox, Stat, Modal, useLoad, useToast } from '../components/ui.jsx';
 import { BarChart } from '../components/Charts.jsx';
@@ -140,6 +141,7 @@ function Result({ s }) {
           {r.criterio.fonte && <div><small>Fonte: {r.criterio.fonte}.</small></div>}
         </div>
       )}
+      {r.nivelamento && <NivelamentoResultado diag={r.nivelamento} />}
       {r.provas && (
         <Card title="Nota por prova">
           <table className="table"><thead><tr><th>Prova</th><th>Acertos</th><th>Nota (0 a {r.notaMax})</th><th>Peso</th></tr></thead>
@@ -203,5 +205,36 @@ function Result({ s }) {
         </Modal>
       )}
     </div>
+  );
+}
+
+function NivelamentoResultado({ diag }) {
+  const { cid, api, info, reloadInfo } = useConcurso();
+  const nav = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const usar = async (modo) => {
+    setBusy(true);
+    try {
+      await api.put('/settings', { modoCronograma: modo });
+      await reloadInfo?.();
+      nav(`/c/${cid}/cronograma?aplicar=1`);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const ativo = info.settings.modoCronograma === 'nivelamento';
+  return (
+    <Card title="Diagnóstico do nivelamento">
+      <p style={{ marginTop: 0 }}>
+        Veja abaixo o seu nível em cada disciplina. No <strong>cronograma personalizado</strong>, o conteúdo em que você foi bem vira só revisão
+        rápida, e o tempo que sobra vai para os pontos fracos. Se preferir, continue com o <strong>cronograma padrão</strong>, que dá o mesmo
+        tratamento a todo o edital. Você pode trocar a qualquer momento na página Cronograma.
+      </p>
+      <DiagnosticoTabela disciplinas={diag.disciplinas} />
+      <div className="row mt">
+        <button className="primary" disabled={busy} onClick={() => usar('nivelamento')}>{ativo ? 'Atualizar cronograma personalizado' : 'Usar cronograma personalizado'}</button>
+        <button disabled={busy} onClick={() => usar('padrao')}>{ativo ? 'Voltar para o cronograma padrão' : 'Manter cronograma padrão'}</button>
+      </div>
+    </Card>
   );
 }

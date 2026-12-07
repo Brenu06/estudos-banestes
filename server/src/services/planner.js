@@ -12,7 +12,10 @@
  *  - desempenho do candidato em questões (disciplinas fracas recebem mais tempo);
  *  - reserva diária de tempo para revisões espaçadas;
  *  - dias reservados para simulados periódicos;
- *  - período final dedicado a revisão geral e simulados.
+ *  - período final dedicado a revisão geral e simulados;
+ *  - opcional (modoCronograma = 'nivelamento'): o resultado do simulado de
+ *    nivelamento — conteúdo dominado vira só revisão rápida, e o tempo
+ *    economizado vai para o conteúdo em que o candidato foi mal.
  *
  * Regenerar o cronograma preserva tudo o que já foi concluído e redistribui
  * apenas o que está pendente (inclusive atividades atrasadas), respeitando a
@@ -23,11 +26,15 @@ import { getSettings, minutesForDate } from './settings.js';
 import { leafTopics, disciplinesOf } from './syllabus.js';
 import { accuracyByDiscipline, accuracyByTopic } from './stats.js';
 import { today, addDays, weekday, diffDays } from './dates.js';
+import { ultimoNivelamento, modoDoSubtopico } from './nivelamento.js';
 
 const DIFF_FACTOR = { 1: 0.75, 2: 1, 3: 1.4 };
 const MIN_BLOCK = 20;
 const MAX_BLOCK = 60;
 const QUESTIONS_PER_MIN = 0.375; // 40 min de teoria+exercícios -> 15 questões
+const REVISAO_FACTOR = 0.35; // conteúdo dominado no nivelamento: só revisão rápida
+const REFORCO_FACTOR = 1.4; // conteúdo fraco no nivelamento: estudo reforçado
+const REVISAO_MIN = 10; // bloco mínimo da revisão rápida quando o prazo é curto
 
 function perfFactor(acc, minAnswers) {
   if (!acc || acc.total < minAnswers) return 1;
@@ -108,6 +115,15 @@ export async function generateSchedule(userId, concursoId) {
   const minAns = settings.minQuestoesDominio || 10;
   const base = Number(settings.duracaoBaseTopico) || 60;
 
+  // cronograma personalizado pelo simulado de nivelamento (opcional)
+  let nivel = null;
+  if (settings.modoCronograma === 'nivelamento') {
+    nivel = (await ultimoNivelamento(userId, concursoId)).ultimo;
+    if (!nivel) throw new Error('Para usar o cronograma personalizado, faça antes o simulado de nivelamento (Simulados › Nivelamento) ou volte para o cronograma padrão.');
+  }
+  const nivelPct = Object.fromEntries((nivel?.disciplinas || []).filter((d) => d.total).map((d) => [d.discipline_id, d.pct / 100]));
+  const contagemModos = { revisao: 0, normal: 0, reforco: 0 };
+
   // 1) necessidade de tempo por subtópico pendente
   const pending = [];
   for (const l of leaves) {
@@ -115,10 +131,21 @@ export async function generateSchedule(userId, concursoId) {
     if (st?.status === 'concluido') continue;
     const peso = Number(settings.pesosDisciplinas?.[l.discipline_id] ?? 1) || 1;
     let need = base * (DIFF_FACTOR[l.difficulty] || 1) * peso * sizeFactor(l.title);
-    need *= perfFactor(topicAcc[l.id] && topicAcc[l.id].total >= minAns ? topicAcc[l.id] : discAcc[l.discipline_id], minAns);
+    const topicOk = topicAcc[l.id] && topicAcc[l.id].total >= minAns;
+    let modo = 'normal';
+    if (nivel) {
+      modo = st?.difficult && modoDoSubtopico(nivel, l) === 'revisao' ? 'normal' : modoDoSubtopico(nivel, l);
+      // o histórico de questões do próprio subtópico continua valendo quando é suficiente
+      if (topicOk) need *= perfFactor(topicAcc[l.id], minAns);
+      if (modo === 'revisao') need = Math.min(need, base) * REVISAO_FACTOR;
+      if (modo === 'reforco') need *= REFORCO_FACTOR;
+      contagemModos[modo]++;
+    } else {
+      need *= perfFactor(topicOk ? topicAcc[l.id] : discAcc[l.discipline_id], minAns);
+    }
     if (st?.difficult) need *= 1.25;
     need = Math.max(MIN_BLOCK, need - (doneMinutes[l.id] || 0));
-    pending.push({ ...l, need });
+    pending.push({ ...l, need, modo });
   }
 
   const calendar = buildCalendar(settings, start, end);
@@ -149,7 +176,8 @@ export async function generateSchedule(userId, concursoId) {
   const discs = await disciplinesOf(concursoId);
   const attempt = (sc) => {
     const round = sc < 1 ? (n) => Math.floor(n / 5) * 5 : roundTo5; // prazo curto: arredonda para baixo
-    for (const p of pending) p.minutes = Math.max(minChunk, round(p.need * sc));
+    // revisão rápida (conteúdo dominado no nivelamento) pode ter blocos menores, liberando tempo para os pontos fracos
+    for (const p of pending) p.minutes = Math.max(p.modo === 'revisao' ? Math.min(minChunk, REVISAO_MIN) : minChunk, round(p.need * sc));
 
     // 3) quebra cada subtópico em blocos (máx. 60 min cada)
     queues = new Map();
@@ -157,7 +185,7 @@ export async function generateSchedule(userId, concursoId) {
     for (const p of pending) {
       const parts = Math.ceil(p.minutes / MAX_BLOCK);
       const per = roundTo5(p.minutes / parts);
-      for (let i = 1; i <= parts; i++) queues.get(p.discipline_id).push({ topic: p, minutes: Math.max(minChunk, per), part: i, parts });
+      for (let i = 1; i <= parts; i++) queues.get(p.discipline_id).push({ topic: p, minutes: Math.max(Math.min(minChunk, p.minutes), per), part: i, parts });
     }
     const totals = new Map([...queues].map(([k, q]) => [k, q.reduce((s, b) => s + b.minutes, 0)]));
     const assigned = new Map([...queues].map(([k]) => [k, 0]));
@@ -218,7 +246,11 @@ export async function generateSchedule(userId, concursoId) {
           discipline_id: t.discipline_id,
           topic_id: t.id,
           title: t.title,
-          activity: minutes <= 15 ? 'Leitura dirigida e questões' : minutes <= 25 ? 'Leitura e revisão' : theory ? 'Teoria e exercícios' : 'Continuação: teoria e questões',
+          activity: t.modo === 'revisao'
+            ? 'Revisão rápida e questões (domínio identificado no nivelamento)'
+            : t.modo === 'reforco'
+              ? (theory ? 'Reforço: teoria detalhada e exercícios (ponto fraco no nivelamento)' : 'Reforço: continuação, teoria e questões')
+              : minutes <= 15 ? 'Leitura dirigida e questões' : minutes <= 25 ? 'Leitura e revisão' : theory ? 'Teoria e exercícios' : 'Continuação: teoria e questões',
           minutes,
           questions: Math.max(5, Math.round(minutes * QUESTIONS_PER_MIN)),
           part: block.part,
@@ -234,7 +266,7 @@ export async function generateSchedule(userId, concursoId) {
       // tempo livre (sobra de capacidade) e período final: revisão geral por disciplina
       const leftover = day.finalFree + (free >= minChunk && ![...queues].some(([, q]) => q.length) ? free : 0);
       if (leftover >= MIN_BLOCK) {
-        const weak = rankWeakDisciplines(discs, discAcc, minAns, day.date);
+        const weak = rankWeakDisciplines(discs, discAcc, minAns, day.date, nivelPct);
         const n = Math.min(maxPerDay, Math.max(1, Math.floor(leftover / 40)));
         const each = Math.floor(leftover / n / 5) * 5;
         for (let i = 0; i < n; i++) {
@@ -283,14 +315,16 @@ export async function generateSchedule(userId, concursoId) {
     horasRevisao: Math.round(calendar.reduce((s, d) => s + d.review, 0) / 60),
     simulados: calendar.filter((d) => d.simulado).length,
     itens: items.length,
+    modo: nivel ? 'nivelamento' : 'padrao',
+    nivelamento: nivel ? { data: nivel.finished_at, ...contagemModos } : null,
     avisos: warnings,
   };
 }
 
-function rankWeakDisciplines(discs, acc, minAns, seed) {
+function rankWeakDisciplines(discs, acc, minAns, seed, nivelPct = {}) {
   const score = (d) => {
     const a = acc[d.id];
-    return a && a.total >= minAns ? a.correct / a.total : 0.6;
+    return a && a.total >= minAns ? a.correct / a.total : nivelPct[d.id] ?? 0.6;
   };
   const rot = Number(seed.replace(/-/g, '')) % discs.length; // rotação diária para variar
   const rotated = [...discs.slice(rot), ...discs.slice(0, rot)];

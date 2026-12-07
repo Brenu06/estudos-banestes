@@ -242,6 +242,50 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   r = await api('POST', '/auth/register', { name: 'Outro', email: 'o@teste.com', password: 'senhaforte2' });
   assert.equal(r.status, 403);
 
+  // simulado de nivelamento + cronograma personalizado (opcional)
+  r = await api('GET', '/c/tecnico/nivelamento');
+  assert.equal(r.data.ultimo, null);
+  assert.equal(r.data.modoCronograma, 'padrao');
+  assert.deepEqual(r.data.tamanhos.map((t) => t.questoes), [18, 27, 45]);
+  r = await api('PUT', '/c/tecnico/settings', { modoCronograma: 'nivelamento' });
+  r = await api('POST', '/c/tecnico/schedule/generate', {});
+  assert.equal(r.status, 400, 'personalizado exige nivelamento feito');
+  r = await api('POST', '/c/tecnico/simulados', { kind: 'nivelamento', config: { tamanho: 'padrao' } });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  const nivId = r.data.id;
+  r = await api('GET', `/c/tecnico/simulados/${nivId}`);
+  const nq = r.data.questions;
+  assert.equal(nq.length, 27);
+  const porDisc = {};
+  for (const q of nq) porDisc[q.discipline] = (porDisc[q.discipline] || 0) + 1;
+  assert.ok(Object.values(porDisc).every((n) => n === 3), 'três questões por disciplina');
+  // acerta Língua Portuguesa e deixa o resto em branco
+  const gabNiv = {};
+  for (const x of [...questoesDoConcurso('tecnico'), ...oficiaisDoConcurso('tecnico')]) gabNiv[x.statement] = x.correct;
+  const respNiv = {};
+  for (const q of nq) if (q.discipline === 'Língua Portuguesa') respNiv[q.id] = gabNiv[q.statement];
+  r = await api('POST', `/c/tecnico/simulados/${nivId}/finish`, { answers: respNiv, timeUsedSec: 60 });
+  const niveis = Object.fromEntries(r.data.nivelamento.disciplinas.map((d) => [d.discipline, d.nivel]));
+  assert.equal(niveis['Língua Portuguesa'], 'forte');
+  assert.equal(niveis['Matemática Financeira'], 'fraco');
+  r = await api('POST', '/c/tecnico/schedule/generate', {});
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.modo, 'nivelamento');
+  assert.ok(r.data.nivelamento.revisao > 0 && r.data.nivelamento.reforco > 0, JSON.stringify(r.data.nivelamento));
+  const lpId = discs.find((d) => d.name === 'Língua Portuguesa').id;
+  const minutosLP = async () => {
+    const s = await api('GET', '/c/tecnico/schedule?from=2000-01-01&to=2100-01-01');
+    return s.data.items.filter((i) => i.kind === 'estudo' && i.discipline_id === lpId && i.status !== 'concluido').reduce((t, i) => t + i.minutes, 0);
+  };
+  const lpPersonalizado = await minutosLP();
+  r = await api('PUT', '/c/tecnico/settings', { modoCronograma: 'padrao' });
+  r = await api('POST', '/c/tecnico/schedule/generate', {});
+  assert.equal(r.data.modo, 'padrao');
+  const lpPadrao = await minutosLP();
+  assert.ok(lpPersonalizado < lpPadrao * 0.6, `disciplina dominada recebe bem menos tempo no personalizado (${lpPersonalizado} x ${lpPadrao})`);
+  r = await api('PUT', '/c/tecnico/settings', { modoCronograma: 'outro' });
+  assert.equal(r.status, 400);
+
   // concurso inexistente
   r = await api('GET', '/c/xyz/info');
   assert.equal(r.status, 404);

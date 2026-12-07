@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { DiagnosticoResumo } from '../components/Nivelamento.jsx';
 import { useConcurso } from '../context.jsx';
 import { Card, Spinner, ErrorBox, Empty, Modal, Tabs, useLoad, useToast } from '../components/ui.jsx';
 import { addDays, fmtDate, fmtMin, KIND, startOfWeek, todayISO, weekdayName, parseISO } from '../util.js';
@@ -29,6 +30,8 @@ export default function Cronograma() {
   const [completing, setCompleting] = useState(null);
   const [extra, setExtra] = useState(null);
   const [overdue, setOverdue] = useState(null);
+  const [params, setParams] = useSearchParams();
+  const pedirAplicar = params.get('aplicar') === '1';
 
   const byDate = useMemo(() => {
     const m = {};
@@ -42,7 +45,8 @@ export default function Cronograma() {
     try {
       const s = await api.post(redistribute ? '/schedule/redistribute' : '/schedule/generate', {});
       setSummary(s);
-      toast(redistribute ? 'Atividades atrasadas redistribuídas' : 'Cronograma gerado');
+      if (pedirAplicar) setParams({}, { replace: true });
+      toast(redistribute === 'aplicar' ? 'Cronograma atualizado' : redistribute ? 'Atividades atrasadas redistribuídas' : 'Cronograma gerado');
       reload();
       setOverdue(null);
     } catch (e) {
@@ -130,9 +134,19 @@ export default function Cronograma() {
         </div>
       </div>
 
+      <TipoCronograma onChanged={() => setParams({ aplicar: '1' }, { replace: true })} />
+
+      {pedirAplicar && (
+        <div className="alert warn row between">
+          <span>O tipo de cronograma mudou. Regenere o cronograma para aplicar. As atividades já concluídas são mantidas.</span>
+          <button className="small primary" disabled={busy} onClick={() => generate('aplicar')}>{busy ? 'Gerando…' : 'Aplicar agora'}</button>
+        </div>
+      )}
+
       {summary && (
         <div className={`alert ${summary.avisos.length ? 'warn' : 'ok'}`}>
-          <strong>Cronograma gerado:</strong> {summary.dias} dias ({fmtDate(summary.inicio)} a {fmtDate(summary.fim)}), {summary.subtopicosPendentes} subtópicos pendentes distribuídos, {summary.horasEstudo} h de estudo, {summary.horasRevisao} h de revisões e {summary.simulados} simulados.
+          <strong>Cronograma {summary.modo === 'nivelamento' ? 'personalizado ' : ''}gerado:</strong> {summary.dias} dias ({fmtDate(summary.inicio)} a {fmtDate(summary.fim)}), {summary.subtopicosPendentes} subtópicos pendentes distribuídos, {summary.horasEstudo} h de estudo, {summary.horasRevisao} h de revisões e {summary.simulados} simulados.
+          {summary.nivelamento && <div>Com base no nivelamento: {summary.nivelamento.revisao} subtópicos só com revisão rápida, {summary.nivelamento.normal} com estudo normal e {summary.nivelamento.reforco} com estudo reforçado.</div>}
           {summary.avisos.map((a, i) => <div key={i}>⚠ {a}</div>)}
         </div>
       )}
@@ -252,5 +266,52 @@ function ExtraModal({ extra, setExtra, onSave }) {
         <button onClick={() => setExtra(null)}>Cancelar</button>
       </div>
     </Modal>
+  );
+}
+
+function TipoCronograma({ onChanged }) {
+  const { cid, api, info, reloadInfo } = useConcurso();
+  const toast = useToast();
+  const { data } = useLoad(() => api.get('/nivelamento'), [cid]);
+  const [busy, setBusy] = useState(false);
+  const modo = info.settings.modoCronograma || 'padrao';
+  const ultimo = data?.ultimo;
+  const escolher = async (m) => {
+    if (m === modo) return;
+    setBusy(true);
+    try {
+      await api.put('/settings', { modoCronograma: m });
+      await reloadInfo();
+      onChanged();
+    } catch (e) {
+      toast(e.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const Opcao = ({ m, titulo, children, disabled }) => (
+    <label className={`card choice ${modo === m ? 'selected' : ''}`} style={{ padding: 12, cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.6 : 1, borderColor: modo === m ? 'var(--primary)' : undefined, borderWidth: modo === m ? 2 : undefined }}>
+      <div style={{ display: 'flex', flexDirection: 'row', gap: 10, alignItems: 'flex-start', textAlign: 'left' }}>
+        <input type="radio" name="modoCronograma" checked={modo === m} disabled={disabled || busy} onChange={() => escolher(m)} style={{ marginTop: 3, width: 'auto', flex: 'none' }} />
+        <div><strong>{titulo}</strong><div><small>{children}</small></div></div>
+      </div>
+    </label>
+  );
+  return (
+    <Card title="Tipo de cronograma">
+      <div className="grid g2">
+        <Opcao m="padrao" titulo="Padrão">Todo o edital recebe o mesmo tratamento, ajustado pela dificuldade dos assuntos e pelo seu desempenho nas questões.</Opcao>
+        <Opcao m="nivelamento" titulo="Personalizado pelo nivelamento" disabled={!ultimo && modo !== 'nivelamento'}>
+          Baseado no simulado de nivelamento: o conteúdo que você domina vira só revisão rápida, e o tempo que sobra vai para os pontos fracos.
+        </Opcao>
+      </div>
+      <div className="mt" style={{ fontSize: '0.9rem' }}>
+        {ultimo ? (
+          <><DiagnosticoResumo ultimo={ultimo} /> · <Link to={`/c/${cid}/simulados/${ultimo.id}`}>ver diagnóstico</Link> · <Link to={`/c/${cid}/simulados?tab=nivelamento`}>refazer</Link></>
+        ) : (
+          <span className="muted">Para liberar o cronograma personalizado, faça antes o <Link to={`/c/${cid}/simulados?tab=nivelamento`}>simulado de nivelamento</Link>.</span>
+        )}
+      </div>
+    </Card>
   );
 }

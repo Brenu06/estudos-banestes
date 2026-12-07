@@ -97,6 +97,29 @@ Sem a chave, a plataforma funciona normalmente. Só as funções de IA ficam des
 
 ---
 
+### Simulado de nivelamento e cronograma personalizado (opcional)
+
+Em *Simulados → Nivelamento* há um simulado curto, com questões de todas as disciplinas espalhadas pelos assuntos do edital. Há três tamanhos:
+
+| Tamanho | Técnico | Analista |
+|---|---|---|
+| Rápido | 18 questões | 17 questões |
+| Padrão | 27 questões | 34 questões |
+| Detalhado | 45 questões | 51 questões |
+
+O resultado classifica cada disciplina:
+
+- **Domínio bom**: 70% de acertos ou mais.
+- **Médio**: de 40% a 69%.
+- **Precisa de reforço**: abaixo de 40%.
+
+Na página *Cronograma*, o candidato escolhe o tipo de cronograma:
+
+- **Padrão**: todo o edital recebe o mesmo tratamento. É o modo usado até o candidato escolher outro.
+- **Personalizado pelo nivelamento**: o conteúdo dominado vira só uma revisão rápida com questões. O tempo economizado vai para o conteúdo fraco, que recebe estudo reforçado. Quando o prazo até a prova é curto, a revisão rápida usa blocos de 10 minutos, para liberar mais tempo aos pontos fracos.
+
+Dá para trocar de tipo ou refazer o nivelamento a qualquer momento. As atividades já concluídas são mantidas.
+
 ### Banco de questões inéditas (estilo FCC)
 
 A plataforma já vem com **106 questões para Técnico Bancário** e **161 para Analista de TI**, cobrindo todas as disciplinas, em `server/src/data/questoes/`. As provas anteriores do BANESTES foram aplicadas por outras bancas (FGV em 2021, Idecan em 2012, Instituto ACCESS em 2024), e não pela FCC. Por isso, essas questões são **inéditas, escritas no formato da FCC** (cinco alternativas, de A a E). Elas aparecem com o selo "Inédita – estilo FCC" e **nunca são apresentadas como oficiais**. Cada uma está ligada a um subtópico do edital e traz comentário com a resolução. Elas são carregadas sozinhas no banco de dados e bastam para montar o simulado completo dos dois cargos.

@@ -12,6 +12,7 @@ import { answerQuestion, hydrate } from './questions.js';
 import { nowLocal } from './dates.js';
 import { addPoints, logActivity, simuladoMedal } from './gamification.js';
 import { ensureLowPerformanceReviews } from './review.js';
+import { pickNivelamento, diagnostico, TAMANHOS, MIN_POR_QUESTAO, porDisciplinaPara } from './nivelamento.js';
 
 const shuffle = (a) => {
   const arr = [...a];
@@ -74,6 +75,15 @@ export async function createSimulado(userId, concursoId, kind, cfg = {}) {
     cfg = { ...cfg, blocos };
     title ||= 'Simulado completo (estrutura do edital)';
     duration = prova.duracaoMin;
+  } else if (kind === 'nivelamento') {
+    const tamanho = TAMANHOS[cfg.tamanho] ? cfg.tamanho : 'padrao';
+    const nDisc = (await get('SELECT COUNT(*) AS n FROM disciplines WHERE concurso_id = ?', concursoId)).n;
+    const r = await pickNivelamento(userId, concursoId, porDisciplinaPara(tamanho, nDisc));
+    ids = r.ids;
+    if (r.semQuestoes.length) warnings.push(`Sem questões no banco para: ${r.semQuestoes.join(', ')}. Essas disciplinas seguem o cronograma padrão.`);
+    cfg = { tamanho };
+    title = 'Simulado de nivelamento';
+    duration = ids.length * MIN_POR_QUESTAO;
   } else if (kind === 'caderno_erros') {
     const rows = await all(
       `SELECT e.question_id AS id FROM error_notebook e JOIN questions q ON q.id = e.question_id WHERE e.user_id = ? AND e.concurso_id = ?
@@ -144,11 +154,13 @@ export async function finishSimulado(userId, concursoId, id, answers, timeUsedSe
     const byTopic = {};
     let acertos = 0, erros = 0, branco = 0;
     const corretas = new Set();
+    const respostas = [];
     for (const qid of ids) {
       const chosen = answers?.[qid] ?? null;
       const q = await get('SELECT q.discipline_id, q.topic_id, d.name AS discipline, t.title AS topic FROM questions q LEFT JOIN disciplines d ON d.id = q.discipline_id LEFT JOIN topics t ON t.id = q.topic_id WHERE q.id = ?', qid);
       if (!q) continue;
       const r = await answerQuestion(userId, concursoId, qid, chosen, { simuladoId: id, addToNotebook: true });
+      respostas.push({ topic_id: q.topic_id, correct: chosen != null && !!r.correct });
       const key = q.discipline_id || 0;
       const b = (byDisc[key] ||= { discipline_id: q.discipline_id, discipline: q.discipline || 'Sem disciplina', total: 0, acertos: 0, erros: 0, branco: 0 });
       b.total++;
@@ -172,6 +184,9 @@ export async function finishSimulado(userId, concursoId, id, answers, timeUsedSe
       reforco: Object.values(byTopic).sort((a, b) => b.erros - a.erros).slice(0, 10),
       medalha: simuladoMedal(pct),
     };
+    if (s.kind === 'nivelamento') {
+      res.nivelamento = diagnostico(res.porDisciplina, respostas, await all('SELECT id, name FROM disciplines WHERE concurso_id = ? ORDER BY ordem', concursoId));
+    }
     // Simulado completo: critério oficial do edital (escala 0–10 por prova, média ponderada, nota mínima).
     if (blocos) {
       const provas = blocos.map((b) => {

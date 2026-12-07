@@ -13,6 +13,7 @@ import * as stats from '../services/stats.js';
 import { generateSchedule, overdueItems, rescheduleItem } from '../services/planner.js';
 import * as Q from '../services/questions.js';
 import * as S from '../services/simulados.js';
+import * as N from '../services/nivelamento.js';
 import * as R from '../services/review.js';
 import * as F from '../services/flashcards.js';
 import * as G from '../services/gamification.js';
@@ -72,6 +73,7 @@ r.get('/settings', wrap(async (req) => await getSettings(req.uid, req.cid)));
 r.put('/settings', wrap(async (req) => {
   const body = req.body || {};
   if (body.dataProva && !/^\d{4}-\d{2}-\d{2}$/.test(body.dataProva)) throw fail('Data da prova inválida');
+  if (body.modoCronograma && !['padrao', 'nivelamento'].includes(body.modoCronograma)) throw fail('Tipo de cronograma inválido');
   if (body.intervalosRevisao && (!Array.isArray(body.intervalosRevisao) || body.intervalosRevisao.some((n) => !(Number(n) > 0)))) throw fail('Intervalos de revisão inválidos');
   return await saveSettings(req.uid, req.cid, body);
 }));
@@ -440,6 +442,20 @@ r.delete('/notebook/:qid', wrap(async (req) => { await run('DELETE FROM error_no
 r.get('/simulados', wrap(async (req) => {
   const upcoming = await all(`SELECT date, title, minutes, status FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND kind = 'simulado' AND date >= ? ORDER BY date LIMIT 10`, req.uid, req.cid, today());
   return { items: await S.listSimulados(req.uid, req.cid), programados: upcoming, estrutura: req.concurso.prova };
+}));
+r.get('/nivelamento', wrap(async (req) => {
+  const settings = await getSettings(req.uid, req.cid);
+  const n = await N.ultimoNivelamento(req.uid, req.cid);
+  const nDisc = (await all('SELECT COUNT(*) AS n FROM disciplines WHERE concurso_id = ?', req.cid))[0].n;
+  return {
+    ...n,
+    modoCronograma: settings.modoCronograma,
+    tamanhos: Object.keys(N.TAMANHOS).map((k) => {
+      const porDisciplina = N.porDisciplinaPara(k, nDisc);
+      return { key: k, porDisciplina, questoes: porDisciplina * nDisc, minutos: porDisciplina * nDisc * N.MIN_POR_QUESTAO };
+    }),
+    niveis: N.NIVEL_LABEL,
+  };
 }));
 r.post('/simulados', wrap(async (req) => await S.createSimulado(req.uid, req.cid, req.body?.kind || 'personalizado', req.body?.config || {})));
 r.get('/simulados/:id', wrap(async (req) => {
