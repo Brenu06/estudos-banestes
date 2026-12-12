@@ -56,7 +56,7 @@ export default function Simulados() {
             <div className="stack">
               <p style={{ margin: 0 }}>
                 Os {data.prontos.length} simulados do material da Elite Concurso, cada um com 70 questões na distribuição do edital, 4 horas e nota
-                calculada como na prova. As questões desses simulados não aparecem nos outros simulados da plataforma, para que você os faça sem ter
+                calculada como na prova. As questões desses simulados não aparecem no banco de questões nem nos outros simulados, para que você os faça sem ter
                 visto as questões antes.
               </p>
               {data.prontos.map((p) => (

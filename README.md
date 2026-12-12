@@ -126,7 +126,7 @@ Quando existem os arquivos `server/src/data/elite/apostila.json` e `questoes.jso
 
 - **Apostila** (menu lateral): 141 seções das 9 disciplinas, com tabelas e quadros. Cada seção está ligada ao subtópico do edital e aparece também na página do conteúdo.
 - **1.000 questões comentadas**, marcadas como "Apostila · Elite Concurso" e ligadas aos subtópicos.
-- **5 simulados prontos** de 70 questões (*Simulados → Apostila*), corrigidos como a prova. Essas 350 questões ficam fora dos outros simulados.
+- **5 simulados prontos** de 70 questões (*Simulados → Apostila*), corrigidos como a prova. Essas 350 questões ficam só nessa seção: não aparecem no banco de questões nem nos outros simulados.
 
 O material é comercial: só versione esses JSON em repositório **privado**. Sem eles, tudo funciona normalmente.
 

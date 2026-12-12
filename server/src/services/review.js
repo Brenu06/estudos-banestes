@@ -58,7 +58,7 @@ export async function dueReviews(userId, concursoId, until = today()) {
     `SELECT r.*, t.title AS topic, t.code, d.name AS discipline, d.id AS discipline_id,
        (SELECT COUNT(*) FROM answers a JOIN questions q ON q.id = a.question_id WHERE a.user_id = r.user_id AND q.topic_id = r.topic_id) AS answered,
        (SELECT COALESCE(SUM(a.is_correct),0) FROM answers a JOIN questions q ON q.id = a.question_id WHERE a.user_id = r.user_id AND q.topic_id = r.topic_id) AS correct,
-       (SELECT COUNT(*) FROM questions q WHERE q.topic_id = r.topic_id) AS questions_available
+       (SELECT COUNT(*) FROM questions q WHERE q.topic_id = r.topic_id AND COALESCE(q.source_ref, '') NOT LIKE 'Elite Concurso · Simulado %') AS questions_available
      FROM reviews r JOIN topics t ON t.id = r.topic_id JOIN disciplines d ON d.id = t.discipline_id
      WHERE r.user_id = ? AND r.concurso_id = ? AND r.done_at IS NULL AND r.due_date <= ?
      ORDER BY r.due_date, d.ordem`,

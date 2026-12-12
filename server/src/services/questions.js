@@ -101,7 +101,8 @@ export function hydrate(q) {
 
 /** Lista questões com filtros. Não revela gabarito/comentário (enviado só após responder). */
 export async function listQuestions(userId, concursoId, f = {}) {
-  const where = ['q.concurso_id = ?'];
+  // as questões dos simulados prontos da Elite ficam só na seção de simulados
+  const where = ['q.concurso_id = ?', "COALESCE(q.source_ref, '') NOT LIKE 'Elite Concurso · Simulado %'"];
   const params = [concursoId];
   if (f.discipline_id) { where.push('q.discipline_id = ?'); params.push(Number(f.discipline_id)); }
   if (f.topic_id) {

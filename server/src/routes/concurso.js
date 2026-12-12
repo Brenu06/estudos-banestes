@@ -142,7 +142,7 @@ r.get('/syllabus', wrap(async (req) => {
   const topics = await syl.topicsOf(cid);
   const ut = Object.fromEntries((await all('SELECT ut.topic_id, ut.status, ut.difficult FROM user_topics ut JOIN topics t ON t.id = ut.topic_id WHERE ut.user_id = ? AND t.concurso_id = ?', uid, cid)).map((x) => [x.topic_id, x]));
   const acc = Object.fromEntries((await stats.accuracyByTopic(uid, cid)).map((x) => [x.id, x]));
-  const qcount = Object.fromEntries((await all('SELECT topic_id, COUNT(*) AS n FROM questions WHERE concurso_id = ? AND topic_id IS NOT NULL GROUP BY topic_id', cid)).map((x) => [x.topic_id, x.n]));
+  const qcount = Object.fromEntries((await all("SELECT topic_id, COUNT(*) AS n FROM questions WHERE concurso_id = ? AND topic_id IS NOT NULL AND COALESCE(source_ref, '') NOT LIKE 'Elite Concurso · Simulado %' GROUP BY topic_id", cid)).map((x) => [x.topic_id, x.n]));
   const parentIds = new Set(topics.map((t) => t.parent_id).filter(Boolean));
   const ds = Object.fromEntries((await stats.disciplineStats(uid, cid)).map((d) => [d.id, d]));
   return (await syl.disciplinesOf(cid)).map((d) => ({
@@ -214,7 +214,7 @@ r.get('/topics/:id', wrap(async (req) => {
   const acc = await get(`SELECT COUNT(*) AS total, COALESCE(SUM(a.is_correct),0) AS correct FROM answers a JOIN questions q ON q.id = a.question_id WHERE a.user_id = ? AND q.topic_id = ?`, req.uid, t.id);
   const history = await all(`SELECT substr(a.answered_at,1,10) AS date, COUNT(*) AS total, SUM(a.is_correct) AS correct FROM answers a JOIN questions q ON q.id = a.question_id WHERE a.user_id = ? AND q.topic_id = ? GROUP BY date ORDER BY date`, req.uid, t.id);
   const minutes = (await get('SELECT COALESCE(SUM(minutes),0) AS m FROM study_sessions WHERE user_id = ? AND topic_id = ?', req.uid, t.id)).m;
-  const qAvail = (await get('SELECT COUNT(*) AS n FROM questions WHERE topic_id = ?', t.id)).n;
+  const qAvail = (await get("SELECT COUNT(*) AS n FROM questions WHERE topic_id = ? AND COALESCE(source_ref, '') NOT LIKE 'Elite Concurso · Simulado %'", t.id)).n;
   const reviews = await all('SELECT id, stage, due_date, done_at, reason FROM reviews WHERE user_id = ? AND topic_id = ? ORDER BY id DESC LIMIT 10', req.uid, t.id);
   const settings = await getSettings(req.uid, req.cid);
   await G.logActivity(req.uid, req.cid, 'abriu_conteudo', t.id, t.discipline_id);
@@ -383,7 +383,7 @@ r.get('/calendar', wrap(async (req) => {
 
 // ---------------------------------------------------------------- questões
 r.get('/questions', wrap(async (req) => await Q.listQuestions(req.uid, req.cid, req.query)));
-r.get('/questions/meta', wrap(async (req) => ({ bancas: await Q.bancas(req.cid), anos: await Q.anos(req.cid), total: (await get('SELECT COUNT(*) AS n FROM questions WHERE concurso_id = ?', req.cid)).n })));
+r.get('/questions/meta', wrap(async (req) => ({ bancas: await Q.bancas(req.cid), anos: await Q.anos(req.cid), total: (await get("SELECT COUNT(*) AS n FROM questions WHERE concurso_id = ? AND COALESCE(source_ref, '') NOT LIKE 'Elite Concurso · Simulado %'", req.cid)).n })));
 r.get('/questions/history', wrap(async (req) => await Q.answerHistory(req.uid, req.cid, Number(req.query.limit) || 200)));
 r.get('/questions/:id/full', wrap(async (req) => {
   // usado apenas para edição: exige que a questão já tenha sido respondida ou criada pelo usuário

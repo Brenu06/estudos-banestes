@@ -295,8 +295,10 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   r = await api('GET', '/c/analista/info');
   assert.equal(r.data.apostila, false);
   if (temElite('tecnico')) {
-    r = await api('GET', '/c/tecnico/questions?origin=apostila&limit=1');
-    assert.equal(r.data.total, 1350);
+    // banco de questões: só as 1.000 comentadas (as 350 dos simulados ficam na seção de simulados)
+    r = await api('GET', '/c/tecnico/questions?origin=apostila&limit=100');
+    assert.equal(r.data.total, 1000);
+    assert.ok(r.data.items.every((q) => !q.source_ref.includes('Simulado')));
     r = await api('GET', '/c/tecnico/apostila');
     assert.equal(r.data.capitulos.length, 9);
     r = await api('GET', '/c/tecnico/apostila/5.13');
