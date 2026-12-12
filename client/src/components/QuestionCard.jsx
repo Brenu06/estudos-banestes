@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import RichText from './RichText.jsx';
 import { useConcurso } from '../context.jsx';
 import { useToast } from './ui.jsx';
 import Markdown from './Markdown.jsx';
@@ -7,6 +8,7 @@ import { DIFF_LABEL, ORIGIN_LABEL } from '../util.js';
 
 export function OriginBadge({ q }) {
   if (q.origin === 'oficial') return <span className="badge green" title="Questão real de concurso anterior">Oficial · {q.banca} {q.ano}{q.orgao ? ` · ${q.orgao}` : ''}</span>;
+  if (q.origin === 'apostila') return <span className="badge blue" title={q.source_ref || 'Material da Elite Concurso (não oficial)'}>Apostila · Elite Concurso</span>;
   return <span className="badge violet" title="Questão inédita, não oficial: nunca foi aplicada em prova">{ORIGIN_LABEL[q.origin]}</span>;
 }
 
@@ -71,7 +73,7 @@ export default function QuestionCard({ q, index, onAnswered, onFavorite }) {
         </div>
         <button className="small ghost" onClick={toggleFav} aria-pressed={fav} title="Favorita">{fav ? '★' : '☆'}</button>
       </div>
-      <div className="question">{q.statement}</div>
+      <div className="question"><RichText text={q.statement} /></div>
       <div className="alts" role="radiogroup">
         {alts.map((a) => {
           let cls = '';
@@ -83,7 +85,7 @@ export default function QuestionCard({ q, index, onAnswered, onFavorite }) {
             <div key={a.letter}>
               <button className={`alt ${cls}`} role="radio" aria-checked={chosen === a.letter} disabled={!!result} onClick={() => setChosen(a.letter)}>
                 <span className="letter">{a.letter}</span>
-                <span>{a.text}</span>
+                <span><RichText text={a.text} /></span>
               </button>
               {result && a.explanation && <div className="alt-exp">{a.explanation}</div>}
             </div>

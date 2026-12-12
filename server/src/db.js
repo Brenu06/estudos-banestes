@@ -389,11 +389,13 @@ const semAcento = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036
 /** Carrega as questões oficiais (FGV) e as inéditas da plataforma que ainda não estão no banco (idempotente). */
 async function seedQuestions() {
   const { questoesDoConcurso, oficiaisDoConcurso, SOURCE_PREFIX } = await import('./data/questoes/index.js');
+  const { questoesElite } = await import('./data/elite/index.js');
   for (const c of Object.values(CONCURSOS)) {
-    const have = new Set((await all("SELECT source_ref FROM questions WHERE concurso_id = ? AND origin IN ('inedita_fcc', 'oficial') AND created_by IS NULL", c.id)).map((r) => r.source_ref));
+    const have = new Set((await all("SELECT source_ref FROM questions WHERE concurso_id = ? AND origin IN ('inedita_fcc', 'oficial', 'apostila') AND created_by IS NULL", c.id)).map((r) => r.source_ref));
     const lista = [
       ...oficiaisDoConcurso(c.id).map((x) => ({ ...x, origin: 'oficial', source_ref: x.ref, difficulty: 2 })),
       ...questoesDoConcurso(c.id).map((x) => ({ ...x, origin: 'inedita_fcc', source_ref: SOURCE_PREFIX + x.id })),
+      ...questoesElite(c.id),
     ].filter((x) => !have.has(x.source_ref));
     if (!lista.length) continue;
     const discs = Object.fromEntries((await all('SELECT id, name FROM disciplines WHERE concurso_id = ?', c.id)).map((d) => [d.name, d.id]));
@@ -420,11 +422,13 @@ async function seedQuestions() {
  */
 export async function relinkPlatformQuestions(concursoId) {
   const { questoesDoConcurso, oficiaisDoConcurso, SOURCE_PREFIX } = await import('./data/questoes/index.js');
+  const { questoesElite } = await import('./data/elite/index.js');
   const assunto = new Map([
     ...oficiaisDoConcurso(concursoId).map((x) => [x.ref, x.assunto]),
     ...questoesDoConcurso(concursoId).map((x) => [SOURCE_PREFIX + x.id, x.assunto]),
+    ...questoesElite(concursoId).map((x) => [x.ref, x.assunto]),
   ]);
-  const soltas = await all("SELECT id, discipline_id, source_ref FROM questions WHERE concurso_id = ? AND topic_id IS NULL AND created_by IS NULL AND origin IN ('oficial', 'inedita_fcc')", concursoId);
+  const soltas = await all("SELECT id, discipline_id, source_ref FROM questions WHERE concurso_id = ? AND topic_id IS NULL AND created_by IS NULL AND origin IN ('oficial', 'inedita_fcc', 'apostila')", concursoId);
   if (!soltas.length) return 0;
   const leaves = await all('SELECT t.id, t.discipline_id, t.title FROM topics t WHERE t.concurso_id = ? AND NOT EXISTS (SELECT 1 FROM topics f WHERE f.parent_id = t.id) ORDER BY t.ordem', concursoId);
   const stmts = [];

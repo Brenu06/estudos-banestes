@@ -11,7 +11,7 @@ import { nowLocal } from './dates.js';
 import { scheduleReviewCycle, ensureLowPerformanceReviews } from './review.js';
 import { logActivity, addPoints } from './gamification.js';
 
-export const ORIGINS = ['oficial', 'inedita_fcc', 'autoral_ia', 'autoral_usuario'];
+export const ORIGINS = ['oficial', 'inedita_fcc', 'apostila', 'autoral_ia', 'autoral_usuario'];
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 export async function validateQuestion(concursoId, q) {

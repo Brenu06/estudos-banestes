@@ -10,6 +10,7 @@ const NAV = [
   ['cronograma', '🗓', 'Cronograma'],
   ['calendario', '📅', 'Calendário'],
   ['disciplinas', '📚', 'Disciplinas'],
+  ['apostila', '📖', 'Apostila'],
   ['questoes', '✎', 'Banco de questões'],
   ['simulados', '⏱', 'Simulados'],
   ['revisoes', '↻', 'Revisões pendentes'],
@@ -85,7 +86,7 @@ export default function ConcursoLayout() {
             <small>{info.concurso.nome}</small>
           </div>
           <nav aria-label="Navegação do concurso">
-            {NAV.map(([path, icon, label]) => (
+            {NAV.filter(([path]) => path !== 'apostila' || info.apostila).map(([path, icon, label]) => (
               <NavLink key={path} to={`/c/${cid}${path ? '/' + path : ''}`} end={!path}>
                 <span aria-hidden="true" style={{ width: 18, textAlign: 'center' }}>{icon}</span>
                 {label}

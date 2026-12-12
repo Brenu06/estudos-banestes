@@ -1,4 +1,6 @@
+import { useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
+import { plain } from '../components/RichText.jsx';
 import { useConcurso } from '../context.jsx';
 import { Card, Spinner, ErrorBox, Empty, Modal, Tabs, useLoad, useToast } from '../components/ui.jsx';
 import QuestionCard, { OriginBadge } from '../components/QuestionCard.jsx';
@@ -10,9 +12,10 @@ export function useTopics() {
 }
 
 export default function Questoes() {
-  const { cid, api } = useConcurso();
+  const { cid, api, info } = useConcurso();
   const [tab, setTab] = useState('resolver');
-  const [f, setF] = useState({ status: '', discipline_id: '', topic_id: '', banca: '', difficulty: '', ano: '', origin: '' });
+  const [params] = useSearchParams();
+  const [f, setF] = useState({ status: '', discipline_id: params.get('discipline_id') || '', topic_id: params.get('topic_id') || '', banca: '', difficulty: '', ano: '', origin: params.get('origin') || '' });
   const [page, setPage] = useState(0);
   const qs = new URLSearchParams(Object.entries({ ...f, limit: 10, offset: page * 10 }).filter(([, v]) => v !== '')).toString();
   const { data, loading, error, reload } = useLoad(() => api.get(`/questions?${qs}`), [cid, qs]);
@@ -57,7 +60,7 @@ export default function Questoes() {
               <select value={f.difficulty} onChange={set('difficulty')}><option value="">Todas</option><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select>
             </label>
             <label className="field"><span>Origem</span>
-              <select value={f.origin} onChange={set('origin')}><option value="">Todas</option><option value="oficial">Oficiais</option><option value="inedita_fcc">Inéditas estilo FCC</option><option value="autoral_ia">Autorais (IA)</option><option value="autoral_usuario">Autorais (minhas)</option></select>
+              <select value={f.origin} onChange={set('origin')}><option value="">Todas</option><option value="oficial">Oficiais</option><option value="inedita_fcc">Inéditas estilo FCC</option>{info?.apostila && <option value="apostila">Apostila Elite Concurso</option>}<option value="autoral_ia">Autorais (IA)</option><option value="autoral_usuario">Autorais (minhas)</option></select>
             </label>
           </div>
           <ErrorBox error={error} />
@@ -104,7 +107,7 @@ function History() {
             {data.map((a) => (
               <tr key={a.id}>
                 <td style={{ whiteSpace: 'nowrap' }}>{fmtDate(a.answered_at)}{a.simulado_id ? <div><small>simulado</small></div> : null}</td>
-                <td>{a.statement}…</td>
+                <td>{plain(a.statement)}…</td>
                 <td><small>{a.discipline}<br />{a.topic}</small></td>
                 <td>{a.chosen || '—'}</td>
                 <td>{a.correct}</td>

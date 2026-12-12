@@ -120,6 +120,16 @@ Na página *Cronograma*, o candidato escolhe o tipo de cronograma:
 
 Dá para trocar de tipo ou refazer o nivelamento a qualquer momento. As atividades já concluídas são mantidas.
 
+### Material da Elite Concurso (opcional, uso pessoal)
+
+Quando existem os arquivos `server/src/data/elite/apostila.json` e `questoes.json`, gerados pelos scripts de `tools/elite/`, o Técnico Bancário ganha:
+
+- **Apostila** (menu lateral): 141 seções das 9 disciplinas, com tabelas e quadros. Cada seção está ligada ao subtópico do edital e aparece também na página do conteúdo.
+- **1.000 questões comentadas**, marcadas como "Apostila · Elite Concurso" e ligadas aos subtópicos.
+- **5 simulados prontos** de 70 questões (*Simulados → Apostila*), corrigidos como a prova. Essas 350 questões ficam fora dos outros simulados.
+
+O material é comercial: só versione esses JSON em repositório **privado**. Sem eles, tudo funciona normalmente.
+
 ### Banco de questões inéditas (estilo FCC)
 
 A plataforma já vem com **106 questões para Técnico Bancário** e **161 para Analista de TI**, cobrindo todas as disciplinas, em `server/src/data/questoes/`. As provas anteriores do BANESTES foram aplicadas por outras bancas (FGV em 2021, Idecan em 2012, Instituto ACCESS em 2024), e não pela FCC. Por isso, essas questões são **inéditas, escritas no formato da FCC** (cinco alternativas, de A a E). Elas aparecem com o selo "Inédita – estilo FCC" e **nunca são apresentadas como oficiais**. Cada uma está ligada a um subtópico do edital e traz comentário com a resolução. Elas são carregadas sozinhas no banco de dados e bastam para montar o simulado completo dos dois cargos.

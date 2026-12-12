@@ -57,7 +57,7 @@ export function mdToHtml(src = '') {
     if (/^>\s?/.test(line)) {
       const buf = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
-      out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`);
+      out.push(`<blockquote>${mdToHtml(buf.join('\n'))}</blockquote>`);
       continue;
     }
     if (/^---+\s*$/.test(line)) { out.push('<hr/>'); i++; continue; }

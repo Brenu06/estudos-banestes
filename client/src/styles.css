@@ -199,7 +199,15 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 .md table { border-collapse: collapse; margin: 0.6em 0; display: block; overflow-x: auto; }
 .md th, .md td { border: 1px solid var(--border); padding: 5px 8px; }
 .md pre { background: var(--surface-2); padding: 10px; border-radius: 8px; overflow-x: auto; }
-.md blockquote { border-left: 3px solid var(--primary); margin: 0.5em 0; padding: 2px 12px; color: var(--text-2); }
+.md blockquote { border-left: 3px solid var(--primary); margin: 0.6em 0; padding: 4px 12px; color: var(--text-2); background: var(--surface-2); border-radius: 0 8px 8px 0; }
+.md blockquote p { margin: 0.35em 0; }
+.md td, .md th { vertical-align: top; }
+.apostila-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
+.apostila-toc { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.apostila-toc a { display: block; padding: 3px 6px; border-radius: 6px; font-size: 0.86rem; color: var(--text-2); text-decoration: none; }
+.apostila-toc a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.apostila-toc summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; padding: 4px 0; }
+@media (max-width: 900px) { .apostila-layout { grid-template-columns: 1fr; } .apostila-toc { position: static; max-height: 260px; } }
 
 /* ---------- tela inicial ---------- */
 .home { min-height: 100vh; background: radial-gradient(1200px 600px at 10% -10%, #1b64be44, transparent), radial-gradient(900px 500px at 110% 10%, #00a88833, transparent), var(--bg); }

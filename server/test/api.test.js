@@ -154,10 +154,13 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   // acerta todas as da prova de Conhecimentos Gerais (peso 1) e erra as Específicas (peso 2)
   const cgDiscs = new Set(['Língua Portuguesa', 'Matemática/Raciocínio Lógico e Quantitativo', 'Atualidades do Mercado Financeiro', 'Ética, Compliance e ESG']);
   const { questoesDoConcurso, oficiaisDoConcurso } = await import('../src/data/questoes/index.js');
-  const banco = new Map([...questoesDoConcurso('tecnico'), ...oficiaisDoConcurso('tecnico')].map((x) => [x.statement, x]));
+  const { questoesElite, temElite } = await import('../src/data/elite/index.js');
+  // chave = enunciado + alternativas (há enunciados repetidos, como "Está correta a concordância verbal em:")
+  const chave = (q) => q.statement + '|' + q.alternatives.map((a) => a.text).sort().join('|');
+  const banco = new Map([...questoesDoConcurso('tecnico'), ...oficiaisDoConcurso('tecnico'), ...questoesElite('tecnico')].map((x) => [chave(x), x]));
   const gab = {};
   for (const sq of r.data.questions) {
-    const x = banco.get(sq.statement);
+    const x = banco.get(chave(sq));
     gab[sq.id] = cgDiscs.has(x.discipline) ? x.correct : (x.correct === 'A' ? 'B' : 'A');
   }
   r = await api('POST', `/c/tecnico/simulados/${scid}/finish`, { answers: gab, timeUsedSec: 100 });
@@ -261,9 +264,9 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.ok(Object.values(porDisc).every((n) => n === 3), 'três questões por disciplina');
   // acerta Língua Portuguesa e deixa o resto em branco
   const gabNiv = {};
-  for (const x of [...questoesDoConcurso('tecnico'), ...oficiaisDoConcurso('tecnico')]) gabNiv[x.statement] = x.correct;
+  for (const [k, x] of banco) gabNiv[k] = x.correct;
   const respNiv = {};
-  for (const q of nq) if (q.discipline === 'Língua Portuguesa') respNiv[q.id] = gabNiv[q.statement];
+  for (const q of nq) if (q.discipline === 'Língua Portuguesa') respNiv[q.id] = gabNiv[chave(q)];
   r = await api('POST', `/c/tecnico/simulados/${nivId}/finish`, { answers: respNiv, timeUsedSec: 60 });
   const niveis = Object.fromEntries(r.data.nivelamento.disciplinas.map((d) => [d.discipline, d.nivel]));
   assert.equal(niveis['Língua Portuguesa'], 'forte');
@@ -285,6 +288,41 @@ MATEMÁTICA FINANCEIRA: Juros simples. Juros compostos. Descontos: racional; com
   assert.ok(lpPersonalizado < lpPadrao * 0.6, `disciplina dominada recebe bem menos tempo no personalizado (${lpPersonalizado} x ${lpPadrao})`);
   r = await api('PUT', '/c/tecnico/settings', { modoCronograma: 'outro' });
   assert.equal(r.status, 400);
+
+  // material da Elite Concurso (só em instalações com os arquivos privados)
+  r = await api('GET', '/c/tecnico/info');
+  assert.equal(r.data.apostila, temElite('tecnico'));
+  r = await api('GET', '/c/analista/info');
+  assert.equal(r.data.apostila, false);
+  if (temElite('tecnico')) {
+    r = await api('GET', '/c/tecnico/questions?origin=apostila&limit=1');
+    assert.equal(r.data.total, 1350);
+    r = await api('GET', '/c/tecnico/apostila');
+    assert.equal(r.data.capitulos.length, 9);
+    r = await api('GET', '/c/tecnico/apostila/5.13');
+    assert.match(r.data.titulo, /Seguros/);
+    assert.ok(r.data.md.includes('| **Sinistro** |'), 'tabelas preservadas');
+    assert.ok(r.data.topicos.length && r.data.questoes > 0);
+    const topicoSeguros = r.data.topicos[0].id;
+    r = await api('GET', `/c/tecnico/topics/${topicoSeguros}`);
+    assert.equal(r.data.apostila[0].num, '5.13');
+    r = await api('GET', '/c/tecnico/simulados');
+    assert.equal(r.data.prontos.length, 5);
+    r = await api('POST', '/c/tecnico/simulados', { kind: 'elite', config: { numero: 2 } });
+    const eid = r.data.id;
+    r = await api('GET', `/c/tecnico/simulados/${eid}`);
+    assert.equal(r.data.questions.length, 70);
+    assert.ok(r.data.questions.every((q) => q.source_ref.startsWith('Elite Concurso · Simulado 2 ·')));
+    const respE = {};
+    for (const q of r.data.questions) respE[q.id] = banco.get(chave(q)).correct;
+    r = await api('POST', `/c/tecnico/simulados/${eid}/finish`, { answers: respE, timeUsedSec: 10 });
+    assert.equal(r.data.nota, 10);
+    assert.equal(r.data.completoConformeEdital, true);
+    // questões dos simulados prontos não entram nos outros simulados
+    r = await api('POST', '/c/tecnico/simulados', { kind: 'personalizado', config: { count: 200, origin: 'apostila' } });
+    r = await api('GET', `/c/tecnico/simulados/${r.data.id}`);
+    assert.ok(r.data.questions.every((q) => !q.source_ref.includes('Simulado')));
+  }
 
   // concurso inexistente
   r = await api('GET', '/c/xyz/info');

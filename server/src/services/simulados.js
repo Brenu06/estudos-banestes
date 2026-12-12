@@ -12,6 +12,7 @@ import { answerQuestion, hydrate } from './questions.js';
 import { nowLocal } from './dates.js';
 import { addPoints, logActivity, simuladoMedal } from './gamification.js';
 import { ensureLowPerformanceReviews } from './review.js';
+import { simuladosElite, SIMULADO_REF } from '../data/elite/index.js';
 import { pickNivelamento, diagnostico, TAMANHOS, MIN_POR_QUESTAO, porDisciplinaPara } from './nivelamento.js';
 
 const shuffle = (a) => {
@@ -33,6 +34,7 @@ async function pickQuestions(userId, concursoId, { disciplineIds, topicIds, diff
   }
   if (difficulty) { where.push('q.difficulty = ?'); params.push(Number(difficulty)); }
   if (origin) { where.push('q.origin = ?'); params.push(origin); }
+  where.push("COALESCE(q.source_ref, '') NOT LIKE ?"); params.push(SIMULADO_REF + '%'); // reservadas aos simulados prontos
   if (mode === 'ineditas') { where.push('NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id = q.id AND a.user_id = ?)'); params.push(userId); }
   if (mode === 'resolvidas') { where.push('EXISTS (SELECT 1 FROM answers a WHERE a.question_id = q.id AND a.user_id = ?)'); params.push(userId); }
   // prioridade: questões oficiais da banca do concurso, depois não resolvidas
@@ -74,6 +76,25 @@ export async function createSimulado(userId, concursoId, kind, cfg = {}) {
     }
     cfg = { ...cfg, blocos };
     title ||= 'Simulado completo (estrutura do edital)';
+    duration = prova.duracaoMin;
+  } else if (kind === 'elite') {
+    const sim = simuladosElite(concursoId).find((x) => x.numero === Number(cfg.numero));
+    if (!sim) throw Object.assign(new Error('Simulado não encontrado.'), { status: 404 });
+    const rows = await all(
+      `SELECT q.id, q.source_ref, d.name AS disc FROM questions q JOIN disciplines d ON d.id = q.discipline_id WHERE q.concurso_id = ? AND q.source_ref IN (${sim.refs.map(() => '?').join(',')})`,
+      concursoId, ...sim.refs
+    );
+    const byRef = new Map(rows.map((r) => [r.source_ref, r]));
+    const ordered = sim.refs.map((r) => byRef.get(r)).filter(Boolean);
+    ids = ordered.map((r) => r.id);
+    // mesma correção do simulado completo: nota por prova (escala e pesos do edital)
+    const prova = getConcurso(concursoId).prova;
+    const blocos = prova.provas.map((b) => {
+      const nomes = new Set(b.disciplinas.map((d) => d.nome));
+      return { nome: b.nome, peso: b.peso, questoesEdital: b.questoes, ids: ordered.filter((r) => nomes.has(r.disc)).map((r) => r.id) };
+    });
+    cfg = { numero: sim.numero, blocos };
+    title = sim.titulo;
     duration = prova.duracaoMin;
   } else if (kind === 'nivelamento') {
     const tamanho = TAMANHOS[cfg.tamanho] ? cfg.tamanho : 'padrao';
@@ -147,7 +168,7 @@ export async function finishSimulado(userId, concursoId, id, answers, timeUsedSe
   if (s.finished_at) return JSON.parse(s.result);
   const ids = JSON.parse(s.question_ids);
   const cfg = JSON.parse(s.config);
-  const blocos = s.kind === 'completo' && Array.isArray(cfg.blocos) ? cfg.blocos : null;
+  const blocos = Array.isArray(cfg.blocos) ? cfg.blocos : null;
   const prova = getConcurso(concursoId).prova;
   const result = await tx(async () => {
     const byDisc = {};

@@ -14,6 +14,7 @@ import { generateSchedule, overdueItems, rescheduleItem } from '../services/plan
 import * as Q from '../services/questions.js';
 import * as S from '../services/simulados.js';
 import * as N from '../services/nivelamento.js';
+import * as E from '../data/elite/index.js';
 import * as R from '../services/review.js';
 import * as F from '../services/flashcards.js';
 import * as G from '../services/gamification.js';
@@ -67,6 +68,7 @@ r.get('/info', wrap(async (req) => ({
   settings: await getSettings(req.uid, req.cid),
   ai: { configured: AI.aiConfigured(), model: AI.AI_MODEL },
   disciplines: await syl.disciplinesOf(req.cid),
+  apostila: E.temElite(req.cid),
 })));
 
 r.get('/settings', wrap(async (req) => await getSettings(req.uid, req.cid)));
@@ -216,7 +218,8 @@ r.get('/topics/:id', wrap(async (req) => {
   const reviews = await all('SELECT id, stage, due_date, done_at, reason FROM reviews WHERE user_id = ? AND topic_id = ? ORDER BY id DESC LIMIT 10', req.uid, t.id);
   const settings = await getSettings(req.uid, req.cid);
   await G.logActivity(req.uid, req.cid, 'abriu_conteudo', t.id, t.discipline_id);
-  return { topic: t, path, discipline: disc, user: u, children, accuracy: acc, dominio: stats.domainLevel(acc.correct, acc.total, settings.minQuestoesDominio), history, minutes, questionsAvailable: qAvail, reviews };
+  const apostila = E.secoesDoTopico(req.cid, disc?.name, t.title);
+  return { apostila, topic: t, path, discipline: disc, user: u, children, accuracy: acc, dominio: stats.domainLevel(acc.correct, acc.total, settings.minQuestoesDominio), history, minutes, questionsAvailable: qAvail, reviews };
 }));
 
 r.put('/topics/:id/user', wrap(async (req) => {
@@ -441,8 +444,38 @@ r.delete('/notebook/:qid', wrap(async (req) => { await run('DELETE FROM error_no
 // ---------------------------------------------------------------- simulados
 r.get('/simulados', wrap(async (req) => {
   const upcoming = await all(`SELECT date, title, minutes, status FROM schedule_items WHERE user_id = ? AND concurso_id = ? AND kind = 'simulado' AND date >= ? ORDER BY date LIMIT 10`, req.uid, req.cid, today());
-  return { items: await S.listSimulados(req.uid, req.cid), programados: upcoming, estrutura: req.concurso.prova };
+  const items = await S.listSimulados(req.uid, req.cid);
+  const prontos = E.simuladosElite(req.cid).map((p) => {
+    const feitos = items.filter((s) => s.kind === 'elite' && s.title === p.titulo);
+    const ultimo = feitos.find((s) => s.finished_at);
+    return { numero: p.numero, titulo: p.titulo, questoes: p.refs.length, emAndamento: feitos.find((s) => !s.finished_at)?.id || null, ultimo: ultimo ? { id: ultimo.id, nota: ultimo.result?.nota, pct: ultimo.result?.pct, data: ultimo.finished_at } : null };
+  });
+  return { items, prontos, programados: upcoming, estrutura: req.concurso.prova };
 }));
+// ---------------------------------------------------------------- apostila (material da Elite Concurso)
+const linkTopicos = async (cid, disciplina, titulos) => {
+  const rows = await all(
+    `SELECT t.id, t.title FROM topics t JOIN disciplines d ON d.id = t.discipline_id WHERE t.concurso_id = ? AND d.name = ?`,
+    cid, disciplina
+  );
+  return titulos.map((x) => rows.find((r) => r.title === x)).filter(Boolean);
+};
+r.get('/apostila', wrap(async (req) => {
+  const sumario = E.sumarioApostila(req.cid);
+  if (!sumario) throw fail('Apostila não disponível para este concurso', 404);
+  return { capitulos: sumario };
+}));
+r.get('/apostila/:num', wrap(async (req) => {
+  const s = E.secaoApostila(req.cid, req.params.num);
+  if (!s) throw fail('Seção não encontrada', 404);
+  const topicos = await linkTopicos(req.cid, s.disciplina, s.topicos);
+  const questoes = topicos.length
+    ? (await get(`SELECT COUNT(*) AS n FROM questions WHERE topic_id IN (${topicos.map(() => '?').join(',')}) AND COALESCE(source_ref, '') NOT LIKE ?`, ...topicos.map((t) => t.id), E.SIMULADO_REF + '%')).n
+    : 0;
+  const disc = await get('SELECT id FROM disciplines WHERE concurso_id = ? AND name = ?', req.cid, s.disciplina);
+  return { ...s, topicos, questoes, discipline_id: disc?.id || null };
+}));
+
 r.get('/nivelamento', wrap(async (req) => {
   const settings = await getSettings(req.uid, req.cid);
   const n = await N.ultimoNivelamento(req.uid, req.cid);

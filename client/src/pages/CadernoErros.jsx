@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import RichText, { plain } from '../components/RichText.jsx';
 import { Link, useNavigate } from 'react-router-dom';
 import { useConcurso } from '../context.jsx';
 import { Card, Spinner, ErrorBox, Empty, useLoad, useToast } from '../components/ui.jsx';
@@ -70,14 +71,14 @@ export default function CadernoErros() {
             </div>
           </div>
           <div className="question mt" style={{ cursor: 'pointer' }} onClick={() => setOpen({ ...open, [q.question_id]: !open[q.question_id] })}>
-            {open[q.question_id] ? q.statement : q.statement.slice(0, 220) + (q.statement.length > 220 ? '… (ver mais)' : '')}
+            {open[q.question_id] ? <RichText text={q.statement} /> : plain(q.statement).slice(0, 220) + (q.statement.length > 220 ? '… (ver mais)' : '')}
           </div>
           {open[q.question_id] && (
             <>
               <div className="alts">
                 {q.alternatives.map((a) => (
                   <div key={a.letter}>
-                    <div className={`alt btn ${a.letter === q.correct ? 'correct' : a.letter === q.last_wrong_choice ? 'wrong' : ''}`}><span className="letter">{a.letter}</span><span>{a.text}</span></div>
+                    <div className={`alt btn ${a.letter === q.correct ? 'correct' : a.letter === q.last_wrong_choice ? 'wrong' : ''}`}><span className="letter">{a.letter}</span><span><RichText text={a.text} /></span></div>
                     {a.explanation && <div className="alt-exp">{a.explanation}</div>}
                   </div>
                 ))}

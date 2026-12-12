@@ -88,6 +88,19 @@ export default function Conteudo() {
         </Card>
       )}
 
+      {data.apostila?.length > 0 && (
+        <Card title="Material da apostila (Elite Concurso)">
+          {data.apostila.map((sec, i) => (
+            <details key={sec.num} open={i === 0} style={{ marginBottom: 8 }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 600 }}>
+                {sec.num} {sec.titulo} <Link to={`/c/${cid}/apostila/${sec.num}`} style={{ fontWeight: 400, fontSize: '0.85rem', marginLeft: 6 }}>abrir na apostila ›</Link>
+              </summary>
+              <Markdown text={sec.md} />
+            </details>
+          ))}
+        </Card>
+      )}
+
       <Tabs tabs={[...Object.entries(FIELDS).map(([k, v]) => [k, v.label]), ['questoes', `Questões (${data.questionsAvailable})`], ['historico', 'Histórico']]} value={tab} onChange={(t) => { setTab(t); setEdit(false); }} />
 
       {FIELDS[tab] && (

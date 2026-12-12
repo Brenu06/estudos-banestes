@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import RichText, { plain } from '../components/RichText.jsx';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { DiagnosticoTabela } from '../components/Nivelamento.jsx';
 import { useConcurso } from '../context.jsx';
@@ -98,11 +99,11 @@ function Running({ s, onFinish }) {
           <OriginBadge q={q} />
           {q.discipline && <span className="badge">{q.discipline}</span>}
         </div>
-        <div className="question">{q.statement}</div>
+        <div className="question"><RichText text={q.statement} /></div>
         <div className="alts">
           {q.alternatives.map((a) => (
             <button key={a.letter} className={`alt ${answers[q.id] === a.letter ? 'selected' : ''}`} onClick={() => setAnswers({ ...answers, [q.id]: a.letter })}>
-              <span className="letter">{a.letter}</span><span>{a.text}</span>
+              <span className="letter">{a.letter}</span><span><RichText text={a.text} /></span>
             </button>
           ))}
         </div>
@@ -173,7 +174,7 @@ function Result({ s }) {
           return (
             <div key={q.id} className="list-item" style={{ cursor: 'pointer' }} onClick={() => setReview(i)}>
               <span className={`badge ${q.chosen == null ? '' : ok ? 'green' : 'red'}`}>{i + 1}</span>
-              <div className="grow"><div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{q.statement}</div><small>{q.discipline} · sua resposta: {q.chosen || 'em branco'} · gabarito: {q.correct}</small></div>
+              <div className="grow"><div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{plain(q.statement)}</div><small>{q.discipline} · sua resposta: {q.chosen || 'em branco'} · gabarito: {q.correct}</small></div>
             </div>
           );
         })}
@@ -185,11 +186,11 @@ function Result({ s }) {
             return (
               <div>
                 <div className="row mb"><OriginBadge q={q} />{q.discipline && <span className="badge">{q.discipline}</span>}{q.topic && <span className="badge">{q.topic}</span>}</div>
-                <div className="question">{q.statement}</div>
+                <div className="question"><RichText text={q.statement} /></div>
                 <div className="alts">
                   {q.alternatives.map((a) => (
                     <div key={a.letter}>
-                      <div className={`alt btn ${a.letter === q.correct ? 'correct' : a.letter === q.chosen ? 'wrong' : ''}`}><span className="letter">{a.letter}</span><span>{a.text}</span></div>
+                      <div className={`alt btn ${a.letter === q.correct ? 'correct' : a.letter === q.chosen ? 'wrong' : ''}`}><span className="letter">{a.letter}</span><span><RichText text={a.text} /></span></div>
                       {a.explanation && <div className="alt-exp">{a.explanation}</div>}
                     </div>
                   ))}

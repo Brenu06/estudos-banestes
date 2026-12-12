@@ -56,8 +56,8 @@ export async function pickNivelamento(userId, concursoId, porDisciplina) {
   const rows = await all(
     `SELECT q.id, q.discipline_id, q.topic_id, q.difficulty,
        NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id = q.id AND a.user_id = ?) AS nova
-     FROM questions q WHERE q.concurso_id = ?`,
-    userId, concursoId
+     FROM questions q WHERE q.concurso_id = ? AND COALESCE(q.source_ref, '') NOT LIKE ?`,
+    userId, concursoId, 'Elite Concurso · Simulado %'
   );
   const ids = [];
   const semQuestoes = [];

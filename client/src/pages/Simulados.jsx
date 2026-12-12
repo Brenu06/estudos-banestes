@@ -9,10 +9,10 @@ import { ProvaEstrutura } from '../components/Edital.jsx';
 import { DiagnosticoResumo } from '../components/Nivelamento.jsx';
 
 const MEDAL = { ouro: '🥇 Ouro', prata: '🥈 Prata', bronze: '🥉 Bronze' };
-const KIND_LABEL = { nivelamento: 'Nivelamento', completo: 'Completo', personalizado: 'Personalizado', caderno_erros: 'Caderno de erros', periodico: 'Periódico' };
+const KIND_LABEL = { elite: 'Apostila Elite', nivelamento: 'Nivelamento', completo: 'Completo', personalizado: 'Personalizado', caderno_erros: 'Caderno de erros', periodico: 'Periódico' };
 
 export default function Simulados() {
-  const { cid, api } = useConcurso();
+  const { cid, api, info } = useConcurso();
   const nav = useNavigate();
   const toast = useToast();
   const { data, loading, error, reload } = useLoad(() => api.get('/simulados'), [cid]);
@@ -51,7 +51,27 @@ export default function Simulados() {
 
       <div className="grid g2">
         <Card title="Novo simulado">
-          <Tabs tabs={[['personalizado', 'Personalizado'], ['completo', 'Completo (edital)'], ['nivelamento', 'Nivelamento'], ['caderno_erros', 'Caderno de erros']]} value={tab} onChange={setTab} />
+          <Tabs tabs={[['personalizado', 'Personalizado'], ['completo', 'Completo (edital)'], ...(data.prontos?.length ? [['elite', 'Apostila (prontos)']] : []), ['nivelamento', 'Nivelamento'], ['caderno_erros', 'Caderno de erros']]} value={tab} onChange={setTab} />
+          {tab === 'elite' && (
+            <div className="stack">
+              <p style={{ margin: 0 }}>
+                Os {data.prontos.length} simulados do material da Elite Concurso, cada um com 70 questões na distribuição do edital, 4 horas e nota
+                calculada como na prova. As questões desses simulados não aparecem nos outros simulados da plataforma, para que você os faça sem ter
+                visto as questões antes.
+              </p>
+              {data.prontos.map((p) => (
+                <div key={p.numero} className="list-item">
+                  <div className="grow">
+                    <strong>{p.titulo}</strong>
+                    <div><small>{p.questoes} questões · 4 h{p.ultimo ? ` · último: nota ${String(p.ultimo.nota).replace('.', ',')} (${p.ultimo.pct}%) em ${fmtDate(p.ultimo.data)}` : ''}</small></div>
+                  </div>
+                  {p.emAndamento ? <Link className="btn small primary" to={`/c/${cid}/simulados/${p.emAndamento}`}>Continuar</Link>
+                    : <button className="small primary" disabled={busy} onClick={() => start('elite', { numero: p.numero })}>{p.ultimo ? 'Refazer' : 'Iniciar'}</button>}
+                  {p.ultimo && <Link className="btn small" to={`/c/${cid}/simulados/${p.ultimo.id}`}>Resultado</Link>}
+                </div>
+              ))}
+            </div>
+          )}
           {tab === 'nivelamento' && (
             <div className="stack">
               <p style={{ margin: 0 }}>
@@ -97,7 +117,7 @@ export default function Simulados() {
                 <label className="field"><span>Tempo (minutos)</span><input type="number" min="0" value={cfg.minutes} onChange={(e) => setCfg({ ...cfg, minutes: e.target.value })} /></label>
                 <label className="field"><span>Dificuldade</span><select value={cfg.difficulty} onChange={(e) => setCfg({ ...cfg, difficulty: e.target.value })}><option value="">Todas</option><option value="1">Fácil</option><option value="2">Médio</option><option value="3">Difícil</option></select></label>
                 <label className="field"><span>Questões</span><select value={cfg.mode} onChange={(e) => setCfg({ ...cfg, mode: e.target.value })}><option value="todas">Todas</option><option value="ineditas">Apenas não resolvidas</option><option value="resolvidas">Apenas já resolvidas</option></select></label>
-                <label className="field"><span>Origem</span><select value={cfg.origin} onChange={(e) => setCfg({ ...cfg, origin: e.target.value })}><option value="">Todas</option><option value="oficial">Apenas oficiais</option><option value="inedita_fcc">Apenas inéditas estilo FCC</option><option value="autoral_ia">Apenas autorais (IA)</option></select></label>
+                <label className="field"><span>Origem</span><select value={cfg.origin} onChange={(e) => setCfg({ ...cfg, origin: e.target.value })}><option value="">Todas</option><option value="oficial">Apenas oficiais</option><option value="inedita_fcc">Apenas inéditas estilo FCC</option>{info?.apostila && <option value="apostila">Apenas da apostila Elite</option>}<option value="autoral_ia">Apenas autorais (IA)</option></select></label>
               </div>
               <div>
                 <strong style={{ fontSize: '0.85rem' }}>Disciplinas (nenhuma = todas)</strong>

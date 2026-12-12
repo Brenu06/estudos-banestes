@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard.jsx';
 import Cronograma from './pages/Cronograma.jsx';
 import Calendario from './pages/Calendario.jsx';
 import Disciplinas from './pages/Disciplinas.jsx';
+import Apostila from './pages/Apostila.jsx';
 import Conteudo from './pages/Conteudo.jsx';
 import Edital from './pages/Edital.jsx';
 import Questoes from './pages/Questoes.jsx';
@@ -42,6 +43,8 @@ export default function App() {
               <Route path="calendario" element={<Calendario />} />
               <Route path="disciplinas" element={<Disciplinas />} />
               <Route path="conteudo/:topicId" element={<Conteudo />} />
+              <Route path="apostila" element={<Apostila />} />
+              <Route path="apostila/:num" element={<Apostila />} />
               <Route path="edital" element={<Edital />} />
               <Route path="questoes" element={<Questoes />} />
               <Route path="simulados" element={<Simulados />} />
