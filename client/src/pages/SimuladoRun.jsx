@@ -6,7 +6,7 @@ import { useConcurso } from '../context.jsx';
 import { Card, Spinner, ErrorBox, Stat, Modal, useLoad, useToast } from '../components/ui.jsx';
 import { BarChart } from '../components/Charts.jsx';
 import Markdown from '../components/Markdown.jsx';
-import { OriginBadge } from '../components/QuestionCard.jsx';
+import { OriginBadge, fonteElite } from '../components/QuestionCard.jsx';
 import { fmtSec, fmtDate } from '../util.js';
 
 const MEDAL = { ouro: '🥇 Medalha de ouro', prata: '🥈 Medalha de prata', bronze: '🥉 Medalha de bronze' };
@@ -186,6 +186,7 @@ function Result({ s }) {
             return (
               <div>
                 <div className="row mb"><OriginBadge q={q} />{q.discipline && <span className="badge">{q.discipline}</span>}{q.topic && <span className="badge">{q.topic}</span>}</div>
+                {q.origin === 'apostila' && fonteElite(q.source_ref) && <small className="muted" style={{ display: 'block', marginBottom: 8 }}>Fonte: {fonteElite(q.source_ref)}</small>}
                 <div className="question"><RichText text={q.statement} /></div>
                 <div className="alts">
                   {q.alternatives.map((a) => (

@@ -6,6 +6,15 @@ import Markdown from './Markdown.jsx';
 import CopyToClaude, { promptQuestao } from './CopyToClaude.jsx';
 import { DIFF_LABEL, ORIGIN_LABEL } from '../util.js';
 
+/** Onde encontrar a questão no material da Elite Concurso (PDF e número). */
+export function fonteElite(ref = '') {
+  let m = ref.match(/^Elite Concurso · Questões comentadas · (.+) · nº (\d+)$/);
+  if (m) return `PDF "Bônus 2 – Questões Comentadas", capítulo ${m[1]}, questão ${m[2]}`;
+  m = ref.match(/^Elite Concurso · Simulado (\d+) · questão (\d+)$/);
+  if (m) return `PDF "Bônus 3 – Simulados", Simulado ${m[1]}, questão ${m[2]}`;
+  return '';
+}
+
 export function OriginBadge({ q }) {
   if (q.origin === 'oficial') return <span className="badge green" title="Questão real de concurso anterior">Oficial · {q.banca} {q.ano}{q.orgao ? ` · ${q.orgao}` : ''}</span>;
   if (q.origin === 'apostila') return <span className="badge blue" title={q.source_ref || 'Material da Elite Concurso (não oficial)'}>Apostila · Elite Concurso</span>;
@@ -73,6 +82,7 @@ export default function QuestionCard({ q, index, onAnswered, onFavorite }) {
         </div>
         <button className="small ghost" onClick={toggleFav} aria-pressed={fav} title="Favorita">{fav ? '★' : '☆'}</button>
       </div>
+      {q.origin === 'apostila' && fonteElite(q.source_ref) && <small className="muted" style={{ display: 'block', marginTop: -4, marginBottom: 8 }}>Fonte: {fonteElite(q.source_ref)}</small>}
       <div className="question"><RichText text={q.statement} /></div>
       <div className="alts" role="radiogroup">
         {alts.map((a) => {
